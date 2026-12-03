@@ -23,7 +23,7 @@ Umfang: nur die Startseite für Gäste (`website/src/pages/index.astro`). Die Ve
 
 - [x] 1. Hero kompakter: Store-Knöpfe auf dem Handy nebeneinander, App-Bild im ersten Bildschirm sichtbar, „Start in Karlsruhe“ ergänzt, Veranstalter-Link im Hero entfernt (steht in Kopf- und Fußzeile)
 - [x] 2. Gruppenchat gekürzt (Absatz entfernt, Abschnitt enger), „Drei Schritte“ entfernt (stand inhaltlich schon in den Features)
-- [ ] 3. Ein interaktives Handy statt vier Feature-Blöcken
+- [x] 3. Ein Handy mit vier Umschaltern (Radar, Live Shots, Entdecken, Event) statt vier Feature-Blöcken. Bedienung: Tippen, Pfeiltasten, auf dem Handy auch Wischen. Details unter „Mehr dazu“. Ohne JavaScript stehen die Ansichten untereinander.
 - [ ] 4. Radar antippbar
 - [ ] 5. FAQ kürzen
 - [ ] 6. `check` und `build`, neu messen, Doku nachziehen
