@@ -38,7 +38,9 @@ Umfang: nur die Startseite für Gäste (`website/src/pages/index.astro`). Die Ve
 | Gesamtlänge jetzt | 5,6 Bildschirme | 4,7 Bildschirme |
 | Wörter auf der Seite | 588 → 295 | |
 
-Geprüft im Browser: Umschalter per Klick und Pfeiltasten, Radar-Punkte per Klick (Hero, Handy und Desktop), „Mehr dazu“, FAQ, keine Fehler in der Konsole, kein seitliches Scrollen. Veranstalter-Seite: Handys weiterhin reine Bilder, FAQ unverändert.
+Geprüft im Browser: Umschalter per Klick und Pfeiltasten, Radar-Punkte per Klick (Hero, Handy und Desktop), „Mehr dazu“, FAQ, keine Fehler in der Konsole. Veranstalter-Seite: Handys weiterhin reine Bilder, FAQ unverändert.
+
+**Korrektur vom 03.12.2026 (Branch `design/website-veranstalter`):** Die Aussage „kein seitliches Scrollen“ war falsch. Der Ring hinter dem Handy im Abschnitt „Das kann Spots“ machte die Seite auf dem Handy 22 px zu breit (das war schon vor dem Umbau so). Das ist behoben. Die Handy-Werte oben wurden mit dieser Überbreite gemessen, der Browser zeigte die Seite dabei leicht verkleinert. Neu gemessen bei echten 375 px: **5,7 Bildschirme, 263 Wörter** (inzwischen mit „Bald verfügbar“ statt der Download-Knöpfe).
 
 Nicht geprüft: Wischen auf einem echten Handy (im Browser-Fenster nicht testbar), Screenreader, ältere Browser.
 

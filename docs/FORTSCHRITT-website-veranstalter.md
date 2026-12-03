@@ -44,8 +44,37 @@ Geprüft gegen `PROJECT_STATUS.md`, `docs/ORGANIZER_ARCHITECTURE.md`, `src/featu
 - [x] 5. Unterseite `/veranstalter/statistik/`: die vier Zahlen zum Umschalten, wer sie sieht, keine Daten über einzelne Gäste.
 - [x] 6. Unterseite `/veranstalter/so-gehts/`: vier Schritte (Anfrage, in der App registrieren, Freischaltung, Event anlegen), Team, Kosten.
 - [x] 7. Unterseite `/veranstalter/partner-werden/`: das Formular (`ContactForm` unverändert) in einer dunklen Karte, daneben die Vorteile für erste Partner.
-- [ ] 8. Entwürfe löschen, `check` und `build`, messen, Doku
+- [x] 8. Aufgeräumt: Probeseiten `/entwurf/` und der unbenutzte Baustein `Dashboard` (zeigte „Routen“ und einen Wochenverlauf, die es nicht gibt) gelöscht. `npm --prefix website run check` (0 Fehler) und `npm --prefix website run build` (10 Seiten) laufen durch. 209 interne Links samt Sprungmarken in der gebauten Seite geprüft, keiner kaputt. Screenshots in `website/docs/screenshots/` erneuert.
+
+**Stand 03.12.2026: alle Schritte fertig und lokal committet. Nicht gepusht, kein Pull Request.**
+
+## Ergebnis (gemessen nach dem Umbau, lokal im Browser)
+
+| Seite | Handy (375 × 812) | Desktop (1280 × 800) | Wörter |
+|---|---|---|---|
+| Übersicht vorher | 16,2 Bildschirme | 11,8 | 997 |
+| Übersicht `/veranstalter/` | 6,6 | 5,2 | 386 |
+| `/veranstalter/events/` | 4,7 | – | 237 |
+| `/veranstalter/storys-und-shots/` | 4,4 | – | 193 |
+| `/veranstalter/statistik/` | 4,0 | – | 159 |
+| `/veranstalter/so-gehts/` | 5,1 | 3,7 | 269 |
+| `/veranstalter/partner-werden/` | 4,0 | – | 167 |
+
+Die Übersicht liegt im Richtwert (6–7). Die Unterseiten liegen mit 4,0 bis 5,1 über dem Richtwert von 3–4: Fußzeile, Karte „Partner werden“ und „Weiter“ brauchen zusammen etwa 1,7 Bildschirme, der eigentliche Inhalt 2,3 bis 3,4.
+
+Geprüft im Browser (Handy- und Desktop-Breite): Studio-Reiter per Klick, Radar-Punkte, Menü (öffnen, Escape, Klick daneben), Story zum Durchtippen (weiter, nach dem letzten von vorn, zurück), Zahlen-Umschalter, keine Überbreite auf allen sieben Seiten, keine Fehler in der Konsole. Die Startseite funktioniert mit dem gemeinsamen Umschalter-Baustein weiter.
+
+Nicht geprüft: Absenden des Formulars (unverändert, nur verschoben), Wischen auf einem echten Handy, Screenreader, ältere Browser.
+
+## Was Noyan und Jacint noch wissen sollten
+
+- **Reiter „Statistik“ statt „Einnahmen“:** In der App heißt der dritte Studio-Reiter „Einnahmen“. In der Beispielansicht steht „Statistik“, weil es noch keine Einnahmen-Daten gibt.
+- **Gemeinsame Bausteine geändert** (alles mit Standard „wie bisher“): `Base` (Angabe `theme`), `Header` (Menü nur im Veranstalter-Bereich), `Footer` (drei Links im Block „Veranstalter“), `global.css` (`.theme-light`, `.on-ink`), `mock.css` (Felder für „Event anlegen“, Dashboard-Styles entfernt), `OrganizerScreen` (echte Felder).
+- **Neue Dateien:** `layouts/OrganizerLayout.astro`, `styles/organizer.css`, `components/StudioPanel.astro`, `components/screens/StoryScreen.astro`, `scripts/tabs.ts`, `pages/veranstalter/` mit sechs Seiten und `_inhalt.ts`.
 
 ## Offene Punkte
 
-- Die Kacheln und das Menü verlinken auf Unterseiten, die erst in den nächsten Schritten entstehen.
+- **Entscheidungen bestätigen:** Die nicht gebauten Funktionen sind so umgesetzt wie vorgeschlagen (Ticketverkauf als „Geplant“, der Rest entfernt). Noyan und Jacint haben das noch nicht ausdrücklich bestätigt.
+- **Registrierung für Clubs:** Der Ablauf (Anfrage, in der App registrieren, Freischaltung) stimmt erst, wenn „Konten für alle“ in der veröffentlichten App an ist.
+- **Platzhalter auf „Partner werden“:** Ansprechpartner und Partner-Logos (nur in der Entwicklung sichtbar).
+- Formular nach dem Umzug einmal echt absenden (Jacint, gegen Spots-Test).
