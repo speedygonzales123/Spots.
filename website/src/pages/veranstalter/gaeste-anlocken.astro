@@ -1,0 +1,235 @@
+---
+// Station 2 der Reise: Gäste anlocken (Storys und Live Shots).
+// Aufbau: Gegenüberstellung als Tabelle, dann eine Zeitleiste des Abends zum Antippen, dann die Kontrolle im Studio.
+import OrganizerLayout from '../../layouts/OrganizerLayout.astro';
+import Phone from '../../components/Phone.astro';
+import Icon from '../../components/Icon.astro';
+import Faq from '../../components/Faq.astro';
+import StudioPanel from '../../components/StudioPanel.astro';
+import StudioShots from '../../components/StudioShots.astro';
+import StoryScreen from '../../components/screens/StoryScreen.astro';
+import SnapScreen from '../../components/screens/SnapScreen.astro';
+
+const faq = [
+  { q: 'Kann ich auch Videos posten?', a: 'Im Moment nur Bilder.' },
+  { q: 'Wer sieht Storys und Live Shots?', a: 'Deine Storys sehen alle. Live Shots sehen Gäste mit einem Spots-Konto.' },
+  { q: 'Wie viele Bilder passen in eine Story?', a: 'In Entdecken bis zu 30. Am Event bleibt jedes Bild 24 Stunden.' },
+  { q: 'Sieht ein Gast einen Shot mehrmals?', a: 'Nein. Auf seinem Gerät sieht er jeden Shot einmal.' },
+  { q: 'Was passiert mit unpassenden Shots?', a: 'Dein Team blendet sie im Studio aus. Gäste können Shots melden. Nach drei Meldungen ist ein Shot ausgeblendet, bis das Spots-Team ihn geprüft hat.' },
+];
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+<OrganizerLayout
+  title="Gäste anlocken – Spots für Veranstalter"
+  description="Storys von dir, Live Shots von deinen Gästen: So zeigt Spots, was bei deinem Event gerade passiert. Und so behältst du die Kontrolle über jedes Bild."
+  jsonLd={jsonLd}
+  step={2}
+>
+  <section class="o-top">
+    <div class="wrap o-top__in s2-top">
+      <div class="o-top__copy">
+        <p class="o-kicker" data-reveal>Gäste anlocken</p>
+        <h1 class="o-h1 o-h1--sub" data-reveal style="--i:1">Zeig, was bei dir <em>gerade passiert.</em></h1>
+        <p class="o-lead" data-reveal style="--i:2">Ein Flyer sagt, was geplant ist. Storys und Live Shots zeigen, wie es wirklich aussieht.</p>
+        <div class="o-cta" data-reveal style="--i:3">
+          <a class="o-btn" href="/veranstalter/partner-werden/">Partner werden <Icon name="arrow" /></a>
+        </div>
+      </div>
+      <div class="o-top__visual o-glow" data-reveal style="--i:2">
+        <div class="duo">
+          <Phone interactive label="Beispielansicht der App: Story des Kellerclubs mit drei Bildern. Mit den Schaltflächen „Nächstes Bild“ und „Vorheriges Bild“ blätterst du durch die Story."><StoryScreen /></Phone>
+          <Phone label="Beispielansicht der App: Live Shot eines Gastes von einer vollen Tanzfläche, vor drei Minuten gepostet." time="01:12"><SnapScreen /></Phone>
+        </div>
+        <p class="o-cap" aria-hidden="true"><span>Beispielansichten: Story und Live Shot</span><span class="o-cap__tip">Tippe auf die Story</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gegenüberstellung -->
+  <section class="o-sec o-sec--line">
+    <div class="wrap">
+      <div class="o-head">
+        <p class="o-kicker" data-reveal>Zwei Sorten Bilder</p>
+        <h2 class="o-h2" data-reveal style="--i:1">Storys kommen von dir. Shots kommen von deinen Gästen.</h2>
+      </div>
+      <table class="o-table" role="table" data-reveal>
+        <thead role="rowgroup">
+          <tr role="row"><td role="cell"></td><th scope="col" role="columnheader">Storys</th><th scope="col" role="columnheader">Live Shots</th></tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr role="row"><th scope="row" role="rowheader">Wer postet</th><td role="cell" data-col="Storys">Du und dein Team</td><td role="cell" data-col="Live Shots">Deine Gäste</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Wo man sie sieht</th><td role="cell" data-col="Storys">In Entdecken und an deinem Event</td><td role="cell" data-col="Live Shots">An deinem Event</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Wie lange</th><td role="cell" data-col="Storys">In Entdecken, bis du löschst. Am Event 24 Stunden.</td><td role="cell" data-col="Live Shots">24 Stunden</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Wer sie sieht</th><td role="cell" data-col="Storys">Alle</td><td role="cell" data-col="Live Shots">Gäste mit Konto, jeden Shot einmal</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Zeitleiste zum Antippen. Ohne JavaScript stehen die vier Zeitpunkte untereinander. -->
+  <section class="o-sec o-dark on-ink">
+    <div class="wrap tl" data-tl>
+      <div class="o-head">
+        <p class="o-kicker" data-reveal>Ein Abend in Bildern</p>
+        <h2 class="o-h2" data-reveal style="--i:1">Samstag mit „Tiefgang“.</h2>
+        <p class="o-lead tl__hint" data-reveal style="--i:2">Tippe dich durch den Abend.</p>
+      </div>
+      <div class="tl__tabs" role="tablist" aria-label="Zeitpunkte des Abends">
+        <button type="button" role="tab" id="tl-tab-1" aria-controls="tl-1" aria-selected="true"><b>18:00</b><span>Story posten</span></button>
+        <button type="button" role="tab" id="tl-tab-2" aria-controls="tl-2" aria-selected="false" tabindex="-1"><b>20:30</b><span>Story ansehen</span></button>
+        <button type="button" role="tab" id="tl-tab-3" aria-controls="tl-3" aria-selected="false" tabindex="-1"><b>01:12</b><span>Live Shot</span></button>
+        <button type="button" role="tab" id="tl-tab-4" aria-controls="tl-4" aria-selected="false" tabindex="-1"><b>Sonntag</b><span>Alles weg</span></button>
+      </div>
+      <div class="tl__panels" data-tl-stage>
+        <div class="tl__panel is-active" id="tl-1" role="tabpanel" aria-labelledby="tl-tab-1">
+          <div class="tl__visual"><StudioPanel tab="story" /></div>
+          <div class="tl__copy">
+            <p class="tl__time">18:00 Uhr</p>
+            <h3 class="o-h3">Du postest die Story.</h3>
+            <p>Ein Bild vom Aufbau, das Line-up oder der Flyer. Im Studio wählst du, wo es erscheint: in Entdecken oder direkt an deinem Event.</p>
+            <ul class="o-points">
+              <li><Icon name="search" /><b>In Entdecken</b><span>Bleibt, bis du es löschst. Bis zu 30 Bilder.</span></li>
+              <li><Icon name="clock" /><b>Am Event</b><span>Jedes Bild bleibt 24 Stunden.</span></li>
+              <li><Icon name="edit" /><b>Mit Text</b><span>Bis zu 200 Zeichen. Auf Wunsch verknüpft mit einem deiner Events.</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="tl__panel" id="tl-2" role="tabpanel" aria-labelledby="tl-tab-2">
+          <div class="tl__visual tl__visual--phone">
+            <Phone interactive label="Beispielansicht der App: Story des Kellerclubs im Vollbild. Mit den Schaltflächen „Nächstes Bild“ und „Vorheriges Bild“ blätterst du durch die drei Bilder."><StoryScreen /></Phone>
+          </div>
+          <div class="tl__copy">
+            <p class="tl__time">20:30 Uhr</p>
+            <h3 class="o-h3">Gäste tippen sich durch.</h3>
+            <p>Deine Kachel in Entdecken bekommt einen pinken Rand. Ein Tipp öffnet die Story im Vollbild.</p>
+            <ul class="o-points">
+              <li><Icon name="store" /><b>In Entdecken</b><span>Bei den Veranstaltern deiner Stadt.</span></li>
+              <li><Icon name="pin" /><b>Am Event</b><span>Dein rundes Bild auf der Eventseite öffnet die Story zum Event.</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="tl__panel" id="tl-3" role="tabpanel" aria-labelledby="tl-tab-3">
+          <div class="tl__visual tl__visual--phone">
+            <Phone label="Beispielansicht der App: Live Shot eines Gastes von einer vollen Tanzfläche, vor drei Minuten gepostet, mit dem Hinweis, dass man jeden Shot nur einmal sieht." time="01:12"><SnapScreen /></Phone>
+          </div>
+          <div class="tl__copy">
+            <p class="tl__time">01:12 Uhr</p>
+            <h3 class="o-h3">Der Floor ist voll. Ein Gast postet einen Shot.</h3>
+            <p>Shots sind Fotos direkt von deinem Event. Jeder Gast sieht jeden Shot genau einmal.</p>
+            <ul class="o-points">
+              <li><Icon name="clock" /><b>Wann</b><span>Ab einer Stunde vor Beginn bis zwei Stunden nach Ende.</span></li>
+              <li><Icon name="user" /><b>Wer</b><span>Gäste mit Konto. Ohne Konto sieht man Shots nicht.</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="tl__panel" id="tl-4" role="tabpanel" aria-labelledby="tl-tab-4">
+          <div class="tl__visual"><StudioPanel tab="statistik" /></div>
+          <div class="tl__copy">
+            <p class="tl__time">Sonntag</p>
+            <h3 class="o-h3">Alles wieder weg.</h3>
+            <p>Nach 24 Stunden ist jeder Shot gelöscht. Was bleibt, ist die Zahl im Studio.</p>
+            <ul class="o-points">
+              <li><Icon name="chart" /><b>Shots</b><span>Du siehst, wie viele Shots Gäste zu deinem Event gepostet haben.</span></li>
+              <li><Icon name="search" /><b>Deine Story in Entdecken</b><span>Bleibt stehen, bis du sie löschst.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <p class="o-cap tl__cap" aria-hidden="true"><span>Alle Ansichten sind Beispiele.</span></p>
+    </div>
+  </section>
+
+  <!-- Kontrolle -->
+  <section class="o-sec">
+    <div class="wrap o-show">
+      <div class="o-show__copy">
+        <p class="o-kicker" data-reveal>Kontrolle</p>
+        <h2 class="o-h2" data-reveal style="--i:1">Was nicht passt, blendest du aus.</h2>
+        <p class="o-text" data-reveal style="--i:2">Gäste posten ohne Freigabe, damit es live bleibt. Dafür siehst du im Studio jedes Bild zu deinen Events.</p>
+      </div>
+      <div class="o-show__visual" data-reveal>
+        <StudioShots />
+        <p class="o-cap" aria-hidden="true"><span>Beispielansicht</span></p>
+      </div>
+      <ul class="o-points o-show__points" data-reveal>
+        <li><Icon name="shield" /><b>Ausblenden</b><span>Du siehst alle Shots der letzten 24 Stunden. Ein Tipp blendet einen aus.</span></li>
+        <li><Icon name="megaphone" /><b>Melden</b><span>Gäste können Shots melden. Nach drei Meldungen ist ein Shot ausgeblendet, bis das Spots-Team ihn geprüft hat.</span></li>
+        <li><Icon name="lock" /><b>Grenzen</b><span>Posten geht nur mit Konto. Pro Stunde sind höchstens 20 Shots pro Person möglich.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Kosten und was noch fehlt -->
+  <section class="o-sec o-sec--line">
+    <div class="wrap o-notes">
+      <div class="o-note" data-reveal>
+        <p class="o-tag">Kosten</p>
+        <h2 class="o-h3">Storys und Shots kosten nichts.</h2>
+        <p>Du postest so viele Storys, wie du willst. Für Shots von Gästen zahlst du auch nichts.</p>
+      </div>
+      <div class="o-note o-note--open" data-reveal style="--i:1">
+        <p class="o-tag">Noch nicht dabei</p>
+        <h2 class="o-h3">Das kann Spots noch nicht.</h2>
+        <ul>
+          <li>Videos in Storys und Shots</li>
+          <li>Shots für ein einzelnes Event abschalten</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="o-sec o-sec--line">
+    <div class="wrap os-faq">
+      <div class="o-head"><h2 class="o-h2" data-reveal>Fragen zu Storys und Shots</h2></div>
+      <Faq items={faq} group="fragen" />
+    </div>
+  </section>
+</OrganizerLayout>
+
+<script>
+  import { initTabs } from '../../scripts/tabs';
+  document.querySelectorAll<HTMLElement>('[data-tl]').forEach((root) => initTabs(root, { swipe: root.querySelector<HTMLElement>('[data-tl-stage]') }));
+</script>
+
+<style>
+  /* Kopf: Story und Shot nebeneinander */
+  .duo { display: flex; justify-content: center; align-items: flex-start; gap: clamp(0.6rem, 3vw, 1.25rem); --pw: clamp(150px, 42vw, 240px); }
+  .duo :global(.phone:last-child) { margin-top: 2.5rem; }
+  @media (min-width: 900px) { .s2-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+
+  /* Zeitleiste */
+  .tl__tabs { display: none; }
+  .tl__hint { display: none; }
+  .tl__panels { display: grid; gap: 3.5rem; }
+  .tl__panel { display: grid; gap: 1.75rem; align-items: center; }
+  .tl__visual { display: grid; justify-items: center; --pw: clamp(230px, 64vw, 290px); }
+  .tl__copy { display: grid; gap: 0.9rem; align-content: start; }
+  .tl__copy > p { color: var(--text-dim); max-width: 34rem; }
+  .tl__time { font-size: 0.9375rem; font-weight: 700; color: var(--magenta-hi) !important; }
+  .tl__cap { margin-top: 1.5rem; justify-content: flex-start; }
+
+  /* Mit JavaScript: vier Zeitpunkte auf einer Linie, nur der gewählte ist zu sehen */
+  :global(.js) .tl__hint { display: block; }
+  :global(.js) .tl__tabs { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); margin-bottom: 2.25rem; }
+  :global(.js) .tl__tabs::before { content: ''; position: absolute; left: 0; right: 0; top: 0.55rem; height: 2px; background: rgb(255 255 255 / 0.16); }
+  .tl__tabs button { position: relative; display: grid; gap: 0.2rem; justify-items: start; align-content: start; padding: 1.6rem 0.25rem 0.5rem 0; border: 0; background: none; color: var(--text-faint); text-align: left; cursor: pointer; transition: color 0.2s var(--ease); }
+  .tl__tabs button::before { content: ''; position: absolute; left: 0; top: 0; width: 1.2rem; height: 1.2rem; border-radius: 50%; background: var(--ink); border: 2px solid rgb(255 255 255 / 0.35); transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease), box-shadow 0.2s var(--ease); }
+  .tl__tabs button b { font-stretch: 82%; font-size: clamp(1.25rem, 5.4vw, 2rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1; }
+  .tl__tabs button span { font-size: 0.875rem; font-weight: 600; }
+  .tl__tabs button:hover { color: var(--text); }
+  .tl__tabs button[aria-selected='true'] { color: var(--text); }
+  .tl__tabs button[aria-selected='true']::before { background: var(--magenta); border-color: var(--magenta); box-shadow: 0 0 0 6px rgb(201 34 171 / 0.3); }
+  :global(.js) .tl__panels { gap: 0; touch-action: pan-y; }
+  :global(.js) .tl__panel { grid-area: 1 / 1; visibility: hidden; }
+  :global(.js) .tl__panel.is-active { visibility: inherit; }
+  :global(.js) .tl__time { display: none; }
+  .tl.is-live .tl__panel.is-active { animation: tl-in 0.4s var(--ease) both; }
+  @keyframes tl-in { from { opacity: 0; transform: translateY(10px); } }
+  @media (max-width: 479px) { .tl__tabs button span { display: none; } }
+  @media (min-width: 900px) {
+    .tl__panel { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 4.5rem; }
+    .tl__visual--phone { --pw: clamp(250px, 21vw, 290px); }
+  }
+</style>

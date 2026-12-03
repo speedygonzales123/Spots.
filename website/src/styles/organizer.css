@@ -184,6 +184,21 @@ body.theme-light { font-size: clamp(1.0625rem, 0.98rem + 0.35vw, 1.125rem); }
 .o-vs__card dt { font-size: 0.9375rem; font-weight: 700; color: var(--text-faint); }
 .o-vs__card dd { margin: 0; font-size: 1.125rem; font-weight: 600; }
 
+/* Gegenüberstellung als Tabelle. Auf dem Handy wird jede Zeile zu einem Block mit zwei Spalten. */
+.o-table { width: 100%; border-collapse: collapse; }
+.o-table thead th { padding: 0 1rem 1rem 0; text-align: left; font-stretch: 90%; font-size: clamp(1.4375rem, 2.4vw, 1.75rem); font-weight: 800; letter-spacing: -0.02em; }
+.o-table tbody tr { border-top: 1px solid var(--line); }
+.o-table tbody th { width: 22%; padding: 1.1rem 1rem 1.1rem 0; text-align: left; vertical-align: top; font-size: 0.9375rem; font-weight: 700; color: var(--text-faint); }
+.o-table td { padding: 1.1rem 1rem 1.1rem 0; vertical-align: top; font-size: 1.125rem; font-weight: 600; }
+@media (max-width: 699px) {
+  .o-table, .o-table tbody { display: block; }
+  .o-table thead { display: none; }
+  .o-table tbody tr { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem 1rem; padding: 1rem 0; }
+  .o-table tbody th { grid-column: 1 / -1; width: auto; padding: 0; }
+  .o-table td { padding: 0; font-size: 1.0625rem; }
+  .o-table td::before { content: attr(data-col); display: block; margin-bottom: 0.15rem; font-size: 0.875rem; font-weight: 700; color: var(--accent-text); }
+}
+
 /* Große Zahlen */
 .o-nums { display: grid; }
 .o-nums li { display: grid; gap: 0.4rem; align-content: start; padding: 1.5rem 0; }

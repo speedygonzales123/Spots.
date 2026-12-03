@@ -11,7 +11,7 @@ export const stations = [
   },
   {
     label: 'Gäste anlocken',
-    href: '/veranstalter/storys-und-shots/', // wird /veranstalter/gaeste-anlocken/, sobald die Seite neu gebaut ist
+    href: '/veranstalter/gaeste-anlocken/',
     teaser: 'Storys von dir, Shots von deinen Gästen. So sieht man, was bei dir los ist.',
     handover: 'Die Leute haben dich gefunden. Jetzt sollen sie Lust bekommen.',
   },

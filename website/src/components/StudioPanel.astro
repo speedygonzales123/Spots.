@@ -126,7 +126,8 @@ const label = `Beispielansicht von Spots Studio. ${tabs.find((t) => t.key === ta
   /* Alle Reiter liegen übereinander, damit die Karte beim Umschalten ihre Höhe behält */
   .sp__panels { display: grid; touch-action: pan-y; }
   .sp__panel { grid-area: 1 / 1; visibility: hidden; }
-  .sp__panel.is-active { visibility: visible; }
+  /* „inherit“ statt „visible“: Steht die Karte in einem ausgeblendeten Bereich, bleibt auch der Reiter unsichtbar. */
+  .sp__panel.is-active { visibility: inherit; }
   .sp.is-live .sp__panel.is-active { animation: sp-in 0.35s var(--ease) both; }
   @keyframes sp-in { from { opacity: 0; transform: translateY(8px); } }
   .sp__body { display: grid; gap: 0.6rem; align-content: start; }

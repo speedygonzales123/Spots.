@@ -2,7 +2,8 @@
 // Erwartet im Wurzelelement Schaltflächen mit role="tab" und aria-controls auf die zugehörigen Bereiche.
 // Der aktive Bereich trägt die Klasse „is-active“. Nach dem ersten Wechsel bekommt die Wurzel „is-live“
 // (ab dann dürfen Einblend-Animationen laufen). Offene <details> in verlassenen Bereichen werden geschlossen.
-export function initTabs(root: HTMLElement, options: { swipe?: HTMLElement | null } = {}): void {
+// „onChange“ meldet jeden Wechsel mit der Nummer des neuen Bereichs (ab 0).
+export function initTabs(root: HTMLElement, options: { swipe?: HTMLElement | null; onChange?: (index: number) => void } = {}): void {
   const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
   if (tabs.length === 0) return;
   const panels = tabs.map((tab) => document.getElementById(tab.getAttribute('aria-controls') ?? ''));
@@ -20,6 +21,7 @@ export function initTabs(root: HTMLElement, options: { swipe?: HTMLElement | nul
       });
       root.classList.add('is-live');
       current = next;
+      options.onChange?.(next);
     }
     if (focus) tabs[next].focus();
   };

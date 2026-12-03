@@ -13,7 +13,7 @@ Die erste Fassung (weiter unten beschrieben) war Noyan und Jacint zu schwach: ke
 |---|---|---|---|
 | – | Übersicht | `/veranstalter/` | neu gebaut |
 | 1 | Sichtbar werden | `/veranstalter/sichtbar-werden/` | neu gebaut |
-| 2 | Gäste anlocken | `/veranstalter/gaeste-anlocken/` | offen (Station verlinkt vorläufig auf die alte Seite `storys-und-shots`) |
+| 2 | Gäste anlocken | `/veranstalter/gaeste-anlocken/` | neu gebaut (alte Seite `storys-und-shots` gelöscht) |
 | 3 | Event anlegen | `/veranstalter/event-anlegen/` | offen (vorläufig alte Seite `events`) |
 | 4 | Tickets | `/veranstalter/tickets/` | offen (vorläufig `events/#tickets`); enthält auch „Einblick in die Verkäufe“ |
 | 5 | Auswerten | `/veranstalter/auswertung/` | offen (vorläufig alte Seite `statistik`) |
@@ -32,7 +32,7 @@ Die erste Fassung (weiter unten beschrieben) war Noyan und Jacint zu schwach: ke
 - [x] Grundlage: Schrift-Skala, Stationen-Leiste unter der Kopfzeile (Handy: wischbar mit „Schritt 2 von 6“, Desktop: Linie mit sechs Punkten), Block „Weiter“ am Seitenende mit Übergabe-Satz, Menü mit den Stationen in Reihenfolge, größeres Logo (auch auf der Gäste-Seite), neue Bausteine in `organizer.css`, Mini-Ansichten (`Vignette`)
 - [x] Übersicht: Hero mit Radar, „Eine Nacht mit Spots“ (sechs Stationen, auf dem Handy zum Wischen), drei Produkt-Zahlen (0 €, 10 km, 24 h), „Für wen“, 5 Fragen
 - [x] Station 1 Sichtbar werden: drei Bild-Text-Reihen (Radar, Entdecken, Merkliste), Vergleich „Post im Feed / Punkt auf dem Radar“, Kosten und „Noch nicht dabei“, 5 Fragen. Neuer Screen `SavedScreen` (Merkliste), nach `src/screens/SavedEventsScreen.tsx` gezeichnet.
-- [ ] Station 2 Gäste anlocken (Zeitleiste eines Abends; Screen „Shots ausblenden im Studio“ fehlt noch)
+- [x] Station 2 Gäste anlocken: Gegenüberstellung Storys / Live Shots als Tabelle, Zeitleiste des Abends zum Antippen (18:00, 20:30, 01:12, Sonntag), Kontrolle im Studio, Kosten und „Noch nicht dabei“, 5 Fragen. Neuer Screen `StudioShots` (Shots ausblenden), nach `src/features/studio/EventShotsCard.tsx` gezeichnet. Dabei behoben: In ausgeblendeten Reitern schien Inhalt durch, auf der Startseite die Radar-Vorschau über den anderen Ansichten (`visibility: inherit` statt `visible`).
 - [ ] Station 3 Event anlegen (Schritte zum Antippen; Screen „Team-Karte“ fehlt noch)
 - [ ] Station 4 Tickets (Weg in drei Bildern; Screens „Ticketarten auf der Eventseite“ und „Ticketarten im Studio“ fehlen noch)
 - [ ] Station 5 Auswerten (Dashboard und Trichter; Zahlen-Reiter nach der App nachzeichnen)
@@ -45,6 +45,7 @@ Die erste Fassung (weiter unten beschrieben) war Noyan und Jacint zu schwach: ke
 |---|---|---|
 | Übersicht | 6,4 Bildschirme | 4,9 |
 | Station 1 | 10,2 | 6,8 |
+| Station 2 | 7,9 | 5,9 |
 
 **Daten nötig von Jacint**
 - Club-Registrierung in der veröffentlichten App („Konten für alle“), sonst stimmt der Ablauf in Station 6 nicht.
