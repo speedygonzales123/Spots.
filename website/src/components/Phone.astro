@@ -1,11 +1,13 @@
 ---
 // Telefonrahmen für die App-Mockups. Der Inhalt ist rein dekorativ; „label“ beschreibt ihn für Screenreader.
-interface Props { label: string; class?: string; time?: string }
-const { label, class: cls, time = '22:47' } = Astro.props;
+// „interactive“: Der Inhalt enthält echte Schaltflächen (z. B. die Punkte im Radar). Dann ist der Rahmen eine
+// Gruppe statt eines Bildes, und der Bildschirm markiert seine dekorativen Teile selbst mit aria-hidden.
+interface Props { label: string; class?: string; time?: string; interactive?: boolean }
+const { label, class: cls, time = '22:47', interactive = false } = Astro.props;
 ---
-<div class:list={['phone', cls]} role="img" aria-label={label}>
-  <div class="phone__screen" aria-hidden="true">
-    <div class="scr" style="pointer-events:none"><div class="scr__status"><span>{time}</span><span></span></div></div>
+<div class:list={['phone', cls]} role={interactive ? 'group' : 'img'} aria-label={label}>
+  <div class="phone__screen" aria-hidden={interactive ? undefined : 'true'}>
+    <div class="scr" style="pointer-events:none" aria-hidden={interactive ? 'true' : undefined}><div class="scr__status"><span>{time}</span><span></span></div></div>
     <slot />
   </div>
 </div>

@@ -1,9 +1,12 @@
 ---
 // Live-Radar. Die Karte ist eine abstrahierte Fächerstadt: Straßen strahlen vom Mittelpunkt aus – wie der Radar selbst.
+// „preview“: Vorschau der ersten Party ist geöffnet.
+// „interactive“: Die Punkte sind Schaltflächen, ein Tipp öffnet die Vorschau der Party (nur zusammen mit
+// <Phone interactive>). Ohne diese Angabe ist die Ansicht ein reines Bild wie bisher.
 import Icon from '../Icon.astro';
 import Tabs from '../Tabs.astro';
-interface Props { preview?: boolean }
-const { preview = false } = Astro.props;
+interface Props { preview?: boolean; interactive?: boolean }
+const { preview = false, interactive = false } = Astro.props;
 const cx = 150;
 const cy = 178;
 const rays = Array.from({ length: 32 }, (_, i) => {
@@ -11,10 +14,18 @@ const rays = Array.from({ length: 32 }, (_, i) => {
   return { x1: cx + Math.cos(a) * 20, y1: cy + Math.sin(a) * 20, x2: cx + Math.cos(a) * 330, y2: cy + Math.sin(a) * 330, major: i % 4 === 0 };
 });
 const venues = [[18, 22], [84, 40], [40, 84], [62, 14], [90, 78], [12, 58], [55, 70]];
+// Beispiel-Partys der Ansicht (keine echten Events).
+const parties = [
+  { x: 29, y: 31, delay: '.5s', fly: 1, later: false, kick: 'Live · bis 05:00', title: 'Tiefgang', meta: 'Techno · Kellerclub · 0,4 km' },
+  { x: 71, y: 60, delay: '.9s', fly: 2, later: false, kick: 'Live · bis 03:00', title: 'Sundowner Sessions', meta: 'House · Dachterrasse · 1,1 km' },
+  { x: 25, y: 69, delay: '1.3s', fly: 3, later: false, kick: 'Live · bis 04:00', title: 'Gelbphase', meta: 'Drum & Bass · Kollektiv Nord · 2,3 km' },
+  { x: 76, y: 25, delay: '1.7s', fly: 4, later: true, kick: 'Startet 23:00', title: 'Neonlicht', meta: 'House · Halle 3 · 1,8 km' },
+];
+const hide = interactive ? 'true' : undefined;
 ---
-<div class="scr">
+<div class="scr" data-radar={interactive ? '' : undefined}>
   <div class="radar-map">
-    <svg viewBox="0 0 300 380" preserveAspectRatio="xMidYMid slice">
+    <svg viewBox="0 0 300 380" preserveAspectRatio="xMidYMid slice" aria-hidden={hide}>
       <path d="M-10 60C30 120 8 190 30 250s20 90 4 140h-50V60Z" fill="#101013" />
       <path d="M-4 60C36 120 14 190 36 250s20 90 4 140" fill="none" stroke="#24232a" stroke-width="5" />
       {rays.map((r) => <line x1={r.x1} y1={r.y1} x2={r.x2} y2={r.y2} stroke={r.major ? '#322f39' : '#27252d'} stroke-width={r.major ? 2.2 : 1.1} />)}
@@ -27,20 +38,31 @@ const venues = [[18, 22], [84, 40], [40, 84], [62, 14], [90, 78], [12, 58], [55,
     <div class="radar-sweep"></div>
     {venues.map(([x, y]) => <span class="vdot" style={`left:${x}%;top:${y}%`}></span>)}
     <span class="radar-me"></span>
-    <span class="pin" style="left:29%;top:31%;--d:.5s"><span class="fly fly--1"></span></span>
-    <span class="pin" style="left:71%;top:60%;--d:.9s"><span class="fly fly--2"></span></span>
-    <span class="pin" style="left:25%;top:69%;--d:1.3s"><span class="fly fly--3"></span></span>
-    <span class="pin pin--later" style="left:76%;top:25%;--d:1.7s"><span class="fly fly--4"></span></span>
+    {interactive
+      ? parties.map((p, i) => (
+          <>
+            <button type="button" class:list={['pin', { 'pin--later': p.later }]} style={`left:${p.x}%;top:${p.y}%;--d:${p.delay}`} data-radar-pin aria-expanded={preview && i === 0 ? 'true' : 'false'} aria-label={p.title}>
+              <span class:list={['fly', `fly--${p.fly}`]}></span>
+            </button>
+            <div class:list={['radar-prev', 'radar-prev--tap', { 'is-open': preview && i === 0 }]} data-radar-prev>
+              <span class:list={['fly', `fly--${p.fly}`]}></span>
+              <div><div class:list={['kick', { 'kick--later': p.later }]}>{p.kick}</div><div class="etitle">{p.title}</div><div class="emeta">{p.meta}</div></div>
+            </div>
+          </>
+        ))
+      : parties.map((p) => (
+          <span class:list={['pin', { 'pin--later': p.later }]} style={`left:${p.x}%;top:${p.y}%;--d:${p.delay}`}><span class:list={['fly', `fly--${p.fly}`]}></span></span>
+        ))}
   </div>
-  <div class="pill pill--l"><Icon name="pin" />Karlsruhe<Icon name="down" /></div>
-  <div class="pill pill--r"><Icon name="sliders" />30 km</div>
-  {preview && (
+  <div class="pill pill--l" aria-hidden={hide}><Icon name="pin" />Karlsruhe<Icon name="down" /></div>
+  <div class="pill pill--r" aria-hidden={hide}><Icon name="sliders" />30 km</div>
+  {preview && !interactive && (
     <div class="radar-prev">
       <span class="fly fly--1"></span>
       <div><div class="kick">Live · bis 05:00</div><div class="etitle">Tiefgang</div><div class="emeta">Techno · Kellerclub · 0,4 km</div></div>
     </div>
   )}
-  <div class="radar-panel">
+  <div class="radar-panel" aria-hidden={hide}>
     <div class="panel-head"><b>Partys heute</b><span>Alle ›</span></div>
     <div class="panel-sub">3 laufen gerade · 1 startet später</div>
     <div class="erow">
@@ -54,5 +76,25 @@ const venues = [[18, 22], [84, 40], [40, 84], [62, 14], [90, 78], [12, 58], [55,
       <Icon name="heart" />
     </div>
   </div>
-  <Tabs active="radar" />
+  {interactive ? <div aria-hidden="true"><Tabs active="radar" /></div> : <Tabs active="radar" />}
 </div>
+
+<script>
+  // Radar zum Antippen: Ein Tipp auf einen Punkt öffnet die Vorschau dieser Party, ein zweiter Tipp
+  // oder ein Tipp auf die Karte schließt sie wieder. Die Texte stehen fertig im HTML, hier wird nur umgeschaltet.
+  document.querySelectorAll<HTMLElement>('[data-radar]').forEach((radar) => {
+    const pins = [...radar.querySelectorAll<HTMLButtonElement>('[data-radar-pin]')];
+    const cards = [...radar.querySelectorAll<HTMLElement>('[data-radar-prev]')];
+    const open = (index: number) => {
+      pins.forEach((pin, n) => pin.setAttribute('aria-expanded', String(n === index)));
+      cards.forEach((card, n) => card.classList.toggle('is-open', n === index));
+    };
+    pins.forEach((pin, n) => {
+      pin.addEventListener('click', (event) => {
+        event.stopPropagation();
+        open(pin.getAttribute('aria-expanded') === 'true' ? -1 : n);
+      });
+    });
+    radar.querySelector('.radar-map')?.addEventListener('click', () => open(-1));
+  });
+</script>

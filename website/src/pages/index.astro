@@ -47,9 +47,10 @@ const rays = Array.from({ length: 32 }, (_, i) => ((i * 11.25) * Math.PI) / 180)
           {rays.map((a) => <line x1={Math.cos(a) * 70} y1={Math.sin(a) * 70} x2={Math.cos(a) * 300} y2={Math.sin(a) * 300} />)}
           {[70, 130, 190, 250, 299].map((r) => <circle r={r} />)}
         </svg>
-        <Phone label="Beispielansicht der App: Live-Radar von Karlsruhe mit laufenden Partys als pinke Punkte und einer Liste der Partys von heute.">
-          <RadarScreen />
+        <Phone interactive label="Beispielansicht der App: Live-Radar von Karlsruhe mit laufenden Partys als pinke Punkte und einer Liste der Partys von heute. Tippe auf einen Punkt, um die Vorschau der Party zu sehen.">
+          <RadarScreen interactive />
         </Phone>
+        <p class="cap" aria-hidden="true"><span>Beispielansicht</span><span class="cap__tip">Tippe auf einen Punkt</span></p>
       </div>
     </div>
   </section>
@@ -107,8 +108,8 @@ const rays = Array.from({ length: 32 }, (_, i) => ((i * 11.25) * Math.PI) / 180)
             </details>
           </div>
           <div class="demo__visual">
-            <Phone label="Beispielansicht der App: Radar mit geöffneter Vorschau einer laufenden Techno-Party, 400 Meter entfernt."><RadarScreen preview /></Phone>
-            <p class="cap" aria-hidden="true">Beispielansicht</p>
+            <Phone interactive label="Beispielansicht der App: Radar mit geöffneter Vorschau einer laufenden Techno-Party, 400 Meter entfernt. Tippe auf einen Punkt, um die Vorschau einer anderen Party zu sehen."><RadarScreen interactive preview /></Phone>
+            <p class="cap" aria-hidden="true"><span>Beispielansicht</span><span class="cap__tip">Tippe auf einen Punkt</span></p>
           </div>
         </article>
 
@@ -258,7 +259,7 @@ const rays = Array.from({ length: 32 }, (_, i) => ((i * 11.25) * Math.PI) / 180)
     .hero__cta :global(.stores) { gap: 0.6rem; }
     .hero__cta :global(.store) { gap: 0.55rem; padding: 0.5rem 0.95rem 0.5rem 0.8rem; font-size: 1.0625rem; white-space: nowrap; }
   }
-  .hero__visual { position: relative; display: grid; place-items: center; --pw: clamp(250px, 74vw, 320px); }
+  .hero__visual { position: relative; display: grid; place-items: center; gap: 1rem; --pw: clamp(250px, 74vw, 320px); }
   .hero__rings { position: absolute; z-index: -1; left: 50%; top: 46%; width: 250%; max-width: none; translate: -50% -50%; fill: none; stroke: rgb(243 238 230 / 0.075); stroke-width: 0.8; -webkit-mask: radial-gradient(circle, #000 30%, transparent 68%); mask: radial-gradient(circle, #000 30%, transparent 68%); }
   .hero__rings circle { stroke: rgb(226 60 196 / 0.3); }
   @media (min-width: 900px) {
@@ -301,7 +302,10 @@ const rays = Array.from({ length: 32 }, (_, i) => ((i * 11.25) * Math.PI) / 180)
   .demo__copy .lead b, .demo__copy .ticks b { color: var(--text); font-weight: 700; }
   .demo__visual { position: relative; display: grid; justify-items: center; gap: 0.9rem; --pw: clamp(230px, 64vw, 300px); isolation: isolate; touch-action: pan-y; }
   .demo__visual::before { content: ''; position: absolute; z-index: -1; top: 50%; left: 50%; translate: -50% -50%; width: min(125%, 30rem); aspect-ratio: 1; border-radius: 50%; border: 1px solid rgb(226 60 196 / 0.28); box-shadow: 0 0 0 clamp(2.5rem, 7vw, 4.5rem) rgb(226 60 196 / 0.035), inset 0 0 0 clamp(2.5rem, 7vw, 4.5rem) rgb(226 60 196 / 0.03); pointer-events: none; }
-  .cap { font-stretch: 125%; font-size: 0.66rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-faint); }
+  .cap { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.2rem 0.9rem; font-stretch: 125%; font-size: 0.66rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-faint); }
+  /* Hinweis zum Antippen: nur mit JavaScript, sonst passiert beim Tippen nichts */
+  .cap__tip { display: none; color: var(--accent-text); }
+  :global(.js) .cap__tip { display: inline; }
 
   /* „Mehr dazu“ zum Aufklappen */
   .more { width: 100%; }
