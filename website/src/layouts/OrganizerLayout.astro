@@ -1,30 +1,68 @@
 ---
-// Rahmen für alle Seiten unter /veranstalter/: heller Bereich, gemeinsame Styles, auf Unterseiten der
-// Zurück-Link und „Weiter“ zur nächsten Seite, am Ende die Karte „Partner werden“.
+// Rahmen für alle Seiten unter /veranstalter/: heller Bereich und gemeinsame Styles.
+// Mit „step“ (1–6) ist die Seite eine Station der Reise: Oben steht die Stationen-Leiste, am Ende übergibt
+// der Block „Weiter“ an die nächste Station. Ohne „step“ ist es die Übersicht.
 import Base from './Base.astro';
 import Icon from '../components/Icon.astro';
+import { stations } from '../config/veranstalter';
 import '../styles/organizer.css';
 
 interface Props {
   title: string;
   description: string;
   jsonLd?: Record<string, unknown>[];
-  /** Unterseite: zeigt oben „Für Veranstalter“ als Weg zurück zur Übersicht. */
-  sub?: boolean;
-  /** Karte „Weiter“ am Seitenende. */
-  next?: { href: string; label: string; text: string };
-  /** Abschluss-Karte „Partner werden“ (auf der Formular-Seite aus). */
+  /** Station der Reise, 1 bis 6. */
+  step?: number;
+  /** Abschluss-Karte „Partner werden“ (für die Übersicht). */
   band?: boolean;
+  /** Alt, nur noch für die Seiten, die noch nicht neu gebaut sind: Zurück-Link und Karte „Weiter“. */
+  sub?: boolean;
+  next?: { href: string; label: string; text: string };
 }
-const { title, description, jsonLd = [], sub = false, next, band = true } = Astro.props;
+const { title, description, jsonLd = [], step, band = false, sub = false, next } = Astro.props;
+const total = stations.length;
+const current = step ? stations[step - 1] : undefined;
+const upcoming = step && step < total ? stations[step] : undefined;
+const previous = step && step > 1 ? stations[step - 2] : undefined;
 ---
 <Base title={title} description={description} og="/og-veranstalter.png" audience="organizer" theme="light" jsonLd={jsonLd}>
+  {current && (
+    <nav class="o-rail" aria-label="Stationen für Veranstalter" data-rail>
+      <div class="wrap o-rail__in">
+        <p class="o-rail__count">Schritt {step} von {total}</p>
+        <ol class="o-rail__list">
+          {stations.map((s, i) => (
+            <li class:list={{ 'is-done': i + 1 < step!, 'is-current': i + 1 === step }}>
+              <a href={s.href} aria-current={i + 1 === step ? 'step' : undefined}><b>{i + 1}</b>{s.label}</a>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </nav>
+  )}
   {sub && (
     <nav class="wrap o-back" aria-label="Zurück">
       <a href="/veranstalter/"><Icon name="back" />Für Veranstalter</a>
     </nav>
   )}
+
   <slot />
+
+  {upcoming && (
+    <section class="o-go">
+      <div class="wrap">
+        <a class="o-go__card on-ink" href={upcoming.href}>
+          <p class="o-go__label">Weiter mit Schritt {step! + 1} von {total}</p>
+          <p class="o-go__lead">{upcoming.handover}</p>
+          <p class="o-go__title">{upcoming.label}<span class="o-go__arrow"><Icon name="arrow" /></span></p>
+        </a>
+        <p class="o-go__more">
+          <a href={previous ? previous.href : '/veranstalter/'}>Zurück: {previous ? previous.label : 'Übersicht'}</a>
+          {step! + 1 < total && <a href={stations[total - 1].href}>Direkt Partner werden</a>}
+        </p>
+      </div>
+    </section>
+  )}
   {next && (
     <section class="o-sec o-sec--line">
       <div class="wrap">
@@ -42,9 +80,9 @@ const { title, description, jsonLd = [], sub = false, next, band = true } = Astr
       <div class="wrap">
         <div class="o-band__in on-ink">
           <div class="o-band__copy">
-            <p class="o-kicker">Start in Karlsruhe</p>
-            <h2 class="o-h2">Werde einer unserer ersten Partner.</h2>
-            <p>Kostenlos, ohne Abo und ohne Vertrag. Wir melden uns innerhalb von zwei Werktagen.</p>
+            <p class="o-kicker">Schritt {total} von {total}</p>
+            <h2 class="o-h2">Bereit? Dann schreib uns.</h2>
+            <p>Vier Angaben reichen. Wir melden uns innerhalb von zwei Werktagen.</p>
           </div>
           <a class="o-btn o-btn--magenta" href="/veranstalter/partner-werden/">Partner werden <Icon name="arrow" /></a>
         </div>
@@ -52,3 +90,10 @@ const { title, description, jsonLd = [], sub = false, next, band = true } = Astr
     </section>
   )}
 </Base>
+
+<script>
+  // Stationen-Leiste auf dem Handy: die aktuelle Station in die Mitte der wischbaren Leiste holen.
+  const rail = document.querySelector<HTMLElement>('[data-rail] .o-rail__list');
+  const active = rail?.querySelector<HTMLElement>('.is-current');
+  if (rail && active) rail.scrollLeft = active.offsetLeft - (rail.clientWidth - active.offsetWidth) / 2;
+</script>

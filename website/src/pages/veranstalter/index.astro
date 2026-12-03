@@ -1,18 +1,28 @@
 ---
-// Übersicht für Veranstalter: kompakt, Details stehen auf den Unterseiten.
+// Übersicht für Veranstalter: der Einstieg in die Reise. Sie zeigt die sechs Stationen in ihrer Reihenfolge,
+// die Details stehen auf den Stationsseiten.
 import OrganizerLayout from '../../layouts/OrganizerLayout.astro';
 import Phone from '../../components/Phone.astro';
 import Icon from '../../components/Icon.astro';
 import Faq from '../../components/Faq.astro';
-import StudioPanel from '../../components/StudioPanel.astro';
+import Vignette from '../../components/Vignette.astro';
 import RadarScreen from '../../components/screens/RadarScreen.astro';
-import { tiles, steps } from './_inhalt';
+import { stations } from '../../config/veranstalter';
+
+const kinds = ['radar', 'story', 'event', 'tickets', 'stats', 'form'] as const;
+
+const audiences = [
+  { title: 'Clubs', text: 'Jede Clubnacht steht als eigenes Event auf der Karte.' },
+  { title: 'Bars', text: 'Geht auch ohne Tickets. Dann führt der Knopf am Event zur Route.' },
+  { title: 'Kollektive', text: 'Heute hier, nächste Woche woanders. Jedes Event hat seine eigene Adresse.' },
+  { title: 'Konzerte', text: 'Kategorie „Konzert“ wählen, Ticket-Link dazu, fertig.' },
+];
 
 const faq = [
-  { q: 'Was kostet mich Spots?', a: 'Nichts. Dein Profil, deine Events und deine Statistik sind kostenlos – ohne Abo, ohne Grundgebühr und ohne Vertragslaufzeit.' },
-  { q: 'Wie schnell ist mein Event online?', a: 'Nach der Freischaltung sofort. Du legst das Event an, stellst den Schalter „Live in Spots“ an und es erscheint auf dem Radar und in Entdecken.' },
-  { q: 'Mein Club taucht schon in Spots auf – wie kommt das?', a: 'Spots zeigt auch Events aus öffentlichen Quellen, zum Beispiel von Ticketanbietern. Schreib uns, dann klären wir, wie deine eigenen Events dazukommen.' },
-  { q: 'Wer sieht meine Statistik?', a: 'Nur du, dein Team und das Spots-Team. Du siehst zusammengefasste Zahlen pro Event – keine Daten über einzelne Gäste.' },
+  { q: 'Was kostet mich Spots?', a: 'Nichts. Profil, Events, Storys und Zahlen sind kostenlos. Es gibt kein Abo und keine Vertragslaufzeit.' },
+  { q: 'Verkauft Spots meine Tickets?', a: 'Noch nicht. Du verlinkst deinen eigenen Shop, der Kauf läuft dort. Ein Verkauf direkt in Spots ist geplant.' },
+  { q: 'Wie schnell ist mein Event online?', a: 'Nach der Freischaltung sofort. Du stellst den Schalter „Live in Spots“ an, und dein Event steht auf dem Radar und in Entdecken.' },
+  { q: 'Mein Club steht schon in Spots. Woher kommt das?', a: 'Spots zeigt auch Events aus öffentlichen Quellen, zum Beispiel von Ticketanbietern. Schreib uns, dann klären wir, wie deine eigenen Events dazukommen.' },
   { q: 'Gibt es Spots nur in Karlsruhe?', a: 'Wir starten in Karlsruhe und wachsen Stadt für Stadt. Du veranstaltest woanders? Schreib uns trotzdem.' },
 ];
 
@@ -21,93 +31,83 @@ const jsonLd = [
 ];
 ---
 <OrganizerLayout
-  title="Spots für Veranstalter – Mehr Gäste für deine Nacht"
-  description="Bring dein Event auf den Live-Radar von Spots: kostenlos eintragen, eigene Storys posten, Statistik sehen. Jetzt Partner werden – Start in Karlsruhe."
+  title="Spots für Veranstalter – Dein Event auf dem Radar der Nacht"
+  description="Spots zeigt dein Event den Leuten, die heute Abend rausgehen: auf dem Live-Radar, in Entdecken und mit Storys. Kostenlos für Clubs, Bars und Kollektive. Start in Karlsruhe."
   jsonLd={jsonLd}
+  band
 >
-  <!-- Hero: links der Nutzen, rechts Spots Studio zum Umschalten -->
-  <section class="oh">
-    <div class="wrap oh__in">
-      <div class="oh__copy">
-        <p class="o-kicker" data-reveal>Für Clubs, Bars &amp; Event-Crews</p>
-        <h1 class="o-h1" data-reveal style="--i:1">Dein Event.<br />Auf ihrem <em>Radar.</em></h1>
-        <p class="o-lead" data-reveal style="--i:2">Spots zeigt deine Party den Leuten, die heute Abend noch nicht wissen, wohin.</p>
+  <!-- Hero: Der Text spricht vom Gast, der heute Nacht sucht. Das Bild zeigt genau das: den Radar. -->
+  <section class="o-top">
+    <div class="wrap o-top__in">
+      <div class="o-top__copy">
+        <p class="o-kicker" data-reveal>Für Clubs, Bars und Kollektive</p>
+        <h1 class="o-h1" data-reveal style="--i:1">Heute Nacht sucht jemand <em>deine Party.</em></h1>
+        <p class="o-lead" data-reveal style="--i:2">Spots ist die Karte für Leute, die jetzt losgehen. Läuft dein Event, bist du drauf. Das kostet dich nichts.</p>
         <div class="o-cta" data-reveal style="--i:3">
           <a class="o-btn" href="/veranstalter/partner-werden/">Partner werden <Icon name="arrow" /></a>
-          <a class="o-link" href="/veranstalter/so-gehts/">So funktioniert’s</a>
+          <a class="o-link" href="#ablauf">Erst mal ansehen</a>
         </div>
       </div>
-      <div class="oh__visual" data-reveal style="--i:2">
-        <StudioPanel interactive />
-        <p class="o-cap" aria-hidden="true"><span>Beispielansicht</span><span class="o-cap__tip">Tippe auf die Reiter</span></p>
-      </div>
-    </div>
-    <div class="wrap">
-      <ul class="o-card o-facts oh__facts" data-reveal>
-        <li><b>0 €</b><span>Kein Abo, keine Grundgebühr.</span></li>
-        <li><b>Live</b><span>Auf der Karte, solange deine Party läuft.</span></li>
-        <li><b>Karlsruhe</b><span>Hier starten wir.</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- So sehen dich Gäste: Radar zum Antippen -->
-  <section class="o-sec o-sec--line ogs">
-    <div class="wrap og">
-      <div class="og__visual" data-reveal>
-        <Phone interactive label="Beispielansicht der App: Radar mit geöffneter Vorschau einer laufenden Techno-Party, 400 Meter entfernt. Tippe auf einen Punkt, um die Vorschau einer anderen Party zu sehen."><RadarScreen interactive preview /></Phone>
+      <div class="o-top__visual o-glow" data-reveal style="--i:2">
+        <Phone interactive label="Beispielansicht der App: Radar von Karlsruhe am Samstagabend. Das Beispiel-Event „Tiefgang“ läuft und leuchtet als pinker Punkt. Tippe auf einen Punkt, um die Vorschau der Party zu sehen."><RadarScreen interactive preview /></Phone>
         <p class="o-cap" aria-hidden="true"><span>Beispielansicht</span><span class="o-cap__tip">Tippe auf einen Punkt</span></p>
       </div>
-      <div class="og__copy">
-        <p class="o-kicker" data-reveal>So sehen dich Gäste</p>
-        <h2 class="o-h2" data-reveal style="--i:1">Ein pinker Punkt. Mitten in ihrer Nacht.</h2>
-        <p class="o-lead" data-reveal style="--i:2">Läuft dein Event, leuchtet es auf dem Radar. Ein Tipp zeigt Musik, Uhrzeit und Entfernung.</p>
-        <a class="o-link" href="/veranstalter/events/" data-reveal style="--i:3">So legst du ein Event an <Icon name="arrow" /></a>
-      </div>
     </div>
   </section>
 
-  <!-- Funktionen: Kacheln führen auf die Unterseiten -->
-  <section class="o-sec o-sec--line" id="funktionen">
+  <!-- Die Reise: sechs Stationen in fester Reihenfolge -->
+  <section class="o-sec o-dark on-ink" id="ablauf">
     <div class="wrap">
       <div class="o-head">
-        <p class="o-kicker" data-reveal>Funktionen</p>
-        <h2 class="o-h2" data-reveal style="--i:1">Das kannst du mit Spots</h2>
+        <p class="o-kicker" data-reveal>Der Ablauf</p>
+        <h2 class="o-h2" data-reveal style="--i:1">Eine Nacht mit Spots. Sechs Schritte.</h2>
+        <p class="o-lead" data-reveal style="--i:2">Wir zeigen dir alles an einem Beispiel: der Clubnacht „Tiefgang“ im Kellerclub. Von der Karte am Samstagabend bis zu den Zahlen am Sonntag.</p>
       </div>
-      <ul class="o-card o-tiles" data-reveal>
-        {tiles.map((t, i) => (
+      <ol class="o-path" data-reveal>
+        {stations.map((s, i) => (
           <li>
-            <a class="o-tile" href={t.href}>
-              <span class="o-tile__icon"><Icon name={t.icon} /></span>
-              <span class="o-tile__num" aria-hidden="true">0{i + 1}</span>
-              <div class="o-tile__txt">
-                <h3>{t.title}</h3>
-                <p>{t.text}</p>
+            <a class="o-path__item" href={s.href}>
+              <Vignette kind={kinds[i]} />
+              <div class="o-path__txt">
+                <div class="o-path__head"><span class="o-path__num">{i + 1}</span><h3 class="o-h3">{s.label}</h3></div>
+                <p>{s.teaser}</p>
+                <span class="o-path__more">Ansehen <Icon name="arrow" /></span>
               </div>
-              <span class="o-tile__more"><span>Mehr erfahren</span><Icon name="arrow" /></span>
             </a>
           </li>
         ))}
+      </ol>
+      <p class="o-path__hint">Wische durch die sechs Schritte.</p>
+    </div>
+  </section>
+
+  <!-- Drei Zahlen aus dem Produkt (keine Leistungszahlen) -->
+  <section class="o-sec">
+    <div class="wrap">
+      <div class="o-head">
+        <p class="o-kicker" data-reveal>Kurz in Zahlen</p>
+        <h2 class="o-h2" data-reveal style="--i:1">Drei Zahlen, die du kennen solltest.</h2>
+      </div>
+      <ul class="o-nums">
+        <li data-reveal><b>0 €</b><strong>Kosten</strong><span>Profil, Events und Zahlen kosten nichts. Es gibt kein Abo.</span></li>
+        <li data-reveal style="--i:1"><b>10 km</b><strong>Umkreis</strong><span>So weit reicht der Radar zum Start. Gäste können den Kreis verstellen.</span></li>
+        <li data-reveal style="--i:2"><b>24 h</b><strong>Live Shots</strong><span>So lange bleibt ein Shot von deinem Floor. Danach ist er weg.</span></li>
       </ul>
     </div>
   </section>
 
-  <!-- Ablauf: vier Schritte zum Aufklappen -->
-  <section class="o-sec o-sec--line" id="ablauf">
-    <div class="wrap oa">
+  <!-- Für wen -->
+  <section class="o-sec o-sec--line">
+    <div class="wrap">
       <div class="o-head">
-        <p class="o-kicker" data-reveal>So startest du</p>
-        <h2 class="o-h2" data-reveal style="--i:1">In vier Schritten auf dem Radar.</h2>
-        <a class="o-link oa__link" href="/veranstalter/so-gehts/" data-reveal style="--i:2">Alle Schritte im Detail <Icon name="arrow" /></a>
+        <p class="o-kicker" data-reveal>Für wen</p>
+        <h2 class="o-h2" data-reveal style="--i:1">Für alle, die Nächte machen.</h2>
       </div>
-      <div class="o-card o-acc" data-reveal>
-        {steps.map((s, i) => (
-          <details name="ablauf" open={i === 0}>
-            <summary><b>0{i + 1}</b><span>{s.title}</span><i aria-hidden="true"></i></summary>
-            <p>{s.text}</p>
-          </details>
+      <ul class="o-who">
+        {audiences.map((a, i) => (
+          <li data-reveal style={`--i:${i}`}><h3 class="o-h3">{a.title}</h3><p>{a.text}</p></li>
         ))}
-      </div>
+      </ul>
     </div>
   </section>
 
@@ -117,7 +117,7 @@ const jsonLd = [
       <div class="o-head">
         <p class="o-kicker" data-reveal>Fragen von Veranstaltern</p>
         <h2 class="o-h2" data-reveal style="--i:1">Gut zu wissen.</h2>
-        <p class="o-text" data-reveal style="--i:2">Deine Frage ist nicht dabei? <a class="o-inline" href="/veranstalter/partner-werden/">Schreib uns</a>, wir antworten persönlich.</p>
+        <p class="o-text" data-reveal style="--i:2">Deine Frage fehlt? <a class="o-inline" href="/veranstalter/partner-werden/">Schreib uns</a>, wir antworten persönlich.</p>
       </div>
       <Faq items={faq} group="fragen" />
     </div>
@@ -125,33 +125,5 @@ const jsonLd = [
 </OrganizerLayout>
 
 <style>
-  /* Hero */
-  .oh { position: relative; overflow: clip; padding-block: clamp(1.25rem, 4vw, 3.5rem) clamp(2.5rem, 6vw, 4rem); }
-  .oh__in { display: grid; gap: 2.5rem; align-items: center; }
-  .oh__copy { display: grid; gap: 1.25rem; justify-items: start; }
-  .oh__visual { display: grid; justify-items: center; gap: 0.9rem; }
-  .oh__facts { margin-top: clamp(2rem, 5vw, 3.5rem); }
-  @media (min-width: 1000px) {
-    .oh__in { grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: 3.5rem; min-height: min(calc(100svh - var(--header-h) - 14rem), 560px); }
-    .oh__visual { justify-items: end; }
-    .oh__visual :global(.o-cap) { justify-self: end; margin-right: 1rem; }
-  }
-
-  /* So sehen dich Gäste (der Lichtschein hinter dem Handy darf die Seite nicht breiter machen) */
-  .ogs { overflow: clip; }
-  .og { display: grid; gap: 2.25rem; align-items: center; }
-  .og__visual { position: relative; display: grid; justify-items: center; gap: 0.9rem; --pw: clamp(220px, 60vw, 270px); isolation: isolate; }
-  .og__visual::before { content: ''; position: absolute; z-index: -1; left: 50%; top: 46%; translate: -50% -50%; width: min(34rem, 135%); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgb(201 34 171 / 0.2), rgb(201 34 171 / 0) 66%); pointer-events: none; }
-  .og__copy { display: grid; gap: 1.1rem; justify-items: start; }
-  @media (min-width: 900px) {
-    .og { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 4rem; }
-    .og__visual { --pw: clamp(240px, 20vw, 280px); }
-  }
-
-  /* Ablauf */
-  .oa { display: grid; gap: 0.5rem; }
-  .oa__link { margin-top: 0.4rem; }
-  @media (min-width: 900px) { .oa { grid-template-columns: 0.8fr 1.2fr; gap: 4rem; align-items: start; } }
-
   .o-inline { font-weight: 700; text-decoration: underline; text-decoration-color: var(--magenta); text-underline-offset: 3px; color: var(--text); }
 </style>

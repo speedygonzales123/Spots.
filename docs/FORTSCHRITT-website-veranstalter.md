@@ -3,7 +3,61 @@
 Branch: `design/website-veranstalter` (abgezweigt von `design/website-startseite-kompakt`, nicht von `main`, damit beide Seiten zusammen in einen Pull Request kommen)
 Bereich: **Noyans Design** (Website). Kein SQL, kein Supabase. Das Kontaktformular sendet unverändert (Jacints Backend, `supabase/ops/23_partner_requests.sql`).
 
-## Entscheidungen von Noyan und Jacint (03.12.2026)
+## Zweite Runde: Neuaufbau mit rotem Faden (ab 03.12.2026, abends)
+
+Die erste Fassung (weiter unten beschrieben) war Noyan und Jacint zu schwach: kein roter Faden, alle Unterseiten gleich gebaut, Bilder passten nicht zum Text, Schrift zu klein, Texte brav. Der Bereich wird deshalb neu gebaut. Der Plan wurde am 03.12. freigegeben.
+
+**Der rote Faden: sechs Stationen in fester Reihenfolge** (Liste in `website/src/config/veranstalter.ts`)
+
+| Nr. | Station | Adresse | Stand |
+|---|---|---|---|
+| – | Übersicht | `/veranstalter/` | neu gebaut |
+| 1 | Sichtbar werden | `/veranstalter/sichtbar-werden/` | neu gebaut |
+| 2 | Gäste anlocken | `/veranstalter/gaeste-anlocken/` | offen (Station verlinkt vorläufig auf die alte Seite `storys-und-shots`) |
+| 3 | Event anlegen | `/veranstalter/event-anlegen/` | offen (vorläufig alte Seite `events`) |
+| 4 | Tickets | `/veranstalter/tickets/` | offen (vorläufig `events/#tickets`); enthält auch „Einblick in die Verkäufe“ |
+| 5 | Auswerten | `/veranstalter/auswertung/` | offen (vorläufig alte Seite `statistik`) |
+| 6 | Partner werden | `/veranstalter/partner-werden/` | offen (alte Seite, bekommt Ablauf und Kosten aus `so-gehts`) |
+
+`so-gehts` entfällt am Ende, der Inhalt wandert in Station 3 (Team) und 6 (Ablauf, Kosten).
+
+**Festgelegt mit dem Plan**
+- Jede Station hat einen eigenen Aufbau. Jedes Bild zeigt genau die Ansicht, über die der Text daneben spricht.
+- Ein Beispiel-Event zieht sich durch alle Seiten: die Clubnacht „Tiefgang“ im „Kellerclub“ (erfunden, überall als Beispielansicht gekennzeichnet).
+- Was es in der App nicht gibt, steht als „Geplant“ oder „Noch nicht dabei“ da, ohne Termin. Empfehlungen und Benachrichtigungen gibt es nicht und werden nicht versprochen.
+- Schrift-Skala Desktop / Handy: Hero 104 / 52 px, Seiten-Überschrift 80 / 46, Abschnitt 56 / 34, Zwischenüberschrift 28 / 23, Einleitung 23 / 19, Fließtext 18 / 17, Labels 15 / 14. Logo 40 px am Desktop, 30 px am Handy (28 px unter 380 px Breite). Abweichung vom Plan: Menü und Knopf in der Kopfzeile bleiben auf dem Handy bei 15 px, sonst passt die Kopfzeile nicht in 375 px.
+- Tonfall: ein Gedanke pro Satz, Dinge beim Namen nennen, sagen, was fehlt, keine Ausrufezeichen.
+
+**Schritte**
+- [x] Grundlage: Schrift-Skala, Stationen-Leiste unter der Kopfzeile (Handy: wischbar mit „Schritt 2 von 6“, Desktop: Linie mit sechs Punkten), Block „Weiter“ am Seitenende mit Übergabe-Satz, Menü mit den Stationen in Reihenfolge, größeres Logo (auch auf der Gäste-Seite), neue Bausteine in `organizer.css`, Mini-Ansichten (`Vignette`)
+- [x] Übersicht: Hero mit Radar, „Eine Nacht mit Spots“ (sechs Stationen, auf dem Handy zum Wischen), drei Produkt-Zahlen (0 €, 10 km, 24 h), „Für wen“, 5 Fragen
+- [x] Station 1 Sichtbar werden: drei Bild-Text-Reihen (Radar, Entdecken, Merkliste), Vergleich „Post im Feed / Punkt auf dem Radar“, Kosten und „Noch nicht dabei“, 5 Fragen. Neuer Screen `SavedScreen` (Merkliste), nach `src/screens/SavedEventsScreen.tsx` gezeichnet.
+- [ ] Station 2 Gäste anlocken (Zeitleiste eines Abends; Screen „Shots ausblenden im Studio“ fehlt noch)
+- [ ] Station 3 Event anlegen (Schritte zum Antippen; Screen „Team-Karte“ fehlt noch)
+- [ ] Station 4 Tickets (Weg in drei Bildern; Screens „Ticketarten auf der Eventseite“ und „Ticketarten im Studio“ fehlen noch)
+- [ ] Station 5 Auswerten (Dashboard und Trichter; Zahlen-Reiter nach der App nachzeichnen)
+- [ ] Station 6 Partner werden (Ablauf links, Formular rechts)
+- [ ] Alte Seiten und unbenutzte Styles entfernen, Links prüfen, `check` und `build`, Screenshots, Doku
+
+**Gemessen (lokal, Fenster 390 × 844 und 1440 × 900)**
+
+| Seite | Handy | Desktop |
+|---|---|---|
+| Übersicht | 6,4 Bildschirme | 4,9 |
+| Station 1 | 10,2 | 6,8 |
+
+**Daten nötig von Jacint**
+- Club-Registrierung in der veröffentlichten App („Konten für alle“), sonst stimmt der Ablauf in Station 6 nicht.
+- Verkaufszahlen und Einnahmen gibt es erst mit eigenem Ticketverkauf. Bis dahin stehen sie als „Geplant“ auf der Website.
+- Der Verlauf der Zahlen über Zeit liegt im Backend, im Studio fehlt die Oberfläche dafür (Noyan).
+
+**Hinweis zu Screenshots:** Der Modus „ganze Seite“ von `npm run shots` skaliert auf Seiten mit mehreren Handys die App-Ansichten falsch (Fehler der Aufnahme, nicht der Seite). Für diese Runde wurden die Seiten deshalb in einem Fenster fotografiert, das so hoch ist wie die Seite.
+
+---
+
+## Erste Fassung (ersetzt durch die zweite Runde)
+
+### Entscheidungen von Noyan und Jacint (03.12.2026)
 
 - **Seitenplan A (schlank):** kompakte Übersicht `/veranstalter/` und fünf Unterseiten.
 - **Design „B mit Studio-Ansicht“:** heller, sachlicher Bereich; die App-Ansichten bleiben dunkel; im Hero steht Spots Studio zum Umschalten.

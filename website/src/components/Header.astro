@@ -1,7 +1,8 @@
 ---
-// Kopfzeile. Für Gäste: Sprungmarken der Startseite. Für Veranstalter: Menü mit den Unterseiten
-// (auf dem Handy „Menü“, am Desktop „Funktionen“ plus einzelne Links). Das Menü ist ein natives <details>.
+// Kopfzeile. Für Gäste: Sprungmarken der Startseite. Für Veranstalter: Menü mit den sechs Stationen in
+// ihrer Reihenfolge (auf dem Handy „Menü“, am Desktop „Ablauf“). Das Menü ist ein natives <details>.
 import Icon from './Icon.astro';
+import { stations } from '../config/veranstalter';
 interface Props { audience: 'guest' | 'organizer' }
 const { audience } = Astro.props;
 const guest = audience === 'guest';
@@ -19,17 +20,13 @@ const guest = audience === 'guest';
       ) : (
         <>
           <details class="hdr__menu" data-menu>
-            <summary><span class="hdr__menu-m">Menü</span><span class="hdr__menu-d">Funktionen</span><Icon name="down" /></summary>
+            <summary><span class="hdr__menu-m">Menü</span><span class="hdr__menu-d">Ablauf</span><Icon name="down" /></summary>
             <div class="hdr__panel">
-              <a class="hdr__only-m" href="/veranstalter/">Übersicht</a>
-              <a href="/veranstalter/events/">Events<small>Anlegen, ändern, live schalten</small></a>
-              <a href="/veranstalter/storys-und-shots/">Storys und Live Shots<small>Zeig, was bei dir läuft</small></a>
-              <a href="/veranstalter/statistik/">Statistik<small>Vier Zahlen pro Event</small></a>
-              <a class="hdr__only-m" href="/veranstalter/so-gehts/">So geht’s</a>
-              <a class="hdr__only-m" href="/">Für Gäste</a>
+              <a href="/veranstalter/"><b aria-hidden="true">0</b>Übersicht</a>
+              {stations.map((s, i) => <a href={s.href}><b aria-hidden="true">{i + 1}</b>{s.label}</a>)}
+              <a class="hdr__only-m hdr__panel-out" href="/">Für Gäste</a>
             </div>
           </details>
-          <a class="hdr__more" href="/veranstalter/so-gehts/">So geht’s</a>
           <a class="hdr__more" href="/veranstalter/#faq">FAQ</a>
           <a class="hdr__more hdr__switch" href="/">Für Gäste</a>
         </>
@@ -59,7 +56,7 @@ const guest = audience === 'guest';
   .hdr.is-stuck { background: rgb(10 9 12 / 0.82); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); border-bottom-color: var(--line); }
   :global(.theme-light) .hdr.is-stuck { background: rgb(246 242 234 / 0.88); }
   .hdr__in { position: relative; height: 100%; display: flex; align-items: center; gap: clamp(0.75rem, 3vw, 2rem); }
-  .logo { font-size: 1.6rem; font-weight: 850; letter-spacing: -0.035em; line-height: 1; padding: 0.3rem 0; }
+  .logo { font-size: 1.875rem; font-weight: 850; letter-spacing: -0.04em; line-height: 1; padding: 0.3rem 0; }
   .logo span { color: var(--magenta-hi); }
   :global(.theme-light) .logo span { color: var(--magenta); }
   .hdr__nav { margin-left: auto; display: flex; align-items: center; gap: clamp(1rem, 2.4vw, 2rem); font-size: 0.9375rem; font-weight: 600; }
@@ -69,6 +66,8 @@ const guest = audience === 'guest';
   .hdr__more { display: none; }
   @media (min-width: 860px) { .hdr__more { display: inline; } }
   @media (max-width: 359px) { .hdr__switch { display: none; } }
+  /* Schmale Handys: Logo etwas kleiner, damit Logo, Link und Knopf nebeneinander passen */
+  @media (max-width: 379px) { .logo { font-size: 1.75rem; } .hdr__in { gap: 0.55rem; } }
 
   /* Menü (Veranstalter) */
   .hdr__menu summary { list-style: none; display: inline-flex; align-items: center; gap: 0.3em; min-height: 44px; cursor: pointer; color: var(--text); white-space: nowrap; }
@@ -77,9 +76,10 @@ const guest = audience === 'guest';
   .hdr__menu[open] summary :global(svg) { rotate: 180deg; }
   .hdr__menu-d { display: none; }
   .hdr__panel { position: absolute; z-index: 60; right: 0; top: calc(100% - 0.25rem); width: min(20rem, 100%); display: grid; padding: 0.5rem; border-radius: 18px; background: var(--card, var(--ink-2)); border: 1px solid var(--line-strong); box-shadow: 0 28px 50px -26px rgb(10 9 12 / 0.5); }
-  .hdr__panel a { display: grid; gap: 0.05rem; padding: 0.7rem 0.85rem; border-radius: 12px; color: var(--text); font-weight: 650; white-space: normal; }
+  .hdr__panel a { display: flex; align-items: center; gap: 0.75rem; min-height: 48px; padding: 0.4rem 0.7rem; border-radius: 12px; color: var(--text); font-size: 1.0625rem; font-weight: 650; white-space: normal; }
   .hdr__panel a:hover { background: rgb(201 34 171 / 0.1); color: var(--text); }
-  .hdr__panel small { font-size: 0.8125rem; font-weight: 400; color: var(--text-faint); }
+  .hdr__panel b { display: grid; place-items: center; flex: none; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: rgb(10 9 12 / 0.07); font-size: 0.875rem; font-weight: 800; }
+  .hdr__panel-out { margin-top: 0.3rem; border-top: 1px solid var(--line); border-radius: 0 0 12px 12px !important; color: var(--text-dim) !important; }
   @media (min-width: 860px) {
     .hdr__menu { position: relative; }
     .hdr__menu summary { color: var(--text-dim); }
@@ -87,5 +87,9 @@ const guest = audience === 'guest';
     .hdr__menu-m, .hdr__only-m { display: none !important; }
     .hdr__menu-d { display: inline; }
     .hdr__panel { right: auto; left: -0.85rem; top: calc(100% + 0.25rem); width: 19rem; }
+    /* Am Desktop: großes Logo, größere Schrift in der Kopfzeile */
+    .logo { font-size: 2.5rem; }
+    .hdr__nav { font-size: 1.0625rem; }
+    .hdr__in > .btn { min-height: 46px; font-size: 1.0625rem; }
   }
 </style>
