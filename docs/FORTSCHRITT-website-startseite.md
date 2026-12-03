@@ -28,7 +28,7 @@ Umfang: nur die Startseite für Gäste (`website/src/pages/index.astro`). Die Ve
 - [x] 5. FAQ: 6 statt 8 Fragen (Shots und Storys zusammengelegt, „iPhone und Android“ entfernt), immer nur eine Antwort offen (`Faq` hat dafür die optionale Angabe `group`; die Veranstalter-Seite nutzt sie nicht)
 - [x] 6. `npm --prefix website run check` (0 Fehler) und `npm --prefix website run build` (5 Seiten) laufen durch. Neu gemessen, siehe unten.
 
-**Stand 03.12.2026: alle Schritte fertig und committet, nichts gepusht.**
+**Stand 03.12.2026: alle Schritte fertig, committet und zu GitHub gepusht. Noch nicht in `main`, noch kein Pull Request.**
 
 ## Ergebnis (gemessen nach dem Umbau, lokal im Browser)
 
