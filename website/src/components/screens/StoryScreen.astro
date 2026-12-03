@@ -1,0 +1,63 @@
+---
+// Story eines Veranstalters zum Durchtippen, wie in der App: Tipp rechts = nächstes Bild (nach dem letzten von vorn),
+// Tipp links = vorheriges Bild. Nur zusammen mit <Phone interactive>. Ohne JavaScript bleibt das erste Bild stehen.
+const slides = [
+  { fly: 1, text: 'Heute: Tiefgang' },
+  { fly: 6, text: 'Zwei Floors' },
+  { fly: 5, text: 'Einlass ab 23 Uhr' },
+];
+---
+<div class="scr story" data-story>
+  <div aria-hidden="true">
+    {slides.map((s, i) => (
+      <div class:list={['story__slide', { 'is-active': i === 0 }]}>
+        <span class:list={['fly', `fly--${s.fly}`]}></span>
+        <div class="story__cap">{s.text}</div>
+      </div>
+    ))}
+    <div class="story__bars">{slides.map((_, i) => <span class:list={{ 'is-on': i === 0 }}></span>)}</div>
+    <div class="story__head"><span class="fly fly--2"></span><div><b>Kellerclub</b><small>Veranstalter</small></div></div>
+  </div>
+  <button type="button" class="story__zone story__zone--prev" data-story-prev aria-label="Vorheriges Bild"></button>
+  <button type="button" class="story__zone story__zone--next" data-story-next aria-label="Nächstes Bild"></button>
+  <p class="sr-only" aria-live="polite" data-story-status data-template="Bild {n} von {total}">Bild 1 von {slides.length}</p>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-story]').forEach((story) => {
+    const slides = [...story.querySelectorAll<HTMLElement>('.story__slide')];
+    const bars = [...story.querySelectorAll<HTMLElement>('.story__bars span')];
+    const status = story.querySelector<HTMLElement>('[data-story-status]');
+    let current = 0;
+    const show = (index: number) => {
+      current = index;
+      slides.forEach((slide, n) => slide.classList.toggle('is-active', n === current));
+      bars.forEach((bar, n) => { bar.classList.toggle('is-done', n < current); bar.classList.toggle('is-on', n === current); });
+      if (status) status.textContent = (status.dataset.template ?? '').replace('{n}', String(current + 1)).replace('{total}', String(slides.length));
+    };
+    story.querySelector('[data-story-next]')?.addEventListener('click', () => show((current + 1) % slides.length));
+    story.querySelector('[data-story-prev]')?.addEventListener('click', () => show(Math.max(0, current - 1)));
+  });
+</script>
+
+<style>
+  .story { background: #060409; }
+  .story__slide { position: absolute; inset: 0; opacity: 0; transition: opacity 0.3s var(--ease); }
+  .story__slide.is-active { opacity: 1; }
+  .story__slide .fly { position: absolute; inset: 0; }
+  .story__slide::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgb(6 4 9 / 0.6) 0, rgb(6 4 9 / 0) 24%, rgb(6 4 9 / 0) 62%, rgb(6 4 9 / 0.85) 100%); }
+  .story__cap { position: absolute; z-index: 2; left: 5cqw; right: 5cqw; bottom: 9cqw; font-stretch: 62%; font-weight: 900; text-transform: uppercase; font-size: 12cqw; line-height: 0.9; }
+  .story__bars { position: absolute; z-index: 5; top: 14.5cqw; left: 4cqw; right: 4cqw; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 1.2cqw; }
+  .story__bars span { height: 0.9cqw; border-radius: 999px; background: rgb(255 255 255 / 0.3); overflow: hidden; }
+  .story__bars span::after { content: ''; display: block; height: 100%; width: 0; background: #fff; border-radius: inherit; }
+  .story__bars .is-done::after { width: 100%; }
+  .story__bars .is-on::after { width: 60%; transition: width 0.4s var(--ease); }
+  .story__head { position: absolute; z-index: 5; top: 18.6cqw; left: 4.4cqw; right: 4.4cqw; display: flex; align-items: center; gap: 2.4cqw; }
+  .story__head .fly { width: 9cqw; height: 9cqw; border-radius: 50%; border: 0.5cqw solid #ff4ab8; flex: none; }
+  .story__head b { display: block; font-size: 3.9cqw; font-weight: 700; }
+  .story__head small { display: block; font-size: 3.1cqw; color: rgb(255 255 255 / 0.75); }
+  .story__zone { position: absolute; z-index: 6; top: 0; bottom: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .story__zone--prev { left: 0; width: 34%; }
+  .story__zone--next { right: 0; width: 66%; }
+  .story__zone:focus-visible { outline: 0.8cqw solid #fff; outline-offset: -2.4cqw; border-radius: 10cqw; }
+</style>
