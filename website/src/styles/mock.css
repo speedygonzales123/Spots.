@@ -166,11 +166,17 @@ button.pin:focus-visible { outline: 0.8cqw solid #fff; outline-offset: 1.2cqw; b
 .field small { display: block; font-size: 2.6cqw; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #8d8794; margin-bottom: 1.1cqw; }
 .field div { min-height: 10.6cqw; border-radius: 3.4cqw; background: #25222a; display: flex; align-items: center; padding: 0 3.4cqw; font-size: 3.8cqw; font-weight: 600; }
 .field--2 { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 2.2cqw; }
+.field--pair { display: grid; grid-template-columns: 1fr 1.35fr; gap: 2.2cqw; }
+.field--pair div { white-space: nowrap; overflow: hidden; }
 .org__flyer { display: grid; grid-template-columns: 19cqw 1fr; gap: 3.2cqw; align-items: center; padding: 2.6cqw; border-radius: 4cqw; border: 1px dashed rgb(255 255 255 / 0.22); margin-bottom: 3.6cqw; font-size: 3.4cqw; color: #bdb7c3; }
 .org__flyer .fly { width: 19cqw; height: 24cqw; border-radius: 2.8cqw; }
 .org__flyer .fly i { font-size: 7cqw; }
 .org__flyer b { display: block; color: #fff; font-size: 3.8cqw; margin-bottom: 0.6cqw; }
-.org__go { height: 13cqw; border-radius: 999px; background: var(--magenta); display: flex; align-items: center; justify-content: center; font-size: 4.1cqw; font-weight: 750; }
+.org .field div { white-space: nowrap; overflow: hidden; }
+.org__live { display: flex; align-items: center; justify-content: space-between; height: 11.5cqw; padding: 0 3.6cqw; margin-bottom: 2.6cqw; border-radius: 3.6cqw; background: #25222a; font-size: 3.9cqw; font-weight: 700; }
+.org__live i { position: relative; width: 10.6cqw; height: 6.2cqw; border-radius: 999px; background: #ff4ab8; }
+.org__live i::after { content: ''; position: absolute; top: 0.6cqw; right: 0.6cqw; width: 5cqw; height: 5cqw; border-radius: 50%; background: #fff; }
+.org__go { height: 12cqw; border-radius: 999px; background: linear-gradient(135deg, #a62d9e, #5d2a92); display: flex; align-items: center; justify-content: center; font-size: 4.1cqw; font-weight: 750; }
 
 /* ───────── Veranstalter: Dashboard (Kartenformat) ───────── */
 .dash { container-type: inline-size; width: 100%; border-radius: var(--radius); border: 1px solid var(--line-strong); background: linear-gradient(160deg, #1b161f, #0e0c11 60%); box-shadow: 0 50px 90px -40px rgb(0 0 0 / 0.9), 0 0 140px -50px rgb(201 34 171 / 0.55); overflow: hidden; }

@@ -1,0 +1,75 @@
+---
+// Unterseite: Events anlegen, ändern, absagen, Tickets verlinken.
+import OrganizerLayout from '../../layouts/OrganizerLayout.astro';
+import Phone from '../../components/Phone.astro';
+import Icon from '../../components/Icon.astro';
+import Faq from '../../components/Faq.astro';
+import OrganizerScreen from '../../components/screens/OrganizerScreen.astro';
+
+const faq = [
+  { q: 'Muss jedes Event einzeln freigegeben werden?', a: 'Nein. Wir schalten deinen Club einmal frei. Danach veröffentlichst du deine Events selbst.' },
+  { q: 'Wo erscheint mein Event?', a: 'Auf dem Radar, in Entdecken und auf deiner Veranstalterseite in der App.' },
+  { q: 'Kann ich Events am Laptop anlegen?', a: 'Im Moment legst du Events in der Spots-App an.' },
+];
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+<OrganizerLayout
+  title="Events anlegen – Spots für Veranstalter"
+  description="Leg dein Event in ein paar Minuten selbst an: Titel, Zeit, Genre, Flyer und Ticket-Link. Nach der Freischaltung steht es sofort auf dem Live-Radar von Spots."
+  jsonLd={jsonLd}
+  sub
+  next={{ href: '/veranstalter/storys-und-shots/', label: 'Storys und Live Shots', text: 'Zeig, was bei dir läuft.' }}
+>
+  <section class="os-hero">
+    <div class="wrap os-hero__in">
+      <div class="os-hero__copy">
+        <p class="o-kicker" data-reveal>Events</p>
+        <h1 class="o-h1 o-h1--sub" data-reveal style="--i:1">Dein Event in ein paar Minuten <em>live.</em></h1>
+        <p class="o-lead" data-reveal style="--i:2">Du legst dein Event selbst an, änderst es jederzeit und sagst es ab, wenn es sein muss.</p>
+        <div class="o-cta" data-reveal style="--i:3">
+          <a class="o-btn" href="/veranstalter/partner-werden/">Partner werden <Icon name="arrow" /></a>
+        </div>
+      </div>
+      <div class="os-hero__visual os-hero__visual--phone" data-reveal style="--i:2">
+        <Phone label="Beispielansicht von Spots Studio: Event anlegen mit Titel, Datum, Beginn und Ende, Kategorie, Genre, Ticket-Link, Flyer und dem Schalter „Live in Spots“." time="16:05"><OrganizerScreen /></Phone>
+        <p class="o-cap" aria-hidden="true"><span>Beispielansicht</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="o-sec o-sec--line">
+    <div class="wrap os-blocks">
+      <article class="o-card os-block" data-reveal>
+        <h2 class="o-h3">Was du einträgst</h2>
+        <ul class="ticks">
+          <li>Titel, Datum, Beginn und Ende</li>
+          <li>Kategorie, Genre und Beschreibung</li>
+          <li>Ort: deine Adresse oder ein Ort aus dem Spots-Adressbuch</li>
+          <li>Flyer und Ticket-Link</li>
+        </ul>
+      </article>
+      <article class="o-card os-block" data-reveal style="--i:1">
+        <h2 class="o-h3">Sofort live</h2>
+        <p>Nach der Freischaltung entscheidest du selbst. Stell den Schalter „Live in Spots“ an, und dein Event steht auf dem Radar, in Entdecken und auf deiner Veranstalterseite.</p>
+      </article>
+      <article class="o-card os-block" data-reveal>
+        <h2 class="o-h3">Ändern und absagen</h2>
+        <p>Jede Änderung ist sofort in der App. Ein abgesagtes Event verschwindet aus Spots. Die Absage kannst du zurücknehmen.</p>
+      </article>
+      <article class="o-card os-block" id="tickets" data-reveal style="--i:1">
+        <h2 class="o-h3">Tickets</h2>
+        <p>Verlinke deinen Ticketshop. Dazu zeigst du bis zu zehn Ticketarten mit Preis und markierst sie als ausverkauft. Der Kauf läuft bei deinem Anbieter.</p>
+        <p class="o-soon"><b>Geplant</b>Ticketverkauf direkt über Spots. Die Konditionen stehen noch nicht fest.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="o-sec o-sec--line">
+    <div class="wrap os-faq">
+      <div class="o-head"><h2 class="o-h2" data-reveal>Fragen zu Events</h2></div>
+      <Faq items={faq} group="fragen" />
+    </div>
+  </section>
+</OrganizerLayout>

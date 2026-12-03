@@ -39,7 +39,7 @@ Geprüft gegen `PROJECT_STATUS.md`, `docs/ORGANIZER_ARCHITECTURE.md`, `src/featu
 - [x] Phase 2: zwei Design-Entwürfe (Probeseiten `/entwurf/a/` und `/entwurf/b/`, werden am Ende gelöscht)
 - [x] 1. Grundlage: heller Bereich (`theme="light"` in `Base`, `.theme-light` und `.on-ink` in `global.css`), gemeinsame Styles `organizer.css`, Rahmen `OrganizerLayout`, Menü in der Kopfzeile, Umschalter-Baustein `scripts/tabs.ts` (die Startseite nutzt ihn jetzt auch), Beispielansicht `StudioPanel`
 - [x] 2. Übersicht `/veranstalter/` neu: Hero mit Spots Studio zum Umschalten, Radar zum Antippen, sechs Funktions-Kacheln, vier Schritte zum Aufklappen, 5 Fragen, Karte „Partner werden“
-- [ ] 3. Unterseite `/veranstalter/events/`
+- [x] 3. Unterseite `/veranstalter/events/`: Event anlegen, sofort live, ändern und absagen, Tickets (Verkauf über Spots nur als „Geplant“). Die Beispielansicht „Event anlegen“ zeigt jetzt die echten Felder und den Schalter „Live in Spots“.
 - [ ] 4. Unterseite `/veranstalter/storys-und-shots/`
 - [ ] 5. Unterseite `/veranstalter/statistik/`
 - [ ] 6. Unterseite `/veranstalter/so-gehts/`
