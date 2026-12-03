@@ -1,0 +1,183 @@
+---
+// Station 5 der Reise: Auswerten. Aufbau: der Zahlen-Reiter aus dem Studio, ein Trichter (Aufrufe, Gemerkt,
+// Ticket-Klicks), zwei Events im Vergleich und die Zählregeln. Alle Zahlen sind Beispielwerte des Beispiel-Events.
+import OrganizerLayout from '../../layouts/OrganizerLayout.astro';
+import Icon from '../../components/Icon.astro';
+import Faq from '../../components/Faq.astro';
+import StudioRevenue from '../../components/StudioRevenue.astro';
+
+// Beispielzahlen für „Tiefgang“. Die Balken sind maßstabsgetreu zu den Aufrufen.
+const funnel = [
+  { label: 'Aufrufe', value: '1.284', width: 100, text: 'So oft wurde dein Event in der App geöffnet. Viele Aufrufe heißen: Titel und Flyer machen neugierig.' },
+  { label: 'Gemerkt', value: '212', width: 16.5, text: 'So viele Gäste haben dein Event auf der Merkliste. Wer ein Event merkt, überlegt zu kommen.' },
+  { label: 'Ticket-Klicks', value: '96', width: 7.5, text: 'So oft ging es von deinem Event weiter zu deinen Tickets.' },
+];
+
+const rules = [
+  { icon: 'clock', title: 'Einmal pro Tag', text: 'Aufrufe und Ticket-Klicks zählen pro Gerät höchstens einmal am Tag. Wer zehnmal öffnet, zählt einmal.' },
+  { icon: 'heart', title: 'Gemerkt nur mit Konto', text: 'Gezählt werden Merklisten von Gästen mit Konto. Die echte Zahl liegt eher höher.' },
+  { icon: 'lock', title: 'Keine Personen', text: 'Du siehst Summen. Wer dein Event geöffnet oder gemerkt hat, siehst du nicht.' },
+  { icon: 'users', title: 'Wer es sieht', text: 'Du, dein Team und das Spots-Team. Sonst niemand.' },
+] as const;
+
+const faq = [
+  { q: 'Ab wann wird gezählt?', a: 'Sobald dein Event live ist. Entwürfe sieht niemand, also gibt es dafür keine Zahlen.' },
+  { q: 'Zählen auch Gäste ohne Konto?', a: 'Bei Aufrufen und Ticket-Klicks ja. Bei „Gemerkt“ zählen nur Gäste mit Konto.' },
+  { q: 'Sehe ich, wer mein Event gemerkt hat?', a: 'Nein. Du siehst nur Zahlen, keine Personen.' },
+  { q: 'Sehe ich einen Verlauf über mehrere Wochen?', a: 'Noch nicht. Im Moment siehst du die Summen pro Event und für alle Events zusammen.' },
+  { q: 'Sehe ich Einnahmen oder verkaufte Tickets?', a: 'Nein. Spots verkauft im Moment keine Tickets, deshalb gibt es dazu keine Zahlen.' },
+];
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+<OrganizerLayout
+  title="Auswerten – Spots für Veranstalter"
+  description="Vier Zahlen für jedes Event: Aufrufe, Gemerkt, Ticket-Klicks und Shots. So liest du sie, so wird gezählt und das fehlt noch."
+  jsonLd={jsonLd}
+  step={5}
+>
+  <section class="o-top">
+    <div class="wrap o-top__in s5-top">
+      <div class="o-top__copy">
+        <p class="o-kicker" data-reveal>Auswerten</p>
+        <h1 class="o-h1 o-h1--sub" data-reveal style="--i:1">Was hat die Nacht <em>gebracht?</em></h1>
+        <p class="o-lead" data-reveal style="--i:2">Für jedes Event siehst du vier Zahlen. Sie zeigen, wie viele Leute geschaut, gemerkt und auf deine Tickets getippt haben.</p>
+        <div class="o-cta" data-reveal style="--i:3">
+          <a class="o-btn" href="/veranstalter/partner-werden/">Partner werden <Icon name="arrow" /></a>
+        </div>
+      </div>
+      <div class="o-top__visual" data-reveal style="--i:2">
+        <StudioRevenue rows />
+        <p class="o-cap" aria-hidden="true"><span>Beispielansicht mit Beispielzahlen</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trichter -->
+  <section class="o-sec o-sec--line">
+    <div class="wrap">
+      <div class="o-head">
+        <p class="o-kicker" data-reveal>Die Zahlen lesen</p>
+        <h2 class="o-h2" data-reveal style="--i:1">Vom ersten Blick bis zum Ticket.</h2>
+        <p class="o-lead" data-reveal style="--i:2">Drei Zahlen bauen aufeinander auf. Hier am Beispiel „Tiefgang“.</p>
+      </div>
+      <ol class="fn" data-reveal>
+        {funnel.map((f) => (
+          <li>
+            <div class="fn__head"><h3 class="o-h3">{f.label}</h3><b>{f.value}</b></div>
+            <div class="fn__track" aria-hidden="true"><i style={`width:${f.width}%`}></i></div>
+            <p>{f.text}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="fn__extra" data-reveal>
+        <div class="fn__shots"><b>18</b><span>Shots</span></div>
+        <p><strong>Die vierte Zahl steht für sich.</strong> So viele Fotos haben Gäste von deinem Event gepostet. Viele Shots heißen: Auf dem Floor war etwas los.</p>
+      </div>
+      <p class="o-cap fn__cap" aria-hidden="true"><span>Beispielzahlen. Die Balken sind maßstabsgetreu.</span></p>
+    </div>
+  </section>
+
+  <!-- Zwei Events im Vergleich -->
+  <section class="o-sec o-sec--line">
+    <div class="wrap">
+      <div class="o-head">
+        <p class="o-kicker" data-reveal>Vergleichen</p>
+        <h2 class="o-h2" data-reveal style="--i:1">Zwei Nächte nebeneinander.</h2>
+      </div>
+      <table class="o-table" role="table" data-reveal>
+        <thead role="rowgroup">
+          <tr role="row"><td role="cell"></td><th scope="col" role="columnheader">Tiefgang</th><th scope="col" role="columnheader">Nachtschicht</th></tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr role="row"><th scope="row" role="rowheader">Wann</th><td role="cell" data-col="Tiefgang">Samstag, 14.06.</td><td role="cell" data-col="Nachtschicht">Freitag, 06.06.</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Aufrufe</th><td role="cell" data-col="Tiefgang">1.284</td><td role="cell" data-col="Nachtschicht">742</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Gemerkt</th><td role="cell" data-col="Tiefgang">212</td><td role="cell" data-col="Nachtschicht">88</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Ticket-Klicks</th><td role="cell" data-col="Tiefgang">96</td><td role="cell" data-col="Nachtschicht">21</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Shots</th><td role="cell" data-col="Tiefgang">18</td><td role="cell" data-col="Nachtschicht">6</td></tr>
+        </tbody>
+      </table>
+      <div class="o-note cmp" data-reveal>
+        <p class="o-tag">So liest du das</p>
+        <h3 class="o-h3">Die Zahlen zeigen dir, wo du hinschauen sollst.</h3>
+        <p>„Tiefgang“ wurde fast doppelt so oft geöffnet. Bei den Ticket-Klicks ist der Abstand noch größer. Woran lag es? Am Flyer, am Tag oder an der Story davor. Das weißt nur du.</p>
+      </div>
+      <p class="o-cap fn__cap" aria-hidden="true"><span>Beide Events und alle Zahlen sind Beispiele.</span></p>
+    </div>
+  </section>
+
+  <!-- Zählregeln -->
+  <section class="o-sec o-dark on-ink">
+    <div class="wrap">
+      <div class="o-head">
+        <p class="o-kicker" data-reveal>Ehrlich gezählt</p>
+        <h2 class="o-h2" data-reveal style="--i:1">Lieber eine kleine Zahl, die stimmt.</h2>
+      </div>
+      <ul class="rules">
+        {rules.map((r, i) => (
+          <li data-reveal style={`--i:${i}`}><Icon name={r.icon} /><h3 class="o-h3">{r.title}</h3><p>{r.text}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Kosten und was noch fehlt -->
+  <section class="o-sec">
+    <div class="wrap o-notes">
+      <div class="o-note" data-reveal>
+        <p class="o-tag">Kosten</p>
+        <h2 class="o-h3">Die Zahlen kosten nichts.</h2>
+        <p>Es gibt kein Zusatzpaket. Jedes Event bekommt dieselben vier Zahlen.</p>
+      </div>
+      <div class="o-note o-note--open" data-reveal style="--i:1">
+        <p class="o-tag">Noch nicht dabei</p>
+        <h2 class="o-h3">Das kann Spots noch nicht.</h2>
+        <ul>
+          <li>Verlauf über Tage und Wochen</li>
+          <li>Verkäufe und Einnahmen</li>
+          <li>Zahlen als Datei herunterladen</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="o-sec o-sec--line">
+    <div class="wrap os-faq">
+      <div class="o-head"><h2 class="o-h2" data-reveal>Fragen zu den Zahlen</h2></div>
+      <Faq items={faq} group="fragen" />
+    </div>
+  </section>
+</OrganizerLayout>
+
+<style>
+  @media (min-width: 900px) { .s5-top { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); } }
+
+  /* Trichter: drei Balken, maßstabsgetreu */
+  .fn { display: grid; gap: 2rem; }
+  .fn li { display: grid; gap: 0.6rem; }
+  .fn__head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+  .fn__head b { font-stretch: 82%; font-size: clamp(2.5rem, 9vw, 4rem); line-height: 0.9; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .fn__track { height: 1.5rem; border-radius: 999px; background: rgb(10 9 12 / 0.07); overflow: hidden; }
+  .fn__track i { display: block; height: 100%; min-width: 1.5rem; border-radius: inherit; background: linear-gradient(90deg, var(--magenta-deep), var(--magenta)); }
+  .fn p { color: var(--text-dim); max-width: 40rem; }
+  .fn__extra { display: grid; gap: 1.1rem; align-items: center; margin-top: 2.25rem; padding: clamp(1.25rem, 3.5vw, 2rem); border-radius: 24px; background: var(--card); border: 1px solid var(--line); }
+  .fn__shots { display: flex; align-items: baseline; gap: 0.6rem; }
+  .fn__shots b { font-stretch: 82%; font-size: clamp(3rem, 11vw, 4.5rem); line-height: 0.9; font-weight: 800; letter-spacing: -0.03em; color: var(--magenta); }
+  .fn__shots span { font-size: 1.125rem; font-weight: 750; }
+  .fn__extra p { color: var(--text-dim); max-width: 40rem; }
+  .fn__extra strong { color: var(--text); font-weight: 750; }
+  .fn__cap { margin-top: 1.25rem; justify-content: flex-start; }
+  .cmp { margin-top: 1.75rem; max-width: 46rem; }
+
+  /* Zählregeln auf dunklem Grund */
+  .rules { display: grid; gap: 0.9rem; }
+  .rules li { display: grid; gap: 0.6rem; align-content: start; padding: 1.4rem 1.35rem; border-radius: 22px; background: rgb(255 255 255 / 0.04); border: 1px solid rgb(255 255 255 / 0.09); }
+  .rules :global(svg) { width: 1.75rem; height: 1.75rem; color: var(--magenta-hi); }
+  .rules p { color: var(--text-dim); }
+  @media (min-width: 700px) {
+    .fn__extra { grid-template-columns: auto 1fr; gap: 2.5rem; }
+    .rules { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+  }
+  @media (min-width: 1040px) { .rules { grid-template-columns: repeat(4, 1fr); } }
+</style>

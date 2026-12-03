@@ -29,7 +29,7 @@ export const stations = [
   },
   {
     label: 'Auswerten',
-    href: '/veranstalter/statistik/', // wird /veranstalter/auswertung/
+    href: '/veranstalter/auswertung/',
     teaser: 'Aufrufe, Merkliste, Ticket-Klicks. Du siehst, was funktioniert hat.',
     handover: 'Die Nacht ist vorbei. Was hat sie gebracht?',
   },
