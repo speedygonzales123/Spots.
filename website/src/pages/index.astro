@@ -16,11 +16,9 @@ const faq = [
   { q: 'Was kostet Spots?', a: 'Nichts. Spots ist für dich kostenlos, ohne Abo.' },
   { q: 'Brauche ich ein Konto?', a: 'Zum Entdecken nicht. Ein Konto brauchst du nur für Live Shots.' },
   { q: 'Was passiert mit meinem Standort?', a: 'Wir nutzen ihn nur, um dir Events in deiner Nähe zu zeigen, und speichern ihn nicht. Du kannst auch einfach deine Stadt auswählen.' },
-  { q: 'Was sind Live Shots?', a: 'Fotos von Gästen direkt vom Event. Jeden Shot siehst du genau einmal, nach 24 Stunden ist er für alle weg. Unpassende Shots kannst du melden.' },
-  { q: 'Was ist der Unterschied zwischen Shots und Storys?', a: 'Storys kommen vom Veranstalter und bleiben. Shots kommen von Gästen, und jeden siehst du nur einmal.' },
+  { q: 'Was sind Live Shots?', a: 'Fotos von Gästen direkt vom Event. Jeden Shot siehst du genau einmal, nach 24 Stunden ist er für alle weg. Storys kommen dagegen vom Veranstalter und bleiben. Unpassende Shots kannst du melden.' },
   { q: 'In welchen Städten gibt es Spots?', a: 'Wir starten in Karlsruhe. Konzerte findest du in ganz Deutschland, weitere Städte kommen dazu.' },
   { q: 'Woher kommen die Events?', a: 'Direkt von den Veranstaltern und aus geprüften Quellen wie Ticketanbietern.' },
-  { q: 'Gibt es Spots für iPhone und Android?', a: 'Ja, für beide.' },
 ];
 
 const jsonLd = [
@@ -193,7 +191,7 @@ const rays = Array.from({ length: 32 }, (_, i) => ((i * 11.25) * Math.PI) / 180)
         <h2 class="h2 h2--sm" data-reveal style="--i:1">Kurz gefragt.</h2>
         <p class="muted" data-reveal style="--i:2">Du veranstaltest selbst? Dann schau in die <a class="inline" href="/veranstalter/#faq">Fragen für Veranstalter</a>.</p>
       </div>
-      <Faq items={faq} />
+      <Faq items={faq} group="fragen" />
     </div>
   </section>
 </Base>

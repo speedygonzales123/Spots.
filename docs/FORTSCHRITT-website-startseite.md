@@ -25,9 +25,26 @@ Umfang: nur die Startseite für Gäste (`website/src/pages/index.astro`). Die Ve
 - [x] 2. Gruppenchat gekürzt (Absatz entfernt, Abschnitt enger), „Drei Schritte“ entfernt (stand inhaltlich schon in den Features)
 - [x] 3. Ein Handy mit vier Umschaltern (Radar, Live Shots, Entdecken, Event) statt vier Feature-Blöcken. Bedienung: Tippen, Pfeiltasten, auf dem Handy auch Wischen. Details unter „Mehr dazu“. Ohne JavaScript stehen die Ansichten untereinander.
 - [x] 4. Radar antippbar (Hero und Umschalter „Radar“): Punkte sind echte Knöpfe, ein Tipp öffnet die Vorschau der Beispiel-Party. `Phone` und `RadarScreen` haben dafür den neuen Schalter `interactive` (Standard aus, Veranstalter-Seite unverändert). Unter den Handys steht sichtbar „Beispielansicht“.
-- [ ] 5. FAQ kürzen
-- [ ] 6. `check` und `build`, neu messen, Doku nachziehen
+- [x] 5. FAQ: 6 statt 8 Fragen (Shots und Storys zusammengelegt, „iPhone und Android“ entfernt), immer nur eine Antwort offen (`Faq` hat dafür die optionale Angabe `group`; die Veranstalter-Seite nutzt sie nicht)
+- [x] 6. `npm --prefix website run check` (0 Fehler) und `npm --prefix website run build` (5 Seiten) laufen durch. Neu gemessen, siehe unten.
+
+**Stand 03.12.2026: alle Schritte fertig und committet, nichts gepusht.**
+
+## Ergebnis (gemessen nach dem Umbau, lokal im Browser)
+
+| | Handy (375 px) | Desktop (1280 px) |
+|---|---|---|
+| Gesamtlänge vorher | 11,1 Bildschirme | 9,4 Bildschirme |
+| Gesamtlänge jetzt | 5,6 Bildschirme | 4,7 Bildschirme |
+| Wörter auf der Seite | 588 → 295 | |
+
+Geprüft im Browser: Umschalter per Klick und Pfeiltasten, Radar-Punkte per Klick (Hero, Handy und Desktop), „Mehr dazu“, FAQ, keine Fehler in der Konsole, kein seitliches Scrollen. Veranstalter-Seite: Handys weiterhin reine Bilder, FAQ unverändert.
+
+Nicht geprüft: Wischen auf einem echten Handy (im Browser-Fenster nicht testbar), Screenreader, ältere Browser.
 
 ## Offene Punkte
+
+- **Wischen auf echtem Handy testen** (Umschalter im Abschnitt „Das kann Spots“).
+- Auf dem Handy ist die Seite 5,6 Bildschirme lang, geschätzt waren 4,9. Der Hero (1,4) und die Fußzeile (0,8) sind die größten Reste; die Fußzeile gehört auch zur Veranstalter-Seite und blieb deshalb unverändert.
 
 - **Store-Links fehlen** (`website/src/config/site.ts`). Die Download-Knöpfe springen bis dahin nur an den Seitenanfang. Entscheidung von Noyan und Jacint nötig: Ist die App schon in den Stores, oder braucht es einen Hinweis wie „Bald verfügbar“?

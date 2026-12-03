@@ -8,6 +8,7 @@ Stand: 24.11.2026 (abends). Diese Datei beschreibt nur den **aktuellen** Stand. 
 |---|---|---|
 | `main` | Gemeinsamer Stand mit allem bisher Fertigen, inkl. neuem Studio-Design, Website und Kontofunktionen im Entwicklungsmodus | gepusht |
 | `design/studio` | Noyans laufender Design-Branch, zurzeit vollständig in `main` enthalten | gepusht |
+| `design/website-startseite-kompakt` | Website-Startseite halb so lang und interaktiv (ein Handy mit vier Umschaltern, Radar zum Antippen), Stand 03.12.: [docs/FORTSCHRITT-website-startseite.md](docs/FORTSCHRITT-website-startseite.md) | lokal, nicht gepusht |
 
 Am 24.11. aufgeräumt: alle 27 Branches, die vollständig in `main` steckten, auf GitHub gelöscht. Neue Arbeit startet immer als eigener Branch vom aktuellen `main` (`git pull origin main`, dann `backend/<thema>` oder `design/<thema>`).
 
