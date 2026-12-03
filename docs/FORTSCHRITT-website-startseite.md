@@ -47,4 +47,4 @@ Nicht geprüft: Wischen auf einem echten Handy (im Browser-Fenster nicht testbar
 - **Wischen auf echtem Handy testen** (Umschalter im Abschnitt „Das kann Spots“).
 - Auf dem Handy ist die Seite 5,6 Bildschirme lang, geschätzt waren 4,9. Der Hero (1,4) und die Fußzeile (0,8) sind die größten Reste; die Fußzeile gehört auch zur Veranstalter-Seite und blieb deshalb unverändert.
 
-- **Store-Links fehlen** (`website/src/config/site.ts`). Die Download-Knöpfe springen bis dahin nur an den Seitenanfang. Entscheidung von Noyan und Jacint nötig: Ist die App schon in den Stores, oder braucht es einen Hinweis wie „Bald verfügbar“?
+- **Store-Links** (`website/src/config/site.ts`): Solange sie fehlen, steht statt der Download-Knöpfe „Bald verfügbar“ (kein Link). Entscheidung vom 03.12.: Die App kommt in die Stores, bevor die neue Website online geht. Sobald die Links eingetragen sind, werden daraus von selbst wieder Download-Knöpfe. Der Knopf „App laden“ in der Kopfzeile ist unverändert und springt zum Hero.

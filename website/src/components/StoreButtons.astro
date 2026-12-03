@@ -1,6 +1,7 @@
 ---
-// Download-Buttons. Solange kein Store-Link hinterlegt ist ([TODO: Store-Link] in src/config/site.ts),
-// führen sie zum Download-Abschnitt der Startseite.
+// Download-Buttons. Mit Store-Link (src/config/site.ts) sind es echte Links in den jeweiligen Store.
+// Solange ein Link fehlt ([TODO: Store-Link]), steht dort „Bald verfügbar“ – ohne Link, damit niemand ins Leere klickt.
+// Sobald der Link eingetragen ist, wird daraus von selbst wieder der Download-Button.
 // [TODO: Offizielle Badges] Vor dem Livegang durch die offiziellen Badges von Apple und Google ersetzen
 // (Vorgaben der Stores beachten).
 import Icon from './Icon.astro';
@@ -13,11 +14,16 @@ const stores = [
 ];
 ---
 <div class="stores">
-  {stores.map((s) => (
-    <a class:list={['store', `store--${tone}`]} href={s.url || '/#download'} data-todo={s.url ? undefined : 'Store-Link'} rel={s.url ? 'noopener' : undefined}>
+  {stores.map((s) => s.url ? (
+    <a class:list={['store', `store--${tone}`]} href={s.url} rel="noopener">
       <Icon name="download" />
       <span><small>{s.small}</small>{s.big}</span>
     </a>
+  ) : (
+    <span class="store store--soon" data-todo="Store-Link">
+      <Icon name="clock" />
+      <span><small>Bald verfügbar</small>{s.big}</span>
+    </span>
   ))}
   {import.meta.env.DEV && stores.some((s) => !s.url) && <p class="stores__todo">[TODO: Store-Link]</p>}
 </div>
@@ -33,5 +39,9 @@ const stores = [
   .store--paper:hover { background: #fff; }
   .store--ink { background: var(--ink); color: var(--paper); }
   .store--ink:hover { background: #000; }
+  /* Noch kein Store-Link: Hinweis statt Button, nicht anklickbar */
+  .store--soon { border: 1px solid var(--line-strong); color: var(--text); cursor: default; }
+  .store--soon:hover, .store--soon:active { transform: none; }
+  .store--soon small { color: var(--accent-text); opacity: 1; }
   .stores__todo { flex-basis: 100%; color: var(--accent-text); font-size: 0.8125rem; font-weight: 600; }
 </style>
