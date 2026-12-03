@@ -41,7 +41,7 @@ Geprüft gegen `PROJECT_STATUS.md`, `docs/ORGANIZER_ARCHITECTURE.md`, `src/featu
 - [x] 2. Übersicht `/veranstalter/` neu: Hero mit Spots Studio zum Umschalten, Radar zum Antippen, sechs Funktions-Kacheln, vier Schritte zum Aufklappen, 5 Fragen, Karte „Partner werden“
 - [x] 3. Unterseite `/veranstalter/events/`: Event anlegen, sofort live, ändern und absagen, Tickets (Verkauf über Spots nur als „Geplant“). Die Beispielansicht „Event anlegen“ zeigt jetzt die echten Felder und den Schalter „Live in Spots“.
 - [x] 4. Unterseite `/veranstalter/storys-und-shots/`: Story in Entdecken, Story zum Event, Live Shots, Ausblenden und Melden. Im Hero eine Story zum Durchtippen (`StoryScreen`).
-- [ ] 5. Unterseite `/veranstalter/statistik/`
+- [x] 5. Unterseite `/veranstalter/statistik/`: die vier Zahlen zum Umschalten, wer sie sieht, keine Daten über einzelne Gäste.
 - [ ] 6. Unterseite `/veranstalter/so-gehts/`
 - [ ] 7. Unterseite `/veranstalter/partner-werden/` (Formular)
 - [ ] 8. Entwürfe löschen, `check` und `build`, messen, Doku

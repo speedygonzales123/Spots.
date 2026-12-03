@@ -1,0 +1,114 @@
+---
+// Unterseite: die vier Zahlen pro Event, wer sie sieht und was nicht gezählt wird.
+import OrganizerLayout from '../../layouts/OrganizerLayout.astro';
+import Icon from '../../components/Icon.astro';
+import Faq from '../../components/Faq.astro';
+import StudioPanel from '../../components/StudioPanel.astro';
+
+const numbers = [
+  { key: 'aufrufe', label: 'Aufrufe', text: 'Wie oft dein Event in der App geöffnet wurde. Jedes Gerät zählt pro Tag einmal.' },
+  { key: 'gemerkt', label: 'Gemerkt', text: 'Wie viele Gäste dein Event gerade auf ihrer Merkliste haben.' },
+  { key: 'tickets', label: 'Ticket-Klicks', text: 'Wie oft jemand auf deinen Ticket-Link getippt hat. Jedes Gerät zählt pro Tag einmal.' },
+  { key: 'shots', label: 'Shots', text: 'Wie viele Live Shots Gäste zu deinem Event gepostet haben.' },
+];
+const faq = [
+  { q: 'Sehe ich einen Verlauf über mehrere Wochen?', a: 'Noch nicht. Im Moment siehst du die Summen pro Event und für alle Events zusammen.' },
+  { q: 'Sehe ich Einnahmen oder verkaufte Tickets?', a: 'Nein. Spots verkauft im Moment keine Tickets, deshalb gibt es dazu keine Zahlen. Du siehst, wie oft dein Ticket-Link angetippt wurde.' },
+  { q: 'Sehe ich, wer mein Event gemerkt hat?', a: 'Nein. Du siehst nur Zahlen, keine Personen.' },
+];
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+<OrganizerLayout
+  title="Statistik – Spots für Veranstalter"
+  description="Vier Zahlen für jedes Event: Aufrufe, Gemerkt, Ticket-Klicks und Shots. Nur du, dein Team und das Spots-Team sehen sie – ohne Daten über einzelne Gäste."
+  jsonLd={jsonLd}
+  sub
+  next={{ href: '/veranstalter/so-gehts/', label: 'So geht’s', text: 'In vier Schritten auf dem Radar.' }}
+>
+  <section class="os-hero">
+    <div class="wrap os-hero__in">
+      <div class="os-hero__copy">
+        <p class="o-kicker" data-reveal>Statistik</p>
+        <h1 class="o-h1 o-h1--sub" data-reveal style="--i:1">Sieh, was <em>ankommt.</em></h1>
+        <p class="o-lead" data-reveal style="--i:2">Für jedes Event siehst du vier Zahlen. Kostenlos, ohne Zusatzpaket.</p>
+        <div class="o-cta" data-reveal style="--i:3">
+          <a class="o-btn" href="/veranstalter/partner-werden/">Partner werden <Icon name="arrow" /></a>
+        </div>
+      </div>
+      <div class="os-hero__visual" data-reveal style="--i:2">
+        <StudioPanel tab="statistik" />
+        <p class="o-cap" aria-hidden="true"><span>Beispielansicht</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Die vier Zahlen zum Umschalten. Ohne JavaScript stehen alle vier Erklärungen untereinander. -->
+  <section class="o-sec o-sec--line">
+    <div class="wrap">
+      <div class="o-head"><h2 class="o-h2" data-reveal>Was die Zahlen bedeuten</h2></div>
+      <div class="o-card zn" data-tabs data-reveal>
+        <div class="zn__tabs" role="tablist" aria-label="Die vier Zahlen">
+          {numbers.map((n, i) => (
+            <button type="button" role="tab" id={`zahl-tab-${n.key}`} aria-controls={`zahl-${n.key}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{n.label}</button>
+          ))}
+        </div>
+        <div class="zn__panels">
+          {numbers.map((n, i) => (
+            <div class:list={['zn__panel', { 'is-active': i === 0 }]} id={`zahl-${n.key}`} role="tabpanel" aria-labelledby={`zahl-tab-${n.key}`}>
+              <h3 class="o-h3">{n.label}</h3>
+              <p>{n.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div class="os-blocks zn__more">
+        <article class="o-card os-block" data-reveal>
+          <h2 class="o-h3">Wer die Zahlen sieht</h2>
+          <p>Nur du, dein Team und das Spots-Team.</p>
+        </article>
+        <article class="o-card os-block" data-reveal style="--i:1">
+          <h2 class="o-h3">Keine Daten über einzelne Gäste</h2>
+          <p>Du siehst Summen pro Event. Wer dein Event angesehen oder gemerkt hat, erfährst du nicht.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="o-sec o-sec--line">
+    <div class="wrap os-faq">
+      <div class="o-head"><h2 class="o-h2" data-reveal>Fragen zur Statistik</h2></div>
+      <Faq items={faq} group="fragen" />
+    </div>
+  </section>
+</OrganizerLayout>
+
+<script>
+  import { initTabs } from '../../scripts/tabs';
+  document.querySelectorAll<HTMLElement>('[data-tabs]').forEach((root) => initTabs(root));
+</script>
+
+<style>
+  .zn { display: grid; gap: 1.1rem; padding: 1.1rem; }
+  .zn__tabs { display: none; }
+  .zn__panels { display: grid; gap: 1.25rem; }
+  .zn__panel { display: grid; gap: 0.35rem; }
+  .zn__panel p { color: var(--text-dim); max-width: 36rem; }
+  .zn__more { margin-top: 1rem; }
+  /* Mit JavaScript: Umschalter sichtbar, die vier Erklärungen liegen übereinander */
+  :global(.js) .zn__tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.25rem; padding: 0.25rem; border-radius: 16px; background: rgb(10 9 12 / 0.06); }
+  .zn__tabs button { min-height: 44px; padding: 0 0.6rem; border: 0; border-radius: 12px; background: none; font-weight: 650; font-size: 0.9375rem; color: var(--text-dim); cursor: pointer; transition: background-color 0.2s var(--ease), color 0.2s var(--ease); }
+  .zn__tabs button:hover { color: var(--text); }
+  .zn__tabs button[aria-selected='true'] { background: var(--ink); color: #fff; }
+  :global(.js) .zn__panels { gap: 0; }
+  :global(.js) .zn__panel { grid-area: 1 / 1; visibility: hidden; padding: 0.25rem 0.4rem 0.4rem; }
+  :global(.js) .zn__panel.is-active { visibility: visible; }
+  :global(.js) .zn__panel h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+  .zn.is-live .zn__panel.is-active { animation: zn-in 0.35s var(--ease) both; }
+  @keyframes zn-in { from { opacity: 0; transform: translateY(6px); } }
+  @media (min-width: 640px) {
+    .zn { padding: 1.5rem; }
+    :global(.js) .zn__tabs { grid-template-columns: repeat(4, 1fr); }
+  }
+</style>
