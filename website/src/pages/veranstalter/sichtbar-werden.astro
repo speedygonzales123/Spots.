@@ -1,0 +1,180 @@
+---
+// Station 1 der Reise: Sichtbar werden. Aufbau: drei große Bild-Text-Reihen (Radar, Entdecken, Merkliste),
+// danach ein Vergleich und die Kosten. Jedes Bild zeigt genau die Ansicht, über die der Text daneben spricht.
+import OrganizerLayout from '../../layouts/OrganizerLayout.astro';
+import Phone from '../../components/Phone.astro';
+import Icon from '../../components/Icon.astro';
+import Faq from '../../components/Faq.astro';
+import RadarScreen from '../../components/screens/RadarScreen.astro';
+import ExploreScreen from '../../components/screens/ExploreScreen.astro';
+import SavedScreen from '../../components/screens/SavedScreen.astro';
+
+const faq = [
+  { q: 'Wie weit reicht der Radar?', a: 'Er startet bei 10 Kilometern um den Standort des Gastes. Gäste können den Umkreis selbst verstellen.' },
+  { q: 'Mein Event ist erst nächste Woche. Sieht man es trotzdem?', a: 'Ja, in Entdecken. Auf den Radar kommt es am Tag selbst.' },
+  { q: 'Kann ich mir einen Platz weiter oben kaufen?', a: 'Nein. Was gerade läuft, steht oben. Danach zählt die Startzeit.' },
+  { q: 'Sehen mich auch Leute ohne Konto?', a: 'Ja. Radar und Entdecken funktionieren ohne Anmeldung.' },
+  { q: 'Mein Club steht schon in Spots. Woher kommt das?', a: 'Spots zeigt auch Events aus öffentlichen Quellen, zum Beispiel von Ticketanbietern. Schreib uns, dann klären wir, wie deine eigenen Events dazukommen.' },
+];
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+<OrganizerLayout
+  title="Sichtbar werden – Spots für Veranstalter"
+  description="So finden Gäste dein Event in Spots: heute Nacht auf dem Live-Radar, diese Woche in Entdecken und später auf der Merkliste. Kostenlos, ohne bezahlte Plätze."
+  jsonLd={jsonLd}
+  step={1}
+>
+  <section class="o-top">
+    <div class="wrap o-top__in s1-top">
+      <div class="o-top__copy">
+        <p class="o-kicker" data-reveal>Sichtbar werden</p>
+        <h1 class="o-h1 o-h1--sub" data-reveal style="--i:1">Wer heute rausgeht, <em>findet dich.</em></h1>
+        <p class="o-lead" data-reveal style="--i:2">Spots zeigt dein Event dort, wo Leute ihren Abend planen: auf der Karte, in der Suche und auf der Merkliste.</p>
+        <div class="o-cta" data-reveal style="--i:3">
+          <a class="o-btn" href="/veranstalter/partner-werden/">Partner werden <Icon name="arrow" /></a>
+        </div>
+      </div>
+      <div class="o-top__visual o-glow" data-reveal style="--i:2">
+        <div class="trio" role="img" aria-label="Drei Beispielansichten der App nebeneinander: links Entdecken, in der Mitte der Radar mit dem Beispiel-Event „Tiefgang“, rechts die Merkliste.">
+          <div class="trio__side trio__side--l"><Phone label="Entdecken" time="17:30"><ExploreScreen /></Phone></div>
+          <div class="trio__main"><Phone label="Radar"><RadarScreen preview /></Phone></div>
+          <div class="trio__side trio__side--r"><Phone label="Merkliste" time="19:30"><SavedScreen /></Phone></div>
+        </div>
+        <p class="o-cap" aria-hidden="true"><span>Beispielansichten: Entdecken, Radar, Merkliste</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. Heute Nacht: der Radar -->
+  <section class="o-sec o-sec--line s1-clip">
+    <div class="wrap o-show o-show--flip">
+      <div class="o-show__copy">
+        <p class="o-kicker" data-reveal>Heute Nacht</p>
+        <h2 class="o-h2" data-reveal style="--i:1">Der Radar zeigt, was jetzt läuft.</h2>
+        <p class="o-text" data-reveal style="--i:2">Wer Spots öffnet, sieht zuerst die Karte. Jede laufende Party ist ein pinker Punkt. Deiner leuchtet, solange dein Event läuft.</p>
+      </div>
+      <div class="o-show__visual o-glow" data-reveal>
+        <Phone interactive label="Beispielansicht der App: Radar mit geöffneter Vorschau des Beispiel-Events „Tiefgang“: Techno, Kellerclub, 400 Meter entfernt. Tippe auf einen Punkt, um die Vorschau einer anderen Party zu sehen."><RadarScreen interactive preview /></Phone>
+        <p class="o-cap" aria-hidden="true"><span>Beispielansicht</span><span class="o-cap__tip">Tippe auf einen Punkt</span></p>
+      </div>
+      <ul class="o-points o-show__points" data-reveal>
+        <li><Icon name="radar" /><b>Wer dich sieht</b><span>Alle im Umkreis. Der Kreis startet bei 10 Kilometern, Gäste können ihn verstellen.</span></li>
+        <li><Icon name="clock" /><b>Wann du drauf bist</b><span>Am Tag deines Events. Sobald es läuft, wird dein Punkt pink.</span></li>
+        <li><Icon name="pin" /><b>Was sie sehen</b><span>Name, Musik, Uhrzeit und die Entfernung zu dir. Ein Tipp öffnet dein Event.</span></li>
+        <li><Icon name="bolt" /><b>Was oben steht</b><span>Was gerade läuft. Die Reihenfolge kann niemand kaufen.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 2. Diese Woche: Entdecken -->
+  <section class="o-sec o-sec--line s1-clip">
+    <div class="wrap o-show">
+      <div class="o-show__copy">
+        <p class="o-kicker" data-reveal>Diese Woche</p>
+        <h2 class="o-h2" data-reveal style="--i:1">Entdecken ist für alle, die vorausplanen.</h2>
+        <p class="o-text" data-reveal style="--i:2">Nicht jeder entscheidet sich um 23 Uhr. In Entdecken suchen Gäste nach Events für Freitag, Samstag oder nächste Woche.</p>
+      </div>
+      <div class="o-show__visual o-glow" data-reveal>
+        <Phone label="Beispielansicht der App: Entdecken mit Suchfeld, den Filtern Techno, Samstag und 30 Kilometer, dem nächsten Event und den Veranstaltern in Karlsruhe als Kacheln. Der Kellerclub ist die erste Kachel." time="17:30"><ExploreScreen /></Phone>
+        <p class="o-cap" aria-hidden="true"><span>Beispielansicht</span></p>
+      </div>
+      <ul class="o-points o-show__points" data-reveal>
+        <li><Icon name="search" /><b>Suche</b><span>Nach Event, Stadt oder Genre.</span></li>
+        <li><Icon name="sliders" /><b>Filter</b><span>Heute, Freitag, Samstag oder nächste Woche. Dazu der Umkreis von 10 bis 100 Kilometern.</span></li>
+        <li><Icon name="store" /><b>Deine Kachel</b><span>Dein Club steht bei den Veranstaltern deiner Stadt. Auch in Wochen ohne Event.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3. Für später: die Merkliste -->
+  <section class="o-sec o-sec--line s1-clip">
+    <div class="wrap o-show o-show--flip">
+      <div class="o-show__copy">
+        <p class="o-kicker" data-reveal>Für später</p>
+        <h2 class="o-h2" data-reveal style="--i:1">Ein Herz, und dein Event ist gemerkt.</h2>
+        <p class="o-text" data-reveal style="--i:2">Gäste speichern dein Event mit einem Tipp. Am Abend finden sie es im Reiter „Gemerkt“ wieder.</p>
+      </div>
+      <div class="o-show__visual o-glow" data-reveal>
+        <Phone label="Beispielansicht der App: die Merkliste. Unter „Anstehend“ steht das Beispiel-Event „Tiefgang“ für heute, 23 Uhr, darunter ein Event am Freitag. Unter „Vergangen“ steht ein Event vom letzten Samstag." time="19:30"><SavedScreen /></Phone>
+        <p class="o-cap" aria-hidden="true"><span>Beispielansicht</span></p>
+      </div>
+      <ul class="o-points o-show__points" data-reveal>
+        <li><Icon name="heart" /><b>Merkliste</b><span>Anstehende Events stehen oben, vergangene darunter.</span></li>
+        <li><Icon name="share" /><b>Teilen</b><span>Jedes Event lässt sich aus der App an Freunde schicken.</span></li>
+        <li><Icon name="chart" /><b>Für dich sichtbar</b><span>Wie oft dein Event gemerkt wurde, siehst du im Studio. Gezählt werden Gäste mit Konto.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Vergleich: Post im Feed gegen Punkt auf dem Radar -->
+  <section class="o-sec o-sec--line">
+    <div class="wrap">
+      <div class="o-head">
+        <p class="o-kicker" data-reveal>Der Unterschied</p>
+        <h2 class="o-h2" data-reveal style="--i:1">Ein Post verschwindet im Feed. Ein Punkt bleibt auf der Karte.</h2>
+      </div>
+      <div class="o-vs">
+        <div class="o-vs__card" data-reveal>
+          <h3 class="o-h3">Post im Feed</h3>
+          <dl>
+            <div><dt>Wer es sieht</dt><dd>Vor allem Leute, die dir schon folgen.</dd></div>
+            <div><dt>Wann es auftaucht</dt><dd>Wenn der Feed es ausspielt.</dd></div>
+            <div><dt>Was mehr Reichweite kostet</dt><dd>Werbebudget.</dd></div>
+            <div><dt>Einen Tipp entfernt</dt><dd>Dein Profil.</dd></div>
+          </dl>
+        </div>
+        <div class="o-vs__card o-vs__card--win on-ink" data-reveal style="--i:1">
+          <h3 class="o-h3">Punkt auf dem Radar</h3>
+          <dl>
+            <div><dt>Wer es sieht</dt><dd>Alle in der Nähe. Auch wer dich noch nicht kennt.</dd></div>
+            <div><dt>Wann es auftaucht</dt><dd>Am Tag deines Events, bis es vorbei ist.</dd></div>
+            <div><dt>Was mehr Reichweite kostet</dt><dd>Nichts. Den Platz kann niemand kaufen.</dd></div>
+            <div><dt>Einen Tipp entfernt</dt><dd>Route und Tickets.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kosten und was noch fehlt -->
+  <section class="o-sec o-sec--line">
+    <div class="wrap o-notes">
+      <div class="o-note" data-reveal>
+        <p class="o-tag">Kosten</p>
+        <h2 class="o-h3">Sichtbar sein kostet nichts.</h2>
+        <p>Radar, Entdecken und Merkliste sind für dich kostenlos. Bezahlte Plätze gibt es nicht.</p>
+      </div>
+      <div class="o-note o-note--open" data-reveal style="--i:1">
+        <p class="o-tag">Noch nicht dabei</p>
+        <h2 class="o-h3">Das kann Spots noch nicht.</h2>
+        <ul>
+          <li>Gäste an gemerkte Events erinnern</li>
+          <li>Persönliche Empfehlungen für Gäste</li>
+          <li>Ein Link zu deinem Profil außerhalb der App</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="o-sec o-sec--line">
+    <div class="wrap os-faq">
+      <div class="o-head"><h2 class="o-h2" data-reveal>Fragen zur Sichtbarkeit</h2></div>
+      <Faq items={faq} group="fragen" />
+    </div>
+  </section>
+</OrganizerLayout>
+
+<style>
+  /* Der Lichtschein hinter den Handys darf die Seite nicht breiter machen */
+  .s1-clip { overflow: clip; }
+  /* Kopf: drei Handys nebeneinander, das mittlere vorn */
+  .trio { display: flex; justify-content: center; align-items: center; padding-block: 0.5rem; }
+  .trio > div { flex: none; }
+  .trio__main { position: relative; z-index: 1; --pw: clamp(150px, 41vw, 250px); }
+  .trio__side { --pw: clamp(118px, 32vw, 196px); }
+  .trio__side--l { margin-right: calc(var(--pw) * -0.36); rotate: -6deg; }
+  .trio__side--r { margin-left: calc(var(--pw) * -0.36); rotate: 6deg; }
+  @media (min-width: 900px) { .s1-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+</style>

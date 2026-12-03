@@ -1,0 +1,39 @@
+---
+// Merkliste („Gemerkt“) wie in der App: gemerkte Events, getrennt nach „Anstehend“ und „Vergangen“.
+// Zeigt das Beispiel-Event „Tiefgang“ als erstes gemerktes Event.
+import Icon from '../Icon.astro';
+import Tabs from '../Tabs.astro';
+---
+<div class="scr ex sv">
+  <div class="ex__over">DEINE AUSWAHL</div>
+  <div class="ex__title">Gemerkt</div>
+  <div class="sv__sub">3 Events</div>
+  <div class="sv__h">Anstehend</div>
+  <div class="sv__card">
+    <span class="fly fly--1"></span>
+    <div><div class="kick kick--plain">Heute · 23:00</div><div class="etitle">Tiefgang</div><div class="emeta">Kellerclub · Techno</div></div>
+    <span class="sv__heart"><Icon name="heart" /></span>
+  </div>
+  <div class="sv__card">
+    <span class="fly fly--4"></span>
+    <div><div class="kick kick--later kick--plain">Fr., 23:00</div><div class="etitle">Neonlicht</div><div class="emeta">Halle 3 · House</div></div>
+    <span class="sv__heart"><Icon name="heart" /></span>
+  </div>
+  <div class="sv__h">Vergangen</div>
+  <div class="sv__card sv__card--past">
+    <span class="fly fly--2"></span>
+    <div><div class="kick kick--later kick--plain">Letzten Samstag</div><div class="etitle">Sundowner Sessions</div><div class="emeta">Dachterrasse · House</div></div>
+    <span class="sv__heart"><Icon name="heart" /></span>
+  </div>
+  <Tabs active="heart" />
+</div>
+
+<style>
+  .sv__sub { margin: -1.6cqw 0 4.4cqw; font-size: 3.5cqw; color: #9a94a0; }
+  .sv__h { margin: 4.6cqw 0 2.4cqw; font-size: 4.6cqw; font-weight: 750; }
+  .sv__card { display: grid; grid-template-columns: 15.5cqw 1fr auto; gap: 3.4cqw; align-items: center; margin-bottom: 2.4cqw; padding: 2.6cqw; border-radius: 5cqw; background: rgb(255 255 255 / 0.05); border: 1px solid rgb(255 255 255 / 0.08); }
+  .sv__card .fly { width: 15.5cqw; height: 15.5cqw; border-radius: 3.6cqw; }
+  .sv__card--past { opacity: 0.6; }
+  .sv__heart { display: grid; place-items: center; width: 9cqw; height: 9cqw; }
+  .sv__heart :global(svg) { width: 5.6cqw; height: 5.6cqw; fill: #ff4ab8; color: #ff4ab8; }
+</style>
