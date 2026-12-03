@@ -1,0 +1,208 @@
+---
+// ENTWURF A (Phase 2) – „Studio“: dunkel und ruhig, im Stil von Spots Studio in der App.
+// Nur zum Anschauen: Hero und Funktions-Kacheln. Wird vor dem Abschluss wieder gelöscht.
+import Base from '../../layouts/Base.astro';
+import Phone from '../../components/Phone.astro';
+import Icon from '../../components/Icon.astro';
+import RadarScreen from '../../components/screens/RadarScreen.astro';
+import { hero, tiles } from './_inhalt';
+---
+<Base title="Entwurf A – Spots für Veranstalter" noindex audience="organizer">
+  <div class="da">
+    <section class="da-hero">
+      <div class="wrap da-hero__in">
+        <div class="da-hero__copy">
+          <p class="da-mark">Spots Studio</p>
+          <h1 class="da-h1">Dein Event.<br />Auf ihrem <em>Radar.</em></h1>
+          <p class="da-lead">{hero.lead}</p>
+          <div class="da-cta">
+            <a class="da-btn" href="#funktionen">{hero.primary} <Icon name="arrow" /></a>
+            <a class="da-btn da-btn--ghost" href="#funktionen">{hero.secondary}</a>
+          </div>
+          <ul class="da-facts">
+            <li><Icon name="check" />Kostenlos</li>
+            <li><Icon name="check" />Ohne Abo</li>
+            <li><Icon name="check" />Start in Karlsruhe</li>
+          </ul>
+        </div>
+
+        <div class="da-hero__visual">
+          <div class="sp" role="img" aria-label="Beispielansicht von Spots Studio: Das Event „Tiefgang“ ist live in Spots. Darunter stehen Aufrufe, Gemerkt, Ticket-Klicks und Shots. Ein zweites Event ist noch ein Entwurf.">
+            <div class="sp__in" aria-hidden="true">
+              <div class="sp__top"><span class="sp__mark">Studio</span><b>Kellerclub</b><span class="sp__pill sp__pill--ok">Freigegeben</span></div>
+              <div class="sp__tabs"><span class="on">Events</span><span>Story</span><span>Einnahmen</span><span>Profil</span></div>
+              <div class="sp__event">
+                <span class="fly fly--1"></span>
+                <div><b>Tiefgang</b><small>Sa., 23:00–05:00 · Techno</small></div>
+                <span class="sp__pill sp__pill--live">Live</span>
+              </div>
+              <div class="sp__switch">
+                <div><b>Live in Spots</b><small>Sofort sichtbar auf Radar und in Entdecken.</small></div>
+                <i></i>
+              </div>
+              <div class="sp__stats">
+                <div><small>Aufrufe</small><b>1.284</b></div>
+                <div><small>Gemerkt</small><b>212</b></div>
+                <div><small>Ticket-Klicks</small><b>96</b></div>
+                <div><small>Shots</small><b>18</b></div>
+              </div>
+              <div class="sp__event sp__event--draft">
+                <span class="fly fly--4"></span>
+                <div><b>Neonlicht</b><small>Fr., 23:00 · Flyer fehlt</small></div>
+                <span class="sp__pill">Entwurf</span>
+              </div>
+            </div>
+          </div>
+          <div class="da-hero__phone"><Phone label="Beispielansicht der App: Das Event erscheint als pinker Punkt auf dem Radar der Gäste."><RadarScreen preview /></Phone></div>
+          <p class="da-cap" aria-hidden="true">Beispielansicht</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="da-sec" id="funktionen">
+      <div class="wrap">
+        <p class="da-label">Funktionen</p>
+        <h2 class="da-h2">Das kannst du mit Spots</h2>
+        <ul class="da-grid">
+          {tiles.map((t) => (
+            <li>
+              <a class="da-tile" href="#funktionen">
+                <div class="da-tile__txt">
+                  <h3>{t.title}</h3>
+                  <p>{t.text}</p>
+                  <span class="da-tile__more">Mehr erfahren <Icon name="arrow" /></span>
+                </div>
+                <div class="da-tile__vis" aria-hidden="true">
+                  {t.id === 'events' && <div class="mv-row"><span class="fly fly--1"></span><span class="mv-lines"><i></i><i></i></span><span class="mv-sw"></span></div>}
+                  {t.id === 'storys' && <div class="mv-rings"><span><i class="fly fly--1"></i></span><span><i class="fly fly--6"></i></span><span><i class="fly fly--5"></i></span></div>}
+                  {t.id === 'shots' && <div class="mv-shot"><span class="mv-shot__card"></span><span class="mv-shot__pill">24 h</span></div>}
+                  {t.id === 'statistik' && <div class="mv-bars"><i style="--w:92%"></i><i style="--w:58%"></i><i style="--w:34%"></i></div>}
+                  {t.id === 'tickets' && <div class="mv-tix"><span><i></i><b>12 €</b></span><span class="off"><i></i><b>Ausverkauft</b></span></div>}
+                  {t.id === 'team' && <div class="mv-team"><span></span><span></span><span></span><span class="add">+</span></div>}
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style is:global>
+  /* Entwurf A: Hintergrund wie in Spots Studio (fast schwarz mit einem Hauch Pflaume) */
+  body:has(.da) { background: radial-gradient(70rem 44rem at 88% -8rem, #2a1222 0, rgb(42 18 34 / 0) 62%), linear-gradient(#100e13, #0a090c 60rem) #0a090c; background-repeat: no-repeat; }
+</style>
+
+<style>
+  .da { --pink: #ff4ab8; --panel: rgb(255 255 255 / 0.04); --panel-hi: rgb(255 255 255 / 0.08); --hair: rgb(255 255 255 / 0.08); --muted: #d6d4dc; --faint: #a5a3ad; color: #fff; }
+
+  /* Hero */
+  .da-hero { padding-block: clamp(1.5rem, 5vw, 4rem) clamp(3rem, 7vw, 5rem); }
+  .da-hero__in { display: grid; gap: 2.5rem; align-items: center; }
+  .da-hero__copy { display: grid; gap: 1.25rem; justify-items: start; }
+  .da-mark { font-size: 0.6875rem; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; padding: 0.45rem 0.7rem; border-radius: 9px; background: rgb(201 34 171 / 0.16); border: 1px solid rgb(201 34 171 / 0.45); color: var(--pink); }
+  .da-h1 { font-size: clamp(2.7rem, 11vw, 4.75rem); line-height: 1.02; font-weight: 800; letter-spacing: -0.035em; text-wrap: balance; }
+  .da-h1 em { font-style: normal; color: var(--pink); }
+  .da-lead { font-size: clamp(1.0625rem, 1.7vw, 1.25rem); line-height: 1.5; color: var(--muted); max-width: 30rem; }
+  .da-cta { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.25rem; }
+  .da-btn { display: inline-flex; align-items: center; gap: 0.55em; min-height: 50px; padding: 0 1.25rem; border-radius: 15px; font-weight: 700; font-size: 1rem; background: linear-gradient(135deg, #a62d9e, #5d2a92); border: 1px solid rgb(255 255 255 / 0.16); color: #fff; transition: transform 0.2s var(--ease), filter 0.2s var(--ease); }
+  .da-btn:hover { transform: translateY(-1px); filter: brightness(1.12); }
+  .da-btn :global(svg) { width: 1.05em; height: 1.05em; }
+  .da-btn--ghost { background: var(--panel-hi); border-color: var(--hair); }
+  .da-facts { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; font-size: 0.875rem; color: var(--faint); }
+  .da-facts li { display: inline-flex; align-items: center; gap: 0.4em; }
+  .da-facts :global(svg) { width: 1em; height: 1em; color: var(--pink); }
+
+  /* Studio-Ansicht */
+  .da-hero__visual { position: relative; display: grid; gap: 0.9rem; justify-items: center; --pw: 150px; }
+  .sp { width: 100%; max-width: 31rem; border-radius: 24px; background: linear-gradient(160deg, #18161c, #251520); border: 1px solid var(--hair); box-shadow: 0 40px 80px -40px rgb(0 0 0 / 0.9), 0 0 120px -50px rgb(201 34 171 / 0.55); }
+  .sp__in { display: grid; gap: 0.7rem; padding: clamp(0.9rem, 3.4vw, 1.25rem); font-size: 0.875rem; line-height: 1.3; }
+  .sp__top { display: flex; align-items: center; gap: 0.6rem; }
+  .sp__top b { font-size: 1.0625rem; font-weight: 800; letter-spacing: -0.02em; margin-right: auto; }
+  .sp__mark { font-size: 0.625rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; padding: 0.3rem 0.45rem; border-radius: 6px; background: rgb(201 34 171 / 0.16); color: var(--pink); }
+  .sp__pill { flex: none; font-size: 0.6875rem; font-weight: 700; padding: 0.3rem 0.6rem; border-radius: 999px; background: var(--panel-hi); color: var(--faint); }
+  .sp__pill--ok { background: rgb(69 224 160 / 0.12); color: #45e0a0; }
+  .sp__pill--live { background: rgb(201 34 171 / 0.2); color: var(--pink); }
+  .sp__tabs { display: grid; grid-template-columns: repeat(4, 1fr); padding: 0.2rem; border-radius: 12px; background: var(--panel); font-size: 0.75rem; font-weight: 650; color: var(--faint); text-align: center; }
+  .sp__tabs span { padding: 0.5rem 0; border-radius: 9px; }
+  .sp__tabs .on { background: var(--panel-hi); color: #fff; }
+  .sp__event, .sp__switch { display: grid; grid-template-columns: auto 1fr auto; gap: 0.75rem; align-items: center; padding: 0.7rem; border-radius: 16px; background: var(--panel); border: 1px solid var(--hair); }
+  .sp__event .fly { width: 2.75rem; height: 2.75rem; border-radius: 10px; }
+  .sp__event b, .sp__switch b { display: block; font-size: 0.9375rem; font-weight: 700; }
+  .sp__event small, .sp__switch small { display: block; font-size: 0.75rem; color: var(--faint); }
+  .sp__event--draft { opacity: 0.72; }
+  .sp__switch { grid-template-columns: 1fr auto; }
+  .sp__switch i { position: relative; width: 2.9rem; height: 1.75rem; border-radius: 999px; background: var(--pink); }
+  .sp__switch i::after { content: ''; position: absolute; top: 0.15rem; right: 0.15rem; width: 1.45rem; height: 1.45rem; border-radius: 50%; background: #fff; }
+  .sp__stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.4rem; }
+  .sp__stats div { padding: 0.6rem 0.55rem; border-radius: 14px; background: var(--panel); border: 1px solid var(--hair); min-width: 0; }
+  .sp__stats small { display: block; font-size: 0.53rem; font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sp__stats b { display: block; margin-top: 0.2rem; font-size: clamp(1.05rem, 5vw, 1.5rem); font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .da-hero__phone { display: none; }
+  @media (max-width: 479px) {
+    .sp__stats { grid-template-columns: repeat(2, 1fr); }
+    .da-btn { padding: 0 1rem; font-size: 0.9375rem; }
+  }
+  .da-cap { font-size: 0.66rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint); font-stretch: 125%; }
+
+  /* Funktionen */
+  .da-sec { padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(3.5rem, 8vw, 6rem); border-top: 1px solid var(--hair); }
+  .da-label { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--pink); }
+  .da-h2 { font-size: clamp(1.75rem, 5.6vw, 2.75rem); line-height: 1.1; font-weight: 800; letter-spacing: -0.03em; margin: 0.5rem 0 1.5rem; }
+  .da-grid { display: grid; gap: 0.6rem; }
+  .da-tile { display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: center; height: 100%; padding: 1rem 1rem 1rem 1.1rem; border-radius: 20px; background: var(--panel); border: 1px solid var(--hair); transition: background-color 0.25s var(--ease), border-color 0.25s var(--ease), transform 0.25s var(--ease); }
+  .da-tile:hover { background: var(--panel-hi); border-color: rgb(201 34 171 / 0.5); transform: translateY(-2px); }
+  .da-tile__txt { display: grid; gap: 0.3rem; align-content: start; }
+  .da-tile h3 { font-size: 1.0625rem; font-weight: 750; letter-spacing: -0.01em; }
+  .da-tile p { font-size: 0.9375rem; line-height: 1.45; color: var(--faint); }
+  .da-tile__more { display: inline-flex; align-items: center; gap: 0.35em; margin-top: 0.3rem; font-size: 0.8125rem; font-weight: 700; color: var(--pink); }
+  .da-tile__more :global(svg) { width: 1em; height: 1em; transition: transform 0.25s var(--ease); }
+  .da-tile:hover .da-tile__more :global(svg) { transform: translateX(3px); }
+  .da-tile__vis { display: grid; place-items: center; width: 6.5rem; height: 5rem; border-radius: 14px; background: rgb(255 255 255 / 0.035); font-size: 10px; overflow: hidden; }
+
+  /* Mini-Ansichten in den Kacheln (rein dekorativ) */
+  .mv-row { display: flex; align-items: center; gap: 0.7em; }
+  .mv-row .fly { width: 3em; height: 3em; border-radius: 0.8em; }
+  .mv-lines { display: grid; gap: 0.5em; }
+  .mv-lines i { display: block; height: 0.6em; width: 2.4em; border-radius: 99px; background: rgb(255 255 255 / 0.8); }
+  .mv-lines i + i { width: 1.6em; background: var(--pink); }
+  .mv-sw { position: relative; width: 2.5em; height: 1.5em; border-radius: 99px; background: var(--pink); }
+  .mv-sw::after { content: ''; position: absolute; top: 0.15em; right: 0.15em; width: 1.2em; height: 1.2em; border-radius: 50%; background: #fff; }
+  .mv-rings { display: flex; }
+  .mv-rings span { width: 3.3em; height: 3.3em; padding: 0.22em; border-radius: 50%; background: conic-gradient(from 210deg, #ff4ab8, #a62d9e, #7a2bd6, #ff4ab8); margin-left: -0.7em; }
+  .mv-rings span:first-child { margin-left: 0; }
+  .mv-rings i { display: block; width: 100%; height: 100%; border-radius: 50%; border: 0.22em solid #17141b; }
+  .mv-shot { display: flex; align-items: flex-end; gap: 0.6em; }
+  .mv-shot__card { width: 3.3em; height: 5.2em; border-radius: 0.8em; background: conic-gradient(from 150deg at 30% -6%, rgb(0 0 0 / 0) 0 6deg, rgb(242 90 211 / 0.75) 10deg 20deg, rgb(0 0 0 / 0) 26deg), conic-gradient(from 178deg at 76% -6%, rgb(0 0 0 / 0) 0 5deg, rgb(92 150 255 / 0.7) 9deg 17deg, rgb(0 0 0 / 0) 23deg), radial-gradient(ellipse 90% 46% at 50% 86%, rgb(201 34 171 / 0.7), rgb(0 0 0 / 0) 70%), #060409; border: 1px solid rgb(255 255 255 / 0.12); }
+  .mv-shot__pill { padding: 0.35em 0.7em; border-radius: 99px; background: var(--pink); font-size: 1.05em; font-weight: 800; color: #fff; }
+  .mv-bars { display: grid; gap: 0.6em; width: 7.4em; }
+  .mv-bars i { display: block; height: 0.8em; border-radius: 99px; background: rgb(255 255 255 / 0.08); position: relative; overflow: hidden; }
+  .mv-bars i::after { content: ''; position: absolute; inset: 0 auto 0 0; width: var(--w); border-radius: inherit; background: linear-gradient(90deg, #a62d9e, #ff4ab8); }
+  .mv-tix { display: grid; gap: 0.5em; width: 7.6em; }
+  .mv-tix span { display: flex; align-items: center; justify-content: space-between; gap: 0.5em; padding: 0.45em 0.7em; border-radius: 0.7em; background: rgb(255 255 255 / 0.09); border: 1px solid rgb(255 255 255 / 0.1); }
+  .mv-tix i { width: 1.8em; height: 0.55em; border-radius: 99px; background: rgb(255 255 255 / 0.7); }
+  .mv-tix b { font-size: 1.05em; font-weight: 800; color: #fff; }
+  .mv-tix .off { opacity: 0.55; }
+  .mv-tix .off b { font-size: 0.82em; font-weight: 700; }
+  .mv-team { display: flex; align-items: center; }
+  .mv-team span { width: 2.9em; height: 2.9em; border-radius: 50%; border: 0.22em solid #17141b; margin-left: -0.7em; background: linear-gradient(135deg, #a62d9e, #5d2a92); }
+  .mv-team span:first-child { margin-left: 0; background: linear-gradient(135deg, #ff9d3d, #ff4d7e); }
+  .mv-team span:nth-child(3) { background: linear-gradient(135deg, #2a3cff, #8a2cff); }
+  .mv-team .add { display: grid; place-items: center; background: none; border: 0.15em dashed rgb(255 255 255 / 0.4); color: rgb(255 255 255 / 0.8); font-size: 1em; font-weight: 700; width: 2.9em; height: 2.9em; margin-left: 0.4em; }
+
+  @media (min-width: 640px) {
+    .da-grid { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+    .da-hero__visual { --pw: 170px; width: min(100%, calc(31rem + var(--pw) - 1.75rem)); margin-inline: auto; padding-right: calc(var(--pw) - 1.75rem); justify-items: start; }
+    .da-hero__phone { display: block; position: absolute; right: 0; bottom: 1.75rem; }
+    .da-cap { margin-left: 0.5rem; }
+  }
+  @media (min-width: 1000px) {
+    .da-hero__in { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 4rem; min-height: min(calc(100svh - var(--header-h) - 9rem), 640px); }
+    .da-hero__visual { --pw: 190px; margin-right: 0; }
+    .da-grid { grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    .da-tile { grid-template-columns: 1fr; align-items: start; align-content: start; padding: 1.25rem; gap: 1.1rem; }
+    .da-tile__vis { order: -1; width: 100%; height: 8.25rem; font-size: 14px; }
+    .da-tile h3 { font-size: 1.1875rem; }
+  }
+</style>
