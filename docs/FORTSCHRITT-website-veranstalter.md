@@ -17,7 +17,7 @@ Die erste Fassung (weiter unten beschrieben) war Noyan und Jacint zu schwach: ke
 | 3 | Event anlegen | `/veranstalter/event-anlegen/` | neu gebaut (alte Seite `events` gelöscht) |
 | 4 | Tickets | `/veranstalter/tickets/` | neu gebaut; enthält auch „Einblick in die Verkäufe“ als Bereich „Geplant“ |
 | 5 | Auswerten | `/veranstalter/auswertung/` | neu gebaut (alte Seite `statistik` gelöscht) |
-| 6 | Partner werden | `/veranstalter/partner-werden/` | offen (alte Seite, bekommt Ablauf und Kosten aus `so-gehts`) |
+| 6 | Partner werden | `/veranstalter/partner-werden/` | neu gebaut, mit Ablauf und Kosten aus `so-gehts` |
 
 `so-gehts` entfällt am Ende, der Inhalt wandert in Station 3 (Team) und 6 (Ablauf, Kosten).
 
@@ -36,7 +36,7 @@ Die erste Fassung (weiter unten beschrieben) war Noyan und Jacint zu schwach: ke
 - [x] Station 3 Event anlegen: Hero mit der fertigen Eventseite, fünf Schritte zum Antippen (im Studio-Screen leuchtet das passende Feld, `data-focus` in `mock.css`), Verwalten mit der Event-Liste, Team auf dunklem Grund, Kosten und „Noch nicht dabei“, 5 Fragen. Neuer Screen `StudioTeam`, nach `src/features/studio/TeamCard.tsx` gezeichnet (Adressen mit der Endung `.example`).
 - [x] Station 4 Tickets: Hero mit den Ticketarten auf der Eventseite, Weg in drei Bildern (sehen, tippen, kaufen), Einrichten im Studio, eine große Beispielzahl für Ticket-Klicks, abgesetzter Bereich „Geplant“ (Verkauf in Spots, Verkäufe und Einnahmen im Studio, Konditionen offen), Kosten, 5 Fragen. Neue Screens: `EventTicketsScreen` (nach `src/screens/EventDetailScreen.tsx`), `StudioTickets` (nach `TicketsCard.tsx`), `StudioRevenue` (nach `RevenueScreen.tsx`, zeigt wie in der App einen Strich statt eines Betrags).
 - [x] Station 5 Auswerten: Hero mit dem Reiter „Einnahmen“ samt Liste „Pro Event“, Trichter aus Aufrufen, Gemerkt und Ticket-Klicks (Balken maßstabsgetreu), Shots als eigene Zahl, zwei Events im Vergleich als Tabelle, vier Zählregeln auf dunklem Grund, Kosten und „Noch nicht dabei“, 5 Fragen. Alle Zahlen sind Beispielwerte und so beschriftet.
-- [ ] Station 6 Partner werden (Ablauf links, Formular rechts)
+- [x] Station 6 Partner werden: links Überschrift und der Ablauf nach der Anfrage (vier Schritte an einer Linie), rechts das Formular (`ContactForm` unverändert, in einer dunklen Karte), darunter Kosten (0 €, was drin ist, was offen ist) und die Vorteile für erste Partner, 4 Fragen. Kein Block „Weiter“, die Reise endet hier. Die vier Vorteile stammen von der alten Seite: bitte bestätigen, dass sie so gelten.
 - [ ] Alte Seiten und unbenutzte Styles entfernen, Links prüfen, `check` und `build`, Screenshots, Doku
 
 **Gemessen (lokal, Fenster 390 × 844 und 1440 × 900)**
@@ -49,6 +49,7 @@ Die erste Fassung (weiter unten beschrieben) war Noyan und Jacint zu schwach: ke
 | Station 3 | 8,4 | 6,1 |
 | Station 4 | 9,1 | 6,3 |
 | Station 5 | 7,9 | 5,9 |
+| Station 6 | 6,3 | 3,5 |
 
 **Daten nötig von Jacint**
 - Club-Registrierung in der veröffentlichten App („Konten für alle“), sonst stimmt der Ablauf in Station 6 nicht.
