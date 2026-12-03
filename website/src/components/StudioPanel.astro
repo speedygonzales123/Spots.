@@ -1,0 +1,165 @@
+---
+// Spots Studio als Beispielansicht (dunkle Karte). Zeigt nur, was es im Studio der App wirklich gibt:
+// Events mit dem Schalter „Live in Spots“, Storys, die vier Zahlen pro Event, Profil und Team.
+// In der App heißt der dritte Reiter „Einnahmen“; hier steht „Statistik“, weil es noch keine Einnahmen-Daten gibt.
+// „interactive“: Die vier Reiter lassen sich umschalten (Klick, Pfeiltasten, Wischen).
+// Ohne diese Angabe zeigt die Karte fest den Reiter aus „tab“ und ist ein reines Bild.
+interface Props { interactive?: boolean; tab?: 'events' | 'story' | 'statistik' | 'profil'; id?: string }
+const { interactive = false, tab = 'events', id = 'studio' } = Astro.props;
+const tabs = [
+  { key: 'events', label: 'Events', text: 'Reiter Events: Das Event „Tiefgang“ ist live in Spots. Ein zweites Event ist noch ein Entwurf, weil der Flyer fehlt.' },
+  { key: 'story', label: 'Story', text: 'Reiter Story: Eine Story für Entdecken mit drei Bildern und eine Story zum Event „Tiefgang“.' },
+  { key: 'statistik', label: 'Statistik', text: 'Reiter Statistik: Aufrufe, Gemerkt, Ticket-Klicks und Shots für das Event „Tiefgang“.' },
+  { key: 'profil', label: 'Profil', text: 'Reiter Profil: Die Veranstalterseite des Clubs mit Website und Instagram, darunter das Team mit Einladungscode.' },
+] as const;
+const shown = tabs.filter((t) => interactive || t.key === tab);
+const label = `Beispielansicht von Spots Studio. ${tabs.find((t) => t.key === tab)?.text ?? ''}`;
+---
+<div class="sp on-ink" data-studio={interactive ? '' : undefined} role={interactive ? 'group' : 'img'} aria-label={interactive ? 'Beispielansicht von Spots Studio' : label}>
+  <div class="sp__top" aria-hidden="true"><span class="sp__mark">Studio</span><b>Kellerclub</b><span class="sp__pill sp__pill--ok">Freigegeben</span></div>
+
+  {interactive ? (
+    <div class="sp__tabs" role="tablist" aria-label="Bereiche von Spots Studio">
+      {tabs.map((t) => (
+        <button type="button" role="tab" id={`${id}-tab-${t.key}`} aria-controls={`${id}-${t.key}`} aria-selected={t.key === tab ? 'true' : 'false'} tabindex={t.key === tab ? 0 : -1}>{t.label}</button>
+      ))}
+    </div>
+  ) : (
+    <div class="sp__tabs" aria-hidden="true">{tabs.map((t) => <span class:list={{ on: t.key === tab }}>{t.label}</span>)}</div>
+  )}
+
+  <div class="sp__panels">
+    {shown.map((t) => (
+      <div class:list={['sp__panel', { 'is-active': t.key === tab }]} id={interactive ? `${id}-${t.key}` : undefined} role={interactive ? 'tabpanel' : undefined} aria-labelledby={interactive ? `${id}-tab-${t.key}` : undefined}>
+        {interactive && <p class="sr-only">{t.text}</p>}
+        <div class="sp__body" aria-hidden="true">
+          {t.key === 'events' && (
+            <Fragment>
+              <div class="sp__row">
+                <span class="fly fly--1"></span>
+                <div><b>Tiefgang</b><small>Sa., 23:00–05:00 · Techno</small></div>
+                <span class="sp__pill sp__pill--live">Live</span>
+              </div>
+              <div class="sp__row sp__row--switch">
+                <div><b>Live in Spots</b><small>Sofort sichtbar auf Radar und in Entdecken.</small></div>
+                <i class="sp__sw"></i>
+              </div>
+              <div class="sp__row sp__row--dim">
+                <span class="fly fly--4"></span>
+                <div><b>Neonlicht</b><small>Fr., 23:00 · Flyer fehlt</small></div>
+                <span class="sp__pill">Entwurf</span>
+              </div>
+              <div class="sp__add">+ Event anlegen</div>
+            </Fragment>
+          )}
+          {t.key === 'story' && (
+            <Fragment>
+              <div class="sp__box">
+                <div class="sp__boxhead"><b>Story in Entdecken</b><small>Bleibt, bis du sie löschst</small></div>
+                <div class="sp__thumbs"><span class="fly fly--1"></span><span class="fly fly--6"></span><span class="fly fly--5"></span><span class="sp__plus">+</span></div>
+              </div>
+              <div class="sp__box">
+                <div class="sp__boxhead"><b>Event-Story · Tiefgang</b><small>Jedes Bild 24 Stunden</small></div>
+                <div class="sp__thumbs"><span class="fly fly--2"></span><span class="fly fly--3"></span><span class="sp__plus">+</span></div>
+              </div>
+            </Fragment>
+          )}
+          {t.key === 'statistik' && (
+            <Fragment>
+              <div class="sp__row">
+                <span class="fly fly--1"></span>
+                <div><b>Tiefgang</b><small>Sa., 23:00–05:00 · Techno</small></div>
+                <span class="sp__pill sp__pill--live">Live</span>
+              </div>
+              <div class="sp__stats">
+                <div><small>Aufrufe</small><b>1.284</b></div>
+                <div><small>Gemerkt</small><b>212</b></div>
+                <div><small>Ticket-Klicks</small><b>96</b></div>
+                <div><small>Shots</small><b>18</b></div>
+              </div>
+              <p class="sp__note">Zahlen für jedes Event und für alle Events zusammen.</p>
+            </Fragment>
+          )}
+          {t.key === 'profil' && (
+            <Fragment>
+              <div class="sp__row">
+                <span class="fly fly--2 sp__logo"></span>
+                <div><b>Kellerclub</b><small>Club · Karlsruhe</small></div>
+                <span class="sp__pill">So sehen euch Gäste</span>
+              </div>
+              <div class="sp__list">
+                <div><small>Website</small><b>kellerclub.de</b></div>
+                <div><small>Instagram</small><b>@kellerclub</b></div>
+              </div>
+              <div class="sp__row sp__row--switch">
+                <div><b>Team</b><small>2 Mitglieder · eigene Konten</small></div>
+                <span class="sp__pill sp__pill--live">Einladungscode</span>
+              </div>
+            </Fragment>
+          )}
+        </div>
+      </div>
+    ))}
+  </div>
+</div>
+
+<script>
+  import { initTabs } from '../scripts/tabs';
+  document.querySelectorAll<HTMLElement>('[data-studio]').forEach((studio) => initTabs(studio, { swipe: studio.querySelector<HTMLElement>('.sp__panels') }));
+</script>
+
+<style>
+  .sp { --pink: #ff4ab8; --panel: rgb(255 255 255 / 0.04); --panel-hi: rgb(255 255 255 / 0.09); --hair: rgb(255 255 255 / 0.08); --faint: #a5a3ad; display: grid; gap: 0.7rem; width: 100%; max-width: 31rem; padding: clamp(0.9rem, 3.4vw, 1.25rem); border-radius: 24px; background: linear-gradient(160deg, #18161c, #251520); border: 1px solid rgb(255 255 255 / 0.1); box-shadow: 0 40px 70px -40px rgb(10 9 12 / 0.75), 0 0 110px -50px rgb(201 34 171 / 0.7); color: #fff; font-size: 0.875rem; line-height: 1.3; text-align: left; }
+  .sp__top { display: flex; align-items: center; gap: 0.6rem; }
+  .sp__top b { font-size: 1.0625rem; font-weight: 800; letter-spacing: -0.02em; margin-right: auto; }
+  .sp__mark { font-size: 0.625rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; padding: 0.3rem 0.45rem; border-radius: 6px; background: rgb(201 34 171 / 0.18); color: var(--pink); }
+  .sp__pill { flex: none; font-size: 0.6875rem; font-weight: 700; padding: 0.3rem 0.6rem; border-radius: 999px; background: var(--panel-hi); color: var(--faint); white-space: nowrap; }
+  .sp__pill--ok { background: rgb(69 224 160 / 0.12); color: #45e0a0; }
+  .sp__pill--live { background: rgb(201 34 171 / 0.22); color: var(--pink); }
+
+  .sp__tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.15rem; padding: 0.2rem; border-radius: 13px; background: var(--panel); }
+  .sp__tabs > * { min-height: 40px; display: grid; place-items: center; padding: 0 0.2rem; border: 0; border-radius: 10px; background: none; font: inherit; font-size: 0.78rem; font-weight: 650; color: var(--faint); white-space: nowrap; }
+  .sp__tabs button { cursor: pointer; transition: background-color 0.2s var(--ease), color 0.2s var(--ease); }
+  .sp__tabs button:hover { color: #fff; }
+  .sp__tabs .on, .sp__tabs [aria-selected='true'] { background: var(--panel-hi); color: #fff; }
+
+  /* Alle Reiter liegen übereinander, damit die Karte beim Umschalten ihre Höhe behält */
+  .sp__panels { display: grid; touch-action: pan-y; }
+  .sp__panel { grid-area: 1 / 1; visibility: hidden; }
+  .sp__panel.is-active { visibility: visible; }
+  .sp.is-live .sp__panel.is-active { animation: sp-in 0.35s var(--ease) both; }
+  @keyframes sp-in { from { opacity: 0; transform: translateY(8px); } }
+  .sp__body { display: grid; gap: 0.6rem; align-content: start; }
+
+  .sp__row { display: grid; grid-template-columns: auto 1fr auto; gap: 0.75rem; align-items: center; min-height: 4.1rem; padding: 0.65rem 0.7rem; border-radius: 16px; background: var(--panel); border: 1px solid var(--hair); }
+  .sp__row .fly { width: 2.75rem; height: 2.75rem; border-radius: 10px; }
+  .sp__row .sp__logo { border-radius: 50%; }
+  .sp__row b { display: block; font-size: 0.9375rem; font-weight: 700; }
+  .sp__row small { display: block; font-size: 0.75rem; color: var(--faint); }
+  .sp__row--switch { grid-template-columns: 1fr auto; }
+  .sp__row--dim { opacity: 0.72; }
+  .sp__sw { position: relative; width: 2.9rem; height: 1.75rem; border-radius: 999px; background: var(--pink); }
+  .sp__sw::after { content: ''; position: absolute; top: 0.15rem; right: 0.15rem; width: 1.45rem; height: 1.45rem; border-radius: 50%; background: #fff; }
+  .sp__add { display: grid; place-items: center; min-height: 2.75rem; border-radius: 14px; background: linear-gradient(135deg, #a62d9e, #5d2a92); border: 1px solid rgb(255 255 255 / 0.16); font-weight: 700; }
+
+  .sp__box { display: grid; gap: 0.65rem; padding: 0.75rem; border-radius: 16px; background: var(--panel); border: 1px solid var(--hair); }
+  .sp__boxhead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.1rem 0.75rem; }
+  .sp__boxhead b { font-size: 0.9375rem; font-weight: 700; }
+  .sp__boxhead small { font-size: 0.75rem; color: var(--faint); }
+  .sp__thumbs { display: flex; gap: 0.45rem; }
+  .sp__thumbs span { width: 3rem; height: 4.2rem; border-radius: 10px; flex: none; }
+  .sp__thumbs .fly { border: 1.5px solid var(--pink); }
+  .sp__plus { display: grid; place-items: center; border: 1.5px dashed rgb(255 255 255 / 0.28); color: var(--faint); font-size: 1.25rem; }
+
+  .sp__stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.45rem; }
+  .sp__stats div { padding: 0.65rem 0.75rem; border-radius: 14px; background: var(--panel); border: 1px solid var(--hair); min-width: 0; }
+  .sp__stats small { display: block; font-size: 0.625rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--faint); white-space: nowrap; }
+  .sp__stats b { display: block; margin-top: 0.15rem; font-size: 1.5rem; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .sp__note { font-size: 0.75rem; color: var(--faint); padding-inline: 0.2rem; }
+
+  .sp__list { display: grid; border-radius: 16px; background: var(--panel); border: 1px solid var(--hair); }
+  .sp__list div { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 2.75rem; padding: 0 0.8rem; }
+  .sp__list div + div { border-top: 1px solid var(--hair); }
+  .sp__list small { font-size: 0.8125rem; color: var(--faint); }
+  .sp__list b { font-size: 0.875rem; font-weight: 650; }
+</style>

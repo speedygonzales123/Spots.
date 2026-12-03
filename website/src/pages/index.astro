@@ -198,48 +198,9 @@ const rays = Array.from({ length: 32 }, (_, i) => ((i * 11.25) * Math.PI) / 180)
 
 <script>
   // Umschalter für die vier App-Ansichten: Klick, Pfeiltasten und Wischen auf dem Handy.
+  import { initTabs } from '../scripts/tabs';
   const demo = document.querySelector<HTMLElement>('[data-demo]');
-  if (demo) {
-    const tabs = [...demo.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
-    const panels = tabs.map((tab) => document.getElementById(tab.getAttribute('aria-controls') ?? ''));
-    let current = 0;
-    const select = (index: number, focus = false) => {
-      const next = (index + tabs.length) % tabs.length;
-      if (next !== current) {
-        tabs.forEach((tab, n) => {
-          tab.setAttribute('aria-selected', String(n === next));
-          tab.tabIndex = n === next ? 0 : -1;
-        });
-        panels.forEach((panel, n) => {
-          panel?.classList.toggle('is-active', n === next);
-          if (n !== next) panel?.querySelectorAll('details[open]').forEach((d) => d.removeAttribute('open'));
-        });
-        demo.classList.add('is-live');
-        current = next;
-      }
-      if (focus) tabs[next].focus();
-    };
-    tabs.forEach((tab, n) => {
-      tab.addEventListener('click', () => select(n));
-      tab.addEventListener('keydown', (event) => {
-        const target = event.key === 'ArrowRight' ? current + 1 : event.key === 'ArrowLeft' ? current - 1 : event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : null;
-        if (target === null) return;
-        event.preventDefault();
-        select(target, true);
-      });
-    });
-    const stage = demo.querySelector<HTMLElement>('[data-demo-stage]');
-    let startX = 0;
-    let startY = 0;
-    stage?.addEventListener('touchstart', (event) => { startX = event.touches[0].clientX; startY = event.touches[0].clientY; }, { passive: true });
-    stage?.addEventListener('touchend', (event) => {
-      const dx = event.changedTouches[0].clientX - startX;
-      const dy = event.changedTouches[0].clientY - startY;
-      if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-      const next = current + (dx < 0 ? 1 : -1);
-      if (next >= 0 && next < tabs.length) select(next);
-    }, { passive: true });
-  }
+  if (demo) initTabs(demo, { swipe: demo.querySelector<HTMLElement>('[data-demo-stage]') });
 </script>
 
 <style>
@@ -290,7 +251,8 @@ const rays = Array.from({ length: 32 }, (_, i) => ((i * 11.25) * Math.PI) / 180)
   @keyframes typing { 0%, 60%, 100% { opacity: 0.35; translate: 0 0; } 30% { opacity: 1; translate: 0 -3px; } }
   @media (min-width: 900px) { .prob__in { grid-template-columns: 1.15fr 0.85fr; } .chat { justify-self: end; } }
 
-  /* Features: ein Handy, vier Ansichten */
+  /* Features: ein Handy, vier Ansichten (der Ring hinter dem Handy darf die Seite nicht breiter machen) */
+  .demo { overflow: clip; }
   .demo__grid { display: grid; gap: 1.5rem; }
   .demo__eyebrow { justify-self: start; margin: 0; }
   .demo__tabs { display: none; }

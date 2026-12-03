@@ -68,6 +68,13 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .on-magenta { background: var(--magenta); color: #fff; --text: #fff; --text-dim: #fff; --line: rgb(255 255 255 / 0.3); --accent-text: #fff; }
 :root { --accent-text: var(--magenta-hi); }
 
+/* Heller Bereich (Veranstalter-Seiten): <body class="theme-light">. Papier als Grund, Tinte als Schrift, Magenta als Akzent.
+   Dunkle Inseln darin (App-Ansichten, Formular, Fußzeile) setzen die Farben mit .on-ink zurück. */
+.theme-light { background: #f6f2ea; color: var(--ink); --text: var(--ink); --text-dim: #4c4650; --text-faint: #6a646e; --line: rgb(10 9 12 / 0.12); --line-strong: rgb(10 9 12 / 0.28); --accent-text: var(--magenta-deep); --card: #fffdf9; }
+.theme-light :focus-visible { outline-color: var(--ink); }
+.on-ink, .theme-light .ftr { color: #f3eee6; --text: #f3eee6; --text-dim: #bcb6b0; --text-faint: #918b95; --line: rgb(243 238 230 / 0.12); --line-strong: rgb(243 238 230 / 0.24); --accent-text: var(--magenta-hi); }
+.on-ink :focus-visible, .theme-light .ftr :focus-visible { outline-color: var(--paper); }
+
 /* Typografie */
 .display, .h2 {
   font-stretch: 62%;

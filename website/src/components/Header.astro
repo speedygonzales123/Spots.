@@ -1,4 +1,7 @@
 ---
+// Kopfzeile. Für Gäste: Sprungmarken der Startseite. Für Veranstalter: Menü mit den Unterseiten
+// (auf dem Handy „Menü“, am Desktop „Funktionen“ plus einzelne Links). Das Menü ist ein natives <details>.
+import Icon from './Icon.astro';
 interface Props { audience: 'guest' | 'organizer' }
 const { audience } = Astro.props;
 const guest = audience === 'guest';
@@ -15,25 +18,50 @@ const guest = audience === 'guest';
         </>
       ) : (
         <>
-          <a class="hdr__more" href="/veranstalter/#vorteile">Vorteile</a>
-          <a class="hdr__more" href="/veranstalter/#ablauf">So geht's</a>
+          <details class="hdr__menu" data-menu>
+            <summary><span class="hdr__menu-m">Menü</span><span class="hdr__menu-d">Funktionen</span><Icon name="down" /></summary>
+            <div class="hdr__panel">
+              <a class="hdr__only-m" href="/veranstalter/">Übersicht</a>
+              <a href="/veranstalter/events/">Events<small>Anlegen, ändern, live schalten</small></a>
+              <a href="/veranstalter/storys-und-shots/">Storys und Live Shots<small>Zeig, was bei dir läuft</small></a>
+              <a href="/veranstalter/statistik/">Statistik<small>Vier Zahlen pro Event</small></a>
+              <a class="hdr__only-m" href="/veranstalter/so-gehts/">So geht’s</a>
+              <a class="hdr__only-m" href="/">Für Gäste</a>
+            </div>
+          </details>
+          <a class="hdr__more" href="/veranstalter/so-gehts/">So geht’s</a>
           <a class="hdr__more" href="/veranstalter/#faq">FAQ</a>
-          <a class="hdr__switch" href="/">Für Gäste</a>
+          <a class="hdr__more hdr__switch" href="/">Für Gäste</a>
         </>
       )}
     </nav>
     {guest
       ? <a class="btn btn--primary btn--sm" href="/#download">App laden</a>
-      : <a class="btn btn--primary btn--sm" href="/veranstalter/#kontakt">Partner werden</a>}
+      : <a class="btn btn--primary btn--sm" href="/veranstalter/partner-werden/">Partner werden</a>}
   </div>
 </header>
+
+<script>
+  // Menü der Veranstalter-Seiten: schließt bei Klick daneben und mit Escape.
+  const menu = document.querySelector<HTMLDetailsElement>('[data-menu]');
+  if (menu) {
+    document.addEventListener('click', (event) => { if (menu.open && !menu.contains(event.target as Node)) menu.open = false; });
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !menu.open) return;
+      menu.open = false;
+      menu.querySelector<HTMLElement>('summary')?.focus();
+    });
+  }
+</script>
 
 <style>
   .hdr { position: sticky; top: 0; z-index: 50; height: var(--header-h); border-bottom: 1px solid transparent; transition: background-color 0.3s var(--ease), border-color 0.3s var(--ease); }
   .hdr.is-stuck { background: rgb(10 9 12 / 0.82); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); border-bottom-color: var(--line); }
-  .hdr__in { height: 100%; display: flex; align-items: center; gap: clamp(0.75rem, 3vw, 2rem); }
+  :global(.theme-light) .hdr.is-stuck { background: rgb(246 242 234 / 0.88); }
+  .hdr__in { position: relative; height: 100%; display: flex; align-items: center; gap: clamp(0.75rem, 3vw, 2rem); }
   .logo { font-size: 1.6rem; font-weight: 850; letter-spacing: -0.035em; line-height: 1; padding: 0.3rem 0; }
   .logo span { color: var(--magenta-hi); }
+  :global(.theme-light) .logo span { color: var(--magenta); }
   .hdr__nav { margin-left: auto; display: flex; align-items: center; gap: clamp(1rem, 2.4vw, 2rem); font-size: 0.9375rem; font-weight: 600; }
   .hdr__nav a { color: var(--text-dim); padding: 0.6rem 0; transition: color 0.2s var(--ease); white-space: nowrap; }
   .hdr__nav a:hover { color: var(--text); }
@@ -41,4 +69,23 @@ const guest = audience === 'guest';
   .hdr__more { display: none; }
   @media (min-width: 860px) { .hdr__more { display: inline; } }
   @media (max-width: 359px) { .hdr__switch { display: none; } }
+
+  /* Menü (Veranstalter) */
+  .hdr__menu summary { list-style: none; display: inline-flex; align-items: center; gap: 0.3em; min-height: 44px; cursor: pointer; color: var(--text); white-space: nowrap; }
+  .hdr__menu summary::-webkit-details-marker { display: none; }
+  .hdr__menu summary :global(svg) { width: 1.05em; height: 1.05em; transition: rotate 0.2s var(--ease); }
+  .hdr__menu[open] summary :global(svg) { rotate: 180deg; }
+  .hdr__menu-d { display: none; }
+  .hdr__panel { position: absolute; z-index: 60; right: 0; top: calc(100% - 0.25rem); width: min(20rem, 100%); display: grid; padding: 0.5rem; border-radius: 18px; background: var(--card, var(--ink-2)); border: 1px solid var(--line-strong); box-shadow: 0 28px 50px -26px rgb(10 9 12 / 0.5); }
+  .hdr__panel a { display: grid; gap: 0.05rem; padding: 0.7rem 0.85rem; border-radius: 12px; color: var(--text); font-weight: 650; white-space: normal; }
+  .hdr__panel a:hover { background: rgb(201 34 171 / 0.1); color: var(--text); }
+  .hdr__panel small { font-size: 0.8125rem; font-weight: 400; color: var(--text-faint); }
+  @media (min-width: 860px) {
+    .hdr__menu { position: relative; }
+    .hdr__menu summary { color: var(--text-dim); }
+    .hdr__menu summary:hover { color: var(--text); }
+    .hdr__menu-m, .hdr__only-m { display: none !important; }
+    .hdr__menu-d { display: inline; }
+    .hdr__panel { right: auto; left: -0.85rem; top: calc(100% + 0.25rem); width: 19rem; }
+  }
 </style>

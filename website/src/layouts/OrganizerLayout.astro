@@ -1,0 +1,54 @@
+---
+// Rahmen für alle Seiten unter /veranstalter/: heller Bereich, gemeinsame Styles, auf Unterseiten der
+// Zurück-Link und „Weiter“ zur nächsten Seite, am Ende die Karte „Partner werden“.
+import Base from './Base.astro';
+import Icon from '../components/Icon.astro';
+import '../styles/organizer.css';
+
+interface Props {
+  title: string;
+  description: string;
+  jsonLd?: Record<string, unknown>[];
+  /** Unterseite: zeigt oben „Für Veranstalter“ als Weg zurück zur Übersicht. */
+  sub?: boolean;
+  /** Karte „Weiter“ am Seitenende. */
+  next?: { href: string; label: string; text: string };
+  /** Abschluss-Karte „Partner werden“ (auf der Formular-Seite aus). */
+  band?: boolean;
+}
+const { title, description, jsonLd = [], sub = false, next, band = true } = Astro.props;
+---
+<Base title={title} description={description} og="/og-veranstalter.png" audience="organizer" theme="light" jsonLd={jsonLd}>
+  {sub && (
+    <nav class="wrap o-back" aria-label="Zurück">
+      <a href="/veranstalter/"><Icon name="back" />Für Veranstalter</a>
+    </nav>
+  )}
+  <slot />
+  {next && (
+    <section class="o-sec o-sec--line">
+      <div class="wrap">
+        <a class="o-card o-next" href={next.href}>
+          <small>Weiter</small>
+          <b>{next.label}</b>
+          <span>{next.text}</span>
+          <Icon name="arrow" />
+        </a>
+      </div>
+    </section>
+  )}
+  {band && (
+    <section class="o-band" id="kontakt">
+      <div class="wrap">
+        <div class="o-band__in on-ink">
+          <div class="o-band__copy">
+            <p class="o-kicker">Start in Karlsruhe</p>
+            <h2 class="o-h2">Werde einer unserer ersten Partner.</h2>
+            <p>Kostenlos, ohne Abo und ohne Vertrag. Wir melden uns innerhalb von zwei Werktagen.</p>
+          </div>
+          <a class="o-btn o-btn--magenta" href="/veranstalter/partner-werden/">Partner werden <Icon name="arrow" /></a>
+        </div>
+      </div>
+    </section>
+  )}
+</Base>
