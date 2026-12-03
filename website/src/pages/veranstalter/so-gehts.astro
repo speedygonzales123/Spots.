@@ -1,0 +1,78 @@
+---
+// Unterseite: der Weg zum ersten Event, dazu Team und Kosten.
+import OrganizerLayout from '../../layouts/OrganizerLayout.astro';
+import Icon from '../../components/Icon.astro';
+import Faq from '../../components/Faq.astro';
+import { steps } from './_inhalt';
+
+const faq = [
+  { q: 'Wie lange dauert es, bis ich loslegen kann?', a: 'Wir melden uns innerhalb von zwei Werktagen auf deine Anfrage. Danach registrierst du deinen Club in der App und wir schalten ihn frei.' },
+  { q: 'Brauche ich technisches Wissen?', a: 'Nein. Wenn du einen Instagram-Post absetzen kannst, kannst du auch ein Event in Spots anlegen.' },
+  { q: 'Kann ich mehrere Clubs mit einem Konto verwalten?', a: 'Im Moment gehört zu jedem Konto ein Club.' },
+];
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+<OrganizerLayout
+  title="So geht’s – Spots für Veranstalter"
+  description="In vier Schritten auf dem Live-Radar von Spots: Anfrage senden, Club in der App registrieren, freigeschaltet werden, Event anlegen. Kostenlos und ohne Vertrag."
+  jsonLd={jsonLd}
+  sub
+  next={{ href: '/veranstalter/events/', label: 'Events', text: 'So legst du dein erstes Event an.' }}
+>
+  <section class="os-hero">
+    <div class="wrap">
+      <div class="os-hero__copy">
+        <p class="o-kicker" data-reveal>So geht’s</p>
+        <h1 class="o-h1 o-h1--sub" data-reveal style="--i:1">In vier Schritten auf dem <em>Radar.</em></h1>
+        <p class="o-lead" data-reveal style="--i:2">Von der Anfrage bis zum ersten Event auf der Karte.</p>
+        <div class="o-cta" data-reveal style="--i:3">
+          <a class="o-btn" href="/veranstalter/partner-werden/">Partner werden <Icon name="arrow" /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="o-sec o-sec--line">
+    <div class="wrap">
+      <ol class="os-blocks sg">
+        {steps.map((s, i) => (
+          <li class="o-card os-block" data-reveal style={`--i:${i % 2}`}>
+            <b class="sg__num" aria-hidden="true">0{i + 1}</b>
+            <h2 class="o-h3">{s.title}</h2>
+            <p>{s.text}</p>
+            <p>{s.more}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="o-sec o-sec--line">
+    <div class="wrap os-blocks">
+      <article class="o-card os-block" id="team" data-reveal>
+        <p class="o-kicker">Team</p>
+        <h2 class="o-h3">Jeder mit eigenem Konto</h2>
+        <p>Du lädst dein Team mit einem Einladungscode ein. Mitglieder bearbeiten Events und Storys. Niemand teilt ein Passwort, und du entfernst Mitglieder jederzeit wieder.</p>
+      </article>
+      <article class="o-card os-block" id="kosten" data-reveal style="--i:1">
+        <p class="o-kicker">Kosten</p>
+        <h2 class="o-h3">Kostenlos, ohne Vertrag</h2>
+        <p>Profil, Events, Storys und Statistik kosten nichts. Es gibt kein Abo, keine Grundgebühr und keine Vertragslaufzeit.</p>
+        <p class="o-soon"><b>Geplant</b>Ticketverkauf direkt über Spots. Die Konditionen stehen noch nicht fest.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="o-sec o-sec--line">
+    <div class="wrap os-faq">
+      <div class="o-head"><h2 class="o-h2" data-reveal>Fragen zum Start</h2></div>
+      <Faq items={faq} group="fragen" />
+    </div>
+  </section>
+</OrganizerLayout>
+
+<style>
+  .sg__num { font-stretch: 82%; font-size: 2.25rem; line-height: 1; font-weight: 800; color: var(--accent-text); }
+</style>

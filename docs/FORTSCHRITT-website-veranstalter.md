@@ -42,7 +42,7 @@ Geprüft gegen `PROJECT_STATUS.md`, `docs/ORGANIZER_ARCHITECTURE.md`, `src/featu
 - [x] 3. Unterseite `/veranstalter/events/`: Event anlegen, sofort live, ändern und absagen, Tickets (Verkauf über Spots nur als „Geplant“). Die Beispielansicht „Event anlegen“ zeigt jetzt die echten Felder und den Schalter „Live in Spots“.
 - [x] 4. Unterseite `/veranstalter/storys-und-shots/`: Story in Entdecken, Story zum Event, Live Shots, Ausblenden und Melden. Im Hero eine Story zum Durchtippen (`StoryScreen`).
 - [x] 5. Unterseite `/veranstalter/statistik/`: die vier Zahlen zum Umschalten, wer sie sieht, keine Daten über einzelne Gäste.
-- [ ] 6. Unterseite `/veranstalter/so-gehts/`
+- [x] 6. Unterseite `/veranstalter/so-gehts/`: vier Schritte (Anfrage, in der App registrieren, Freischaltung, Event anlegen), Team, Kosten.
 - [ ] 7. Unterseite `/veranstalter/partner-werden/` (Formular)
 - [ ] 8. Entwürfe löschen, `check` und `build`, messen, Doku
 
