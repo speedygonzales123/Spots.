@@ -15,7 +15,7 @@ Die erste Fassung (weiter unten beschrieben) war Noyan und Jacint zu schwach: ke
 | 1 | Sichtbar werden | `/veranstalter/sichtbar-werden/` | neu gebaut |
 | 2 | Gäste anlocken | `/veranstalter/gaeste-anlocken/` | neu gebaut (alte Seite `storys-und-shots` gelöscht) |
 | 3 | Event anlegen | `/veranstalter/event-anlegen/` | neu gebaut (alte Seite `events` gelöscht) |
-| 4 | Tickets | `/veranstalter/tickets/` | offen (verlinkt vorläufig auf Station 3); enthält auch „Einblick in die Verkäufe“ |
+| 4 | Tickets | `/veranstalter/tickets/` | neu gebaut; enthält auch „Einblick in die Verkäufe“ als Bereich „Geplant“ |
 | 5 | Auswerten | `/veranstalter/auswertung/` | offen (vorläufig alte Seite `statistik`) |
 | 6 | Partner werden | `/veranstalter/partner-werden/` | offen (alte Seite, bekommt Ablauf und Kosten aus `so-gehts`) |
 
@@ -34,7 +34,7 @@ Die erste Fassung (weiter unten beschrieben) war Noyan und Jacint zu schwach: ke
 - [x] Station 1 Sichtbar werden: drei Bild-Text-Reihen (Radar, Entdecken, Merkliste), Vergleich „Post im Feed / Punkt auf dem Radar“, Kosten und „Noch nicht dabei“, 5 Fragen. Neuer Screen `SavedScreen` (Merkliste), nach `src/screens/SavedEventsScreen.tsx` gezeichnet.
 - [x] Station 2 Gäste anlocken: Gegenüberstellung Storys / Live Shots als Tabelle, Zeitleiste des Abends zum Antippen (18:00, 20:30, 01:12, Sonntag), Kontrolle im Studio, Kosten und „Noch nicht dabei“, 5 Fragen. Neuer Screen `StudioShots` (Shots ausblenden), nach `src/features/studio/EventShotsCard.tsx` gezeichnet. Dabei behoben: In ausgeblendeten Reitern schien Inhalt durch, auf der Startseite die Radar-Vorschau über den anderen Ansichten (`visibility: inherit` statt `visible`).
 - [x] Station 3 Event anlegen: Hero mit der fertigen Eventseite, fünf Schritte zum Antippen (im Studio-Screen leuchtet das passende Feld, `data-focus` in `mock.css`), Verwalten mit der Event-Liste, Team auf dunklem Grund, Kosten und „Noch nicht dabei“, 5 Fragen. Neuer Screen `StudioTeam`, nach `src/features/studio/TeamCard.tsx` gezeichnet (Adressen mit der Endung `.example`).
-- [ ] Station 4 Tickets (Weg in drei Bildern; Screens „Ticketarten auf der Eventseite“ und „Ticketarten im Studio“ fehlen noch)
+- [x] Station 4 Tickets: Hero mit den Ticketarten auf der Eventseite, Weg in drei Bildern (sehen, tippen, kaufen), Einrichten im Studio, eine große Beispielzahl für Ticket-Klicks, abgesetzter Bereich „Geplant“ (Verkauf in Spots, Verkäufe und Einnahmen im Studio, Konditionen offen), Kosten, 5 Fragen. Neue Screens: `EventTicketsScreen` (nach `src/screens/EventDetailScreen.tsx`), `StudioTickets` (nach `TicketsCard.tsx`), `StudioRevenue` (nach `RevenueScreen.tsx`, zeigt wie in der App einen Strich statt eines Betrags).
 - [ ] Station 5 Auswerten (Dashboard und Trichter; Zahlen-Reiter nach der App nachzeichnen)
 - [ ] Station 6 Partner werden (Ablauf links, Formular rechts)
 - [ ] Alte Seiten und unbenutzte Styles entfernen, Links prüfen, `check` und `build`, Screenshots, Doku
@@ -47,6 +47,7 @@ Die erste Fassung (weiter unten beschrieben) war Noyan und Jacint zu schwach: ke
 | Station 1 | 10,2 | 6,8 |
 | Station 2 | 7,9 | 5,9 |
 | Station 3 | 8,4 | 6,1 |
+| Station 4 | 9,1 | 6,3 |
 
 **Daten nötig von Jacint**
 - Club-Registrierung in der veröffentlichten App („Konten für alle“), sonst stimmt der Ablauf in Station 6 nicht.

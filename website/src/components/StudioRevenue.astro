@@ -1,0 +1,55 @@
+---
+// Beispielansicht aus Spots Studio: der Reiter „Einnahmen“. Oben steht ein Strich statt eines Betrags, weil Spots
+// selbst keine Tickets verkauft. Darunter die Summen und mit „rows“ die Zahlen pro Event.
+// Nachgezeichnet nach src/features/studio/RevenueScreen.tsx. Alle Zahlen sind Beispielwerte.
+interface Props { rows?: boolean }
+const { rows = false } = Astro.props;
+const label = rows
+  ? 'Beispielansicht von Spots Studio, Reiter „Einnahmen“: Statt eines Betrags steht ein Strich, darunter die Summen für Aufrufe, Gemerkt und Ticket-Klicks. In der Liste „Pro Event“ stehen die Zahlen der Events „Tiefgang“ und „Nachtschicht“.'
+  : 'Beispielansicht von Spots Studio, Reiter „Einnahmen“: Statt eines Betrags steht ein Strich mit dem Hinweis „Verkaufszahlen gibt es noch nicht“. Darunter die Summen für Aufrufe, Gemerkt und Ticket-Klicks.';
+---
+<div class="stc" role="img" aria-label={label}>
+  <div aria-hidden="true" style="display:contents">
+    <div class="stc__top"><span class="stc__mark">Studio</span><span class="stc__title">Einnahmen</span></div>
+    <div class="rv__hero">
+      <small>Einnahmen</small>
+      <b>–</b>
+      <span>Verkaufszahlen gibt es noch nicht</span>
+      <div class="rv__mini">
+        <div><small>Aufrufe</small><b>2.026</b></div>
+        <div><small>Gemerkt</small><b>300</b></div>
+        <div><small>Ticket-Klicks</small><b>117</b></div>
+      </div>
+    </div>
+    {rows && (
+      <>
+        <p class="rv__h">Pro Event</p>
+        <div class="stc__row stc__row--two rv__row">
+          <div><b>Tiefgang</b><small>Sa., 14.06.</small></div>
+          <span class="fly fly--1 stc__thumb stc__thumb--sq"></span>
+          <p><b>1.284</b> Aufrufe<b>212</b> Gemerkt<b>96</b> Ticket-Klicks<b>18</b> Shots</p>
+        </div>
+        <div class="stc__row stc__row--two rv__row">
+          <div><b>Nachtschicht</b><small>Fr., 06.06.</small></div>
+          <span class="fly fly--6 stc__thumb stc__thumb--sq"></span>
+          <p><b>742</b> Aufrufe<b>88</b> Gemerkt<b>21</b> Ticket-Klicks<b>6</b> Shots</p>
+        </div>
+      </>
+    )}
+  </div>
+</div>
+
+<style>
+  .rv__hero { display: grid; gap: 0.15rem; padding: 1rem; border-radius: 18px; background: linear-gradient(150deg, rgb(201 34 171 / 0.28), rgb(93 42 146 / 0.18)); border: 1px solid rgb(255 255 255 / 0.1); }
+  .rv__hero > small { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #d6d4dc; }
+  .rv__hero > b { font-size: 2.75rem; line-height: 1; font-weight: 800; }
+  .rv__hero > span { font-size: 0.8125rem; color: #d6d4dc; }
+  .rv__mini { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; margin-top: 0.8rem; }
+  .rv__mini div { padding: 0.5rem 0.6rem; border-radius: 12px; background: rgb(10 9 12 / 0.35); min-width: 0; }
+  .rv__mini small { display: block; font-size: 0.6875rem; color: #d6d4dc; white-space: nowrap; }
+  .rv__mini b { display: block; font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .rv__h { margin-top: 0.3rem; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #a5a3ad; }
+  .rv__row p { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.1rem 0.35rem; font-size: 0.8125rem; color: #a5a3ad; }
+  .rv__row p b { display: inline; margin-left: 0.5rem; color: #fff; font-variant-numeric: tabular-nums; }
+  .rv__row p b:first-child { margin-left: 0; }
+</style>

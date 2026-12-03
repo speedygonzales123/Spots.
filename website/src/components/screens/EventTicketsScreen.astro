@@ -1,0 +1,45 @@
+---
+// Eventseite der App, gescrollt zum Abschnitt „Tickets“: Ticketarten mit Preis, „Ausverkauft“ und „Kaufen“,
+// darunter der Ort mit der Route. Nachgezeichnet nach src/screens/EventDetailScreen.tsx (Abschnitt „Tickets“).
+import Icon from '../Icon.astro';
+---
+<div class="scr evp etk">
+  <div class="ev__btn" style="left:4.6cqw"><Icon name="back" /></div>
+  <div class="ev__btn" style="right:4.6cqw"><Icon name="share" /></div>
+  <div class="etk__body">
+    <div class="etk__mini"><span class="fly fly--1"></span><div><b>Tiefgang</b><small>Heute · 23:00–05:00 Uhr</small></div></div>
+    <div class="evp__h etk__h">Tickets</div>
+    <div class="etk__card">
+      <div class="etk__row etk__row--out"><b>Early Bird</b><span>Ausverkauft</span></div>
+      <div class="etk__row"><b>Vorverkauf</b><span>10,00 €</span><em>Kaufen</em></div>
+      <div class="etk__row"><b>Abendkasse</b><span>12,00 €</span></div>
+      <div class="etk__buy"><Icon name="ticket" />Tickets kaufen</div>
+    </div>
+    <div class="evp__h etk__h">Ort</div>
+    <div class="etk__place"><span class="etk__map"><i></i></span><div><b>Kellerclub</b><small>0,4 km · Route anzeigen</small></div></div>
+  </div>
+  <div class="evp__bar"><div class="evp__buy"><Icon name="ticket" />Tickets kaufen</div><div class="evp__save"><Icon name="heart" /></div></div>
+</div>
+
+<style>
+  .etk__body { position: absolute; left: 5.2cqw; right: 5.2cqw; top: 30cqw; }
+  .etk__mini { display: grid; grid-template-columns: 13cqw 1fr; gap: 3.2cqw; align-items: center; }
+  .etk__mini .fly { width: 13cqw; height: 13cqw; border-radius: 3.4cqw; }
+  .etk__mini b { display: block; font-size: 6cqw; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+  .etk__mini small { display: block; margin-top: 0.6cqw; font-size: 3.5cqw; font-weight: 650; color: #ff4ab8; }
+  .etk__h { margin-top: 6.5cqw; }
+  .etk__card { display: grid; margin-top: 2.6cqw; padding: 1.4cqw 3.4cqw 3.4cqw; border-radius: 5cqw; background: rgb(255 255 255 / 0.05); border: 1px solid rgb(255 255 255 / 0.08); }
+  .etk__row { display: grid; grid-template-columns: 1fr auto auto; gap: 2.4cqw; align-items: center; min-height: 12.6cqw; border-bottom: 1px solid rgb(255 255 255 / 0.07); }
+  .etk__row b { font-size: 4.1cqw; font-weight: 650; }
+  .etk__row span { font-size: 4.1cqw; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .etk__row em { padding: 1.3cqw 3cqw; border-radius: 999px; background: linear-gradient(135deg, #a62d9e, #5d2a92); font-style: normal; font-size: 3.3cqw; font-weight: 700; }
+  .etk__row--out b { color: #8d8794; }
+  .etk__row--out span { font-size: 3.5cqw; font-weight: 600; color: #8d8794; }
+  .etk__buy { display: flex; align-items: center; justify-content: center; gap: 2cqw; height: 12cqw; margin-top: 3.4cqw; border-radius: 999px; background: linear-gradient(135deg, #a62d9e, #5d2a92); border: 1px solid rgb(255 255 255 / 0.15); font-size: 4cqw; font-weight: 700; }
+  .etk__buy :global(svg) { width: 4.6cqw; height: 4.6cqw; }
+  .etk__place { display: grid; grid-template-columns: 15cqw 1fr; gap: 3.2cqw; align-items: center; margin-top: 2.6cqw; padding: 2.6cqw; border-radius: 5cqw; background: rgb(255 255 255 / 0.05); border: 1px solid rgb(255 255 255 / 0.08); }
+  .etk__map { position: relative; width: 15cqw; height: 15cqw; border-radius: 3.4cqw; overflow: hidden; background: repeating-linear-gradient(0deg, rgb(255 255 255 / 0.12) 0 1px, rgb(0 0 0 / 0) 1px 3.4cqw), repeating-linear-gradient(90deg, rgb(255 255 255 / 0.12) 0 1px, rgb(0 0 0 / 0) 1px 3.4cqw), #1d1a22; }
+  .etk__map i { position: absolute; left: 50%; top: 50%; width: 3.4cqw; height: 3.4cqw; margin: -1.7cqw; border-radius: 50%; background: #ff4ab8; box-shadow: 0 0 0 1.4cqw rgb(242 90 211 / 0.3); }
+  .etk__place b { display: block; font-size: 4.2cqw; font-weight: 700; }
+  .etk__place small { display: block; font-size: 3.4cqw; color: #9a94a0; }
+</style>

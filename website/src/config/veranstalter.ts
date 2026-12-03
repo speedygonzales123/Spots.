@@ -23,7 +23,7 @@ export const stations = [
   },
   {
     label: 'Tickets',
-    href: '/veranstalter/event-anlegen/', // wird /veranstalter/tickets/
+    href: '/veranstalter/tickets/',
     teaser: 'Ein Tipp auf „Tickets kaufen“ führt in deinen Shop.',
     handover: 'Dein Event steht. Fehlt noch der Weg zum Ticket.',
   },
