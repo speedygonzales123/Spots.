@@ -1,0 +1,50 @@
+---
+// Unterseite: Partner-Anfrage. Das Formular (ContactForm) ist unverändert, es steht hier nur in einer dunklen Karte.
+import OrganizerLayout from '../../layouts/OrganizerLayout.astro';
+import ContactForm from '../../components/ContactForm.astro';
+import TodoBlock from '../../components/TodoBlock.astro';
+
+const benefits = [
+  { title: 'Von Tag eins sichtbar', text: 'Deine Events sind auf dem Radar, wenn die ersten Gäste die App öffnen.' },
+  { title: 'Direkter Draht', text: 'Du hast einen festen Ansprechpartner aus unserem Team.' },
+  { title: 'Mitreden', text: 'Was Veranstalter brauchen, bauen wir als Nächstes.' },
+  { title: 'Gemeinsam zum Start', text: 'Wir stellen unsere ersten Partner auf unseren Kanälen vor.' },
+];
+---
+<OrganizerLayout
+  title="Partner werden – Spots für Veranstalter"
+  description="Werde Partner von Spots: Erzähl uns kurz, wer du bist. Wir melden uns innerhalb von zwei Werktagen – unverbindlich und kostenlos. Start in Karlsruhe."
+  sub
+  band={false}
+>
+  <section class="os-hero pw">
+    <div class="wrap pw__in">
+      <div class="pw__copy">
+        <p class="o-kicker" data-reveal>Partner werden</p>
+        <h1 class="o-h1 o-h1--sub" data-reveal style="--i:1">Lass uns über deine nächste <em>Nacht</em> reden.</h1>
+        <p class="o-lead" data-reveal style="--i:2">Erzähl uns kurz, wer du bist. Wir melden uns innerhalb von zwei Werktagen – unverbindlich und kostenlos.</p>
+        <ul class="pw__list" data-reveal style="--i:3">
+          {benefits.map((b) => <li><b>{b.title}</b><span>{b.text}</span></li>)}
+        </ul>
+        <TodoBlock title="Ansprechpartner">Foto, Name und Rolle der Person, die sich bei Veranstaltern meldet – macht die Anfrage persönlicher.</TodoBlock>
+        <TodoBlock title="Partner-Logos">Logos der ersten Clubs – erst eintragen, wenn sie zugestimmt haben.</TodoBlock>
+      </div>
+      <div class="pw__form on-ink" id="formular" data-reveal style="--i:1"><ContactForm /></div>
+    </div>
+  </section>
+</OrganizerLayout>
+
+<style>
+  .pw { padding-bottom: clamp(3rem, 7vw, 5rem); }
+  .pw__in { display: grid; gap: 2.5rem; }
+  .pw__copy { display: grid; gap: 1.2rem; align-content: start; justify-items: start; }
+  .pw__list { display: grid; width: 100%; border-top: 1px solid var(--line); }
+  .pw__list li { display: grid; gap: 0.15rem; padding-block: 0.9rem; border-bottom: 1px solid var(--line); }
+  .pw__list b { font-weight: 750; }
+  .pw__list span { color: var(--text-dim); font-size: 0.9375rem; }
+  .pw__form { padding: clamp(1.25rem, 4vw, 2.5rem); border-radius: 24px; background: var(--ink); box-shadow: 0 40px 70px -45px rgb(10 9 12 / 0.7); scroll-margin-top: calc(var(--header-h) + 16px); }
+  @media (min-width: 1000px) {
+    .pw__in { grid-template-columns: 0.85fr 1.15fr; gap: 4rem; align-items: start; }
+    .pw__copy { position: sticky; top: calc(var(--header-h) + 2rem); }
+  }
+</style>
