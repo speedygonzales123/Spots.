@@ -22,7 +22,7 @@ Umfang: nur die Startseite für Gäste (`website/src/pages/index.astro`). Die Ve
 ## Schritte
 
 - [x] 1. Hero kompakter: Store-Knöpfe auf dem Handy nebeneinander, App-Bild im ersten Bildschirm sichtbar, „Start in Karlsruhe“ ergänzt, Veranstalter-Link im Hero entfernt (steht in Kopf- und Fußzeile)
-- [ ] 2. Gruppenchat kürzen, „Drei Schritte“ entfernen
+- [x] 2. Gruppenchat gekürzt (Absatz entfernt, Abschnitt enger), „Drei Schritte“ entfernt (stand inhaltlich schon in den Features)
 - [ ] 3. Ein interaktives Handy statt vier Feature-Blöcken
 - [ ] 4. Radar antippbar
 - [ ] 5. FAQ kürzen

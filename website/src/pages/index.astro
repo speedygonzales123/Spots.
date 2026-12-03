@@ -12,12 +12,6 @@ import { site } from '../config/site';
 
 const genres = ['Techno', 'House', 'Hip-Hop', 'Konzerte', 'Clubnächte', 'Open Air', 'Drum & Bass', 'Studi-Partys', 'Festivals', 'Afterhour'];
 
-const steps = [
-  { title: 'Aufmachen', text: 'Der Radar zeigt dir sofort, was gerade läuft.' },
-  { title: 'Reinschauen', text: 'Musik, Uhrzeit, Eintritt. Live Shots zeigen, wie voll es ist.' },
-  { title: 'Losgehen', text: 'Ticket sichern, Route starten. Der Rest ist euer Abend.' },
-];
-
 const faq = [
   { q: 'Was kostet Spots?', a: 'Nichts. Spots ist für dich kostenlos, ohne Abo.' },
   { q: 'Brauche ich ein Konto?', a: 'Zum Entdecken nicht. Ein Konto brauchst du nur für Live Shots.' },
@@ -68,13 +62,12 @@ const rays = Array.from({ length: 32 }, (_, i) => ((i * 11.25) * Math.PI) / 180)
   </div>
 
   <!-- Problem -->
-  <section class="section prob">
+  <section class="section section--tight prob">
     <div class="wrap prob__in">
       <div class="prob__copy">
         <p class="eyebrow" data-reveal>Freitag, 22:47 Uhr</p>
         <h2 class="h2" data-reveal style="--i:1">Der Gruppenchat weiß es auch nicht.</h2>
-        <p class="lead" data-reveal style="--i:2">Stories durchklicken, Club-Seiten checken, Leute anschreiben. Am Ende landet ihr doch wieder da, wo ihr immer landet.</p>
-        <p class="prob__punch" data-reveal style="--i:3">Spots beendet das Rätselraten.</p>
+        <p class="prob__punch" data-reveal style="--i:2">Spots beendet das Rätselraten.</p>
       </div>
       <ul class="chat" aria-label="Beispiel für einen Gruppenchat am Freitagabend">
         <li data-reveal style="--i:1">Was geht heute?</li>
@@ -83,25 +76,6 @@ const rays = Array.from({ length: 32 }, (_, i) => ((i * 11.25) * Math.PI) / 180)
         <li data-reveal style="--i:4">Da waren wir letzte Woche 🙄</li>
         <li class="typing" data-reveal style="--i:5" aria-label="Jemand schreibt …"><i></i><i></i><i></i></li>
       </ul>
-    </div>
-  </section>
-
-  <!-- So funktioniert's -->
-  <section class="section on-paper how">
-    <div class="wrap">
-      <div class="head">
-        <p class="eyebrow" data-reveal>So funktioniert's</p>
-        <h2 class="h2" data-reveal style="--i:1">Drei Schritte<br />zur richtigen Party.</h2>
-      </div>
-      <ol class="how__grid">
-        {steps.map((s, i) => (
-          <li data-reveal style={`--i:${i}`}>
-            <span class="num">0{i + 1}</span>
-            <h3 class="h3">{s.title}</h3>
-            <p>{s.text}</p>
-          </li>
-        ))}
-      </ol>
     </div>
   </section>
 
@@ -250,13 +224,6 @@ const rays = Array.from({ length: 32 }, (_, i) => ((i * 11.25) * Math.PI) / 180)
   .chat .typing i:nth-child(3) { animation-delay: 0.3s; }
   @keyframes typing { 0%, 60%, 100% { opacity: 0.35; translate: 0 0; } 30% { opacity: 1; translate: 0 -3px; } }
   @media (min-width: 900px) { .prob__in { grid-template-columns: 1.15fr 0.85fr; } .chat { justify-self: end; } }
-
-  /* Schritte */
-  .how__grid { display: grid; gap: 2.5rem; counter-reset: none; }
-  .how__grid li { display: grid; gap: 0.6rem; align-content: start; padding-top: 1.5rem; border-top: 2px solid var(--ink); }
-  .how__grid .num { font-size: clamp(4rem, 9vw, 6.5rem); margin-bottom: 0.4rem; }
-  .how__grid p { color: var(--text-dim); max-width: 24em; }
-  @media (min-width: 800px) { .how__grid { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; } }
 
   /* Features */
   .feat { display: grid; gap: 2.75rem; align-items: center; padding-block: clamp(2.5rem, 6vw, 4.5rem); border-top: 1px solid var(--line); }
