@@ -1,0 +1,173 @@
+---
+// Station 3 der Reise: Event anlegen und verwalten.
+// Aufbau: fünf Schritte zum Antippen (im Studio-Screen leuchtet das passende Feld), danach Verwalten und Team.
+import OrganizerLayout from '../../layouts/OrganizerLayout.astro';
+import Phone from '../../components/Phone.astro';
+import Icon from '../../components/Icon.astro';
+import Faq from '../../components/Faq.astro';
+import StudioPanel from '../../components/StudioPanel.astro';
+import StudioTeam from '../../components/StudioTeam.astro';
+import EventScreen from '../../components/screens/EventScreen.astro';
+import OrganizerScreen from '../../components/screens/OrganizerScreen.astro';
+
+const steps = [
+  { title: 'Titel und Zeit', text: 'Name, Datum, Beginn und Ende. Endet dein Event nach Mitternacht, zählt das Ende zum nächsten Tag.' },
+  { title: 'Musik und Text', text: 'Du wählst die Kategorie: Clubnacht, Konzert oder Event. Dazu kommt das Genre in deinen Worten und eine Beschreibung für Line-up, Dresscode oder Einlass.' },
+  { title: 'Ort', text: 'Deine eigene Adresse oder ein Ort aus dem Spots-Adressbuch. Daraus entsteht dein Punkt auf der Karte.' },
+  { title: 'Flyer und Ticket-Link', text: 'Du lädst den Flyer hoch und hinterlegst den Link zu deinem Ticketshop. Beides kannst du nachreichen.' },
+  { title: 'Live schalten', text: 'Schalter an und speichern. Dein Event steht sofort auf dem Radar, in Entdecken und auf deiner Seite. Vor der Freischaltung deines Clubs bleibt es ein Entwurf.' },
+];
+
+const faq = [
+  { q: 'Muss jedes Event einzeln freigegeben werden?', a: 'Nein. Wir schalten deinen Club einmal frei. Danach stellst du jedes Event selbst live.' },
+  { q: 'Wo erscheint mein Event?', a: 'Auf dem Radar, in Entdecken und auf deiner Veranstalterseite in der App.' },
+  { q: 'Kann ich ein Event nachträglich ändern?', a: 'Ja, jederzeit. Die Änderung ist sofort in der App.' },
+  { q: 'Was passiert, wenn ich absage?', a: 'Das Event verschwindet aus Spots. Die Absage kannst du zurücknehmen.' },
+  { q: 'Kann ich Events am Laptop anlegen?', a: 'Im Moment legst du Events in der Spots-App an.' },
+];
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+<OrganizerLayout
+  title="Event anlegen – Spots für Veranstalter"
+  description="So bringst du dein Event in Spots: Titel, Zeit, Musik, Ort, Flyer und Ticket-Link. Du legst es selbst an, änderst es jederzeit und lädst dein Team per Code ein."
+  jsonLd={jsonLd}
+  step={3}
+>
+  <section class="o-top">
+    <div class="wrap o-top__in">
+      <div class="o-top__copy">
+        <p class="o-kicker" data-reveal>Event anlegen</p>
+        <h1 class="o-h1 o-h1--sub" data-reveal style="--i:1">In ein paar Minuten <em>steht dein Event.</em></h1>
+        <p class="o-lead" data-reveal style="--i:2">Du legst es selbst an, in der Spots-App. Kein Formular an uns, keine Wartezeit pro Event.</p>
+        <div class="o-cta" data-reveal style="--i:3">
+          <a class="o-btn" href="/veranstalter/partner-werden/">Partner werden <Icon name="arrow" /></a>
+        </div>
+      </div>
+      <div class="o-top__visual o-glow" data-reveal style="--i:2">
+        <Phone label="Beispielansicht der App: die fertige Eventseite des Beispiel-Events „Tiefgang“, so wie Gäste sie sehen. Mit Flyer, Uhrzeit, Musikrichtung, Veranstalter und dem Knopf „Tickets kaufen“."><EventScreen /></Phone>
+        <p class="o-cap" aria-hidden="true"><span>Beispielansicht: dein Event, wie Gäste es sehen</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fünf Schritte zum Antippen -->
+  <section class="o-sec o-sec--line s3-clip">
+    <div class="wrap">
+      <div class="o-head">
+        <p class="o-kicker" data-reveal>So geht es</p>
+        <h2 class="o-h2" data-reveal style="--i:1">Fünf Schritte bis live.</h2>
+        <p class="o-lead s3-hint" data-reveal style="--i:2">Tippe auf einen Schritt. Im Studio leuchtet das passende Feld.</p>
+      </div>
+      <div class="ea" data-ea>
+        <div class="ea__visual o-glow">
+          <Phone label="Beispielansicht von Spots Studio: Event anlegen mit Titel, Datum, Beginn und Ende, Kategorie, Genre, Ticket-Link, Ort, Beschreibung, Flyer und dem Schalter „Live in Spots“. Der gewählte Schritt ist hervorgehoben." time="16:05"><OrganizerScreen /></Phone>
+          <p class="o-cap" aria-hidden="true"><span>Beispielansicht</span></p>
+        </div>
+        <div class="o-card o-acc ea__steps">
+          {steps.map((s, i) => (
+            <details name="event-schritte" open={i === 0} data-ea-step={i + 1}>
+              <summary><b>0{i + 1}</b><span>{s.title}</span><i aria-hidden="true"></i></summary>
+              <p>{s.text}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Danach: verwalten -->
+  <section class="o-sec o-sec--line">
+    <div class="wrap o-show">
+      <div class="o-show__copy">
+        <p class="o-kicker" data-reveal>Danach</p>
+        <h2 class="o-h2" data-reveal style="--i:1">Dein Event bleibt in deiner Hand.</h2>
+        <p class="o-text" data-reveal style="--i:2">Alle deine Events stehen im Studio in einer Liste. Dort siehst du, was live ist und was noch ein Entwurf ist.</p>
+      </div>
+      <div class="o-show__visual" data-reveal>
+        <StudioPanel tab="events" />
+        <p class="o-cap" aria-hidden="true"><span>Beispielansicht</span></p>
+      </div>
+      <ul class="o-points o-show__points" data-reveal>
+        <li><Icon name="bolt" /><b>Hinweise</b><span>In der Liste steht, was noch fehlt: der Flyer oder der Ticket-Link.</span></li>
+        <li><Icon name="edit" /><b>Ändern</b><span>Jede Änderung ist sofort in der App.</span></li>
+        <li><Icon name="clock" /><b>Absagen</b><span>Ein abgesagtes Event verschwindet aus Spots. Die Absage kannst du zurücknehmen.</span></li>
+        <li><Icon name="search" /><b>Ansehen</b><span>„In Spots ansehen“ zeigt dir dein Event so, wie Gäste es sehen.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section class="o-sec o-dark on-ink">
+    <div class="wrap o-show o-show--flip">
+      <div class="o-show__copy">
+        <p class="o-kicker" data-reveal>Team</p>
+        <h2 class="o-h2" data-reveal style="--i:1">Du machst das nicht allein.</h2>
+        <p class="o-text" data-reveal style="--i:2">Lade dein Team mit einem Code ein. Jede Person meldet sich mit ihrem eigenen Konto an.</p>
+      </div>
+      <div class="o-show__visual" data-reveal>
+        <StudioTeam />
+        <p class="o-cap" aria-hidden="true"><span>Beispielansicht</span></p>
+      </div>
+      <ul class="o-points o-show__points" data-reveal>
+        <li><Icon name="users" /><b>Einladungscode</b><span>Sieben Tage gültig und einmal nutzbar.</span></li>
+        <li><Icon name="edit" /><b>Rechte</b><span>Mitglieder bearbeiten Events, Storys und Bilder. Das Team verwaltest nur du.</span></li>
+        <li><Icon name="lock" /><b>Sicher</b><span>Niemand teilt ein Passwort. Ein Mitglied entfernst du mit einem Tipp.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Kosten und was noch fehlt -->
+  <section class="o-sec">
+    <div class="wrap o-notes">
+      <div class="o-note" data-reveal>
+        <p class="o-tag">Kosten</p>
+        <h2 class="o-h3">Events anlegen kostet nichts.</h2>
+        <p>Du legst so viele Events an, wie du willst. Auch Teammitglieder kosten nichts.</p>
+      </div>
+      <div class="o-note o-note--open" data-reveal style="--i:1">
+        <p class="o-tag">Noch nicht dabei</p>
+        <h2 class="o-h3">Das kann Spots noch nicht.</h2>
+        <ul>
+          <li>Events am Laptop anlegen</li>
+          <li>Events kopieren oder wiederholen</li>
+          <li>Mehrere Clubs in einem Konto</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="o-sec o-sec--line">
+    <div class="wrap os-faq">
+      <div class="o-head"><h2 class="o-h2" data-reveal>Fragen zum Anlegen</h2></div>
+      <Faq items={faq} group="fragen" />
+    </div>
+  </section>
+</OrganizerLayout>
+
+<script>
+  // Schritte und Studio-Screen verbinden: Der geöffnete Schritt bestimmt, welches Feld im Screen leuchtet.
+  document.querySelectorAll<HTMLElement>('[data-ea]').forEach((stage) => {
+    stage.dataset.focus = stage.querySelector<HTMLElement>('details[open]')?.dataset.eaStep ?? '';
+    stage.querySelectorAll<HTMLDetailsElement>('[data-ea-step]').forEach((step) => {
+      step.addEventListener('toggle', () => {
+        if (step.open) stage.dataset.focus = step.dataset.eaStep ?? '';
+        else if (!stage.querySelector('details[open]')) stage.dataset.focus = '';
+      });
+    });
+  });
+</script>
+
+<style>
+  .s3-clip { overflow: clip; }
+  .s3-hint { display: none; }
+  :global(.js) .s3-hint { display: block; }
+  .ea { display: grid; gap: 2rem; align-items: center; }
+  .ea__visual { position: relative; display: grid; justify-items: center; gap: 0.9rem; --pw: clamp(220px, 58vw, 290px); isolation: isolate; }
+  .ea__steps { align-self: center; }
+  @media (min-width: 900px) {
+    .ea { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 4.5rem; }
+    .ea__visual { --pw: clamp(270px, 23vw, 320px); }
+  }
+</style>

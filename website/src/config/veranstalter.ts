@@ -17,13 +17,13 @@ export const stations = [
   },
   {
     label: 'Event anlegen',
-    href: '/veranstalter/events/', // wird /veranstalter/event-anlegen/
+    href: '/veranstalter/event-anlegen/',
     teaser: 'Titel, Zeit, Flyer, Ticket-Link. In ein paar Minuten steht dein Event.',
     handover: 'Du weißt, was Gäste sehen. Jetzt bringst du dein Event rein.',
   },
   {
     label: 'Tickets',
-    href: '/veranstalter/events/#tickets', // wird /veranstalter/tickets/
+    href: '/veranstalter/event-anlegen/', // wird /veranstalter/tickets/
     teaser: 'Ein Tipp auf „Tickets kaufen“ führt in deinen Shop.',
     handover: 'Dein Event steht. Fehlt noch der Weg zum Ticket.',
   },

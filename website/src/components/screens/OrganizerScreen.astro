@@ -1,24 +1,27 @@
 ---
 // Event anlegen im Spots Studio, mit den Feldern der App: Titel, Datum, Beginn, Ende, Kategorie, Genre,
 // Ticket-Link, Ort, Beschreibung, Flyer und dem Schalter „Live in Spots“.
+// Jedes Feld trägt „data-f“ mit der Nummer seines Schritts (1 Titel und Zeit, 2 Musik und Text, 3 Ort,
+// 4 Flyer und Ticket-Link, 5 Live schalten). Steht ein Vorfahre mit data-focus="3" darüber, treten die
+// anderen Felder zurück (Styles in mock.css). So zeigt die Seite „Event anlegen“ Schritt für Schritt.
 ---
 <div class="scr org">
   <div class="ex__over">SPOTS STUDIO</div>
   <div class="org__title">Event anlegen</div>
-  <div class="field"><small>Titel</small><div>Tiefgang</div></div>
-  <div class="field field--2">
+  <div class="field" data-f="1"><small>Titel</small><div>Tiefgang</div></div>
+  <div class="field field--2" data-f="1">
     <span><small>Datum</small><div>Sa., 14.06.</div></span>
     <span><small>Beginn</small><div>23:00</div></span>
     <span><small>Ende</small><div>05:00</div></span>
   </div>
-  <div class="field"><small>Kategorie</small><span class="chips" style="margin:0"><span class="chip chip--on">Clubnacht</span><span class="chip">Konzert</span><span class="chip">Event</span></span></div>
+  <div class="field" data-f="2"><small>Kategorie</small><span class="chips" style="margin:0"><span class="chip chip--on">Clubnacht</span><span class="chip">Konzert</span><span class="chip">Event</span></span></div>
   <div class="field field--pair">
-    <span><small>Genre</small><div>Techno</div></span>
-    <span><small>Ticket-Link</small><div>kellerclub.de</div></span>
+    <span data-f="2"><small>Genre</small><div>Techno</div></span>
+    <span data-f="4"><small>Ticket-Link</small><div>kellerclub.de</div></span>
   </div>
-  <div class="field"><small>Ort</small><div>Kellerclub · aus dem Adressbuch</div></div>
-  <div class="field"><small>Beschreibung</small><div>Zwei Floors, Techno bis zum Morgen.</div></div>
-  <div class="org__flyer"><span class="fly fly--1"><i>Tief<br />gang</i></span><span><b>Flyer hochgeladen</b>Tippen zum Ändern</span></div>
-  <div class="org__live"><span>Live in Spots</span><i></i></div>
-  <div class="org__go">Event anlegen</div>
+  <div class="field" data-f="3"><small>Ort</small><div>Kellerclub · aus dem Adressbuch</div></div>
+  <div class="field" data-f="2"><small>Beschreibung</small><div>Zwei Floors, Techno bis zum Morgen.</div></div>
+  <div class="org__flyer" data-f="4"><span class="fly fly--1"><i>Tief<br />gang</i></span><span><b>Flyer hochgeladen</b>Tippen zum Ändern</span></div>
+  <div class="org__live" data-f="5"><span>Live in Spots</span><i></i></div>
+  <div class="org__go" data-f="5">Event anlegen</div>
 </div>
