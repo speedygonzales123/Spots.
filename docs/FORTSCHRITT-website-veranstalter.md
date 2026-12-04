@@ -3,7 +3,7 @@
 Branch: `design/website-veranstalter` (abgezweigt von `design/website-startseite-kompakt`, nicht von `main`, damit beide Seiten zusammen in einen Pull Request kommen)
 Bereich: **Noyans Design** (Website). Kein SQL, kein Supabase. Das Kontaktformular sendet unverändert (Jacints Backend, `supabase/ops/23_partner_requests.sql`).
 
-**Stand 04.12.2026: Der Neuaufbau ist fertig und lokal committet. Nicht gepusht, kein Pull Request.**
+**Stand 04.12.2026: Der Neuaufbau ist fertig, committet und zu GitHub gepusht. Noch nicht in `main`, noch kein Pull Request.**
 
 ## Zweite Runde: Neuaufbau mit rotem Faden (03. und 04.12.2026)
 
@@ -79,7 +79,7 @@ Jede Station zeigt oben die Stationen-Leiste („Schritt 2 von 6“) und übergi
 **Offen für Noyan und Jacint**
 - **Vorteile für erste Partner bestätigen.** Die vier Punkte in Station 6 (von Tag eins sichtbar, feste Ansprechperson, mitreden, Vorstellung auf unseren Kanälen) stammen von der alten Seite. Bitte bestätigen oder streichen.
 - **Platzhalter in Station 6:** Ansprechpartner (Foto, Name, Rolle) und Partner-Logos. Nur in der Entwicklung sichtbar.
-- **Pushen und Pull Request:** erst, wenn ihr es sagt. Der Pull Request enthält dann auch die neue Startseite.
+- **Pull Request:** erst, wenn ihr es sagt. Er enthält dann auch die neue Startseite.
 - In `global.css` stehen allgemeine Bausteine, die zurzeit keine Seite nutzt (`.card--row`, `.on-magenta`, `.btn--ink`, `.btn--paper`, `.head--center`, `.num`). Nicht gelöscht, weil sie zum allgemeinen Baukasten gehören (Noyan entscheidet).
 
 **Daten nötig von Jacint**
