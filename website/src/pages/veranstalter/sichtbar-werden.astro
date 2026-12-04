@@ -170,10 +170,11 @@ const jsonLd = [
   /* Der Lichtschein hinter den Handys darf die Seite nicht breiter machen */
   .s1-clip { overflow: clip; }
   /* Kopf: drei Handys nebeneinander, das mittlere vorn */
-  .trio { display: flex; justify-content: center; align-items: center; padding-block: 0.5rem; }
+  /* Die drei Handys richten sich nach der Breite ihrer Spalte (cqw). So sind sie in jeder Fensterbreite ganz zu sehen. */
+  .trio { display: flex; justify-content: center; align-items: center; padding-block: 0.5rem; width: 100%; container-type: inline-size; }
   .trio > div { flex: none; }
-  .trio__main { position: relative; z-index: 1; --pw: clamp(150px, 41vw, 250px); }
-  .trio__side { --pw: clamp(118px, 32vw, 196px); }
+  .trio__main { position: relative; z-index: 1; --pw: min(250px, 45.7cqw); }
+  .trio__side { --pw: min(196px, 35.7cqw); }
   .trio__side--l { margin-right: calc(var(--pw) * -0.36); rotate: -6deg; }
   .trio__side--r { margin-left: calc(var(--pw) * -0.36); rotate: 6deg; }
   @media (min-width: 900px) { .s1-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }

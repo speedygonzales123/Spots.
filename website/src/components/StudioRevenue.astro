@@ -1,39 +1,45 @@
 ---
 // Beispielansicht aus Spots Studio: der Reiter „Einnahmen“. Oben steht ein Strich statt eines Betrags, weil Spots
 // selbst keine Tickets verkauft. Darunter die Summen und mit „rows“ die Zahlen pro Event.
+// „shots“ zeigt nur den Ausschnitt „Pro Event“ und hebt die Zahl der Shots hervor (für die Seite „Gäste anlocken“).
 // Nachgezeichnet nach src/features/studio/RevenueScreen.tsx. Alle Zahlen sind Beispielwerte.
-interface Props { rows?: boolean }
-const { rows = false } = Astro.props;
-const label = rows
-  ? 'Beispielansicht von Spots Studio, Reiter „Einnahmen“: Statt eines Betrags steht ein Strich, darunter die Summen für Aufrufe, Gemerkt und Ticket-Klicks. In der Liste „Pro Event“ stehen die Zahlen der Events „Tiefgang“ und „Nachtschicht“.'
-  : 'Beispielansicht von Spots Studio, Reiter „Einnahmen“: Statt eines Betrags steht ein Strich mit dem Hinweis „Verkaufszahlen gibt es noch nicht“. Darunter die Summen für Aufrufe, Gemerkt und Ticket-Klicks.';
+interface Props { rows?: boolean; shots?: boolean }
+const { rows = false, shots = false } = Astro.props;
+const label = shots
+  ? 'Beispielansicht von Spots Studio, Reiter „Einnahmen“, Liste „Pro Event“: Beim Event „Tiefgang“ stehen 1.284 Aufrufe, 212 Gemerkt, 96 Ticket-Klicks und 18 Shots. Beim Event „Nachtschicht“ stehen 742 Aufrufe, 88 Gemerkt, 21 Ticket-Klicks und 6 Shots.'
+  : rows
+    ? 'Beispielansicht von Spots Studio, Reiter „Einnahmen“: Statt eines Betrags steht ein Strich, darunter die Summen für Aufrufe, Gemerkt und Ticket-Klicks. In der Liste „Pro Event“ stehen die Zahlen der Events „Tiefgang“ und „Nachtschicht“.'
+    : 'Beispielansicht von Spots Studio, Reiter „Einnahmen“: Statt eines Betrags steht ein Strich mit dem Hinweis „Verkaufszahlen gibt es noch nicht“. Darunter die Summen für Aufrufe, Gemerkt und Ticket-Klicks.';
+const events = [
+  { title: 'Tiefgang', day: 'Sa., 14.06.', fly: 'fly--1', views: '1.284', saves: '212', clicks: '96', snaps: '18' },
+  { title: 'Nachtschicht', day: 'Fr., 06.06.', fly: 'fly--6', views: '742', saves: '88', clicks: '21', snaps: '6' },
+];
 ---
 <div class="stc" role="img" aria-label={label}>
   <div aria-hidden="true" style="display:contents">
     <div class="stc__top"><span class="stc__mark">Studio</span><span class="stc__title">Einnahmen</span></div>
-    <div class="rv__hero">
-      <small>Einnahmen</small>
-      <b>–</b>
-      <span>Verkaufszahlen gibt es noch nicht</span>
-      <div class="rv__mini">
-        <div><small>Aufrufe</small><b>2.026</b></div>
-        <div><small>Gemerkt</small><b>300</b></div>
-        <div><small>Ticket-Klicks</small><b>117</b></div>
+    {!shots && (
+      <div class="rv__hero">
+        <small>Einnahmen</small>
+        <b>–</b>
+        <span>Verkaufszahlen gibt es noch nicht</span>
+        <div class="rv__mini">
+          <div><small>Aufrufe</small><b>2.026</b></div>
+          <div><small>Gemerkt</small><b>300</b></div>
+          <div><small>Ticket-Klicks</small><b>117</b></div>
+        </div>
       </div>
-    </div>
-    {rows && (
+    )}
+    {(rows || shots) && (
       <>
         <p class="rv__h">Pro Event</p>
-        <div class="stc__row stc__row--two rv__row">
-          <div><b>Tiefgang</b><small>Sa., 14.06.</small></div>
-          <span class="fly fly--1 stc__thumb stc__thumb--sq"></span>
-          <p><b>1.284</b> Aufrufe<b>212</b> Gemerkt<b>96</b> Ticket-Klicks<b>18</b> Shots</p>
-        </div>
-        <div class="stc__row stc__row--two rv__row">
-          <div><b>Nachtschicht</b><small>Fr., 06.06.</small></div>
-          <span class="fly fly--6 stc__thumb stc__thumb--sq"></span>
-          <p><b>742</b> Aufrufe<b>88</b> Gemerkt<b>21</b> Ticket-Klicks<b>6</b> Shots</p>
-        </div>
+        {events.map((e) => (
+          <div class="stc__row stc__row--two rv__row">
+            <div><b>{e.title}</b><small>{e.day}</small></div>
+            <span class:list={['fly', e.fly, 'stc__thumb', 'stc__thumb--sq']}></span>
+            <p><span><b>{e.views}</b>Aufrufe</span><span><b>{e.saves}</b>Gemerkt</span><span><b>{e.clicks}</b>Ticket-Klicks</span><span class:list={{ rv__hl: shots }}><b>{e.snaps}</b>Shots</span></p>
+          </div>
+        ))}
       </>
     )}
   </div>
@@ -49,7 +55,10 @@ const label = rows
   .rv__mini small { display: block; font-size: 0.6875rem; color: #d6d4dc; white-space: nowrap; }
   .rv__mini b { display: block; font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
   .rv__h { margin-top: 0.3rem; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #a5a3ad; }
-  .rv__row p { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.1rem 0.35rem; font-size: 0.8125rem; color: #a5a3ad; }
-  .rv__row p b { display: inline; margin-left: 0.5rem; color: #fff; font-variant-numeric: tabular-nums; }
-  .rv__row p b:first-child { margin-left: 0; }
+  /* Zahl und Wort bilden ein Paar und brechen nie getrennt um. */
+  .rv__row p { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.1rem 0.85rem; font-size: 0.8125rem; color: #a5a3ad; }
+  .rv__row p span { display: inline-flex; gap: 0.35rem; white-space: nowrap; }
+  .rv__row p b { display: inline; color: #fff; font-variant-numeric: tabular-nums; }
+  .rv__row p .rv__hl { font-weight: 700; color: #ff4ab8; }
+  .rv__row p .rv__hl b { color: inherit; }
 </style>

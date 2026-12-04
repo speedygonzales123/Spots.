@@ -23,7 +23,7 @@ const dev = import.meta.env.DEV;
           <h2>Veranstalter</h2>
           <ul>
             <li><a href="/veranstalter/">Übersicht</a></li>
-            <li><a href="/veranstalter/so-gehts/">So kommt dein Event rein</a></li>
+            <li><a href="/veranstalter/event-anlegen/">So kommt dein Event rein</a></li>
             <li><a href="/veranstalter/partner-werden/">Partner werden</a></li>
           </ul>
         </div>
@@ -61,6 +61,7 @@ const dev = import.meta.env.DEV;
   .ftr__legal { display: flex; gap: 1.5rem; }
   .ftr__legal a { padding: 0.4rem 0; transition: color 0.2s var(--ease); }
   .ftr__legal a:hover { color: var(--text); }
+  @media (max-width: 319px) { .ftr__cols { grid-template-columns: minmax(0, 1fr); } }
   @media (min-width: 720px) { .ftr__cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (min-width: 980px) { .ftr__top { grid-template-columns: 1fr 1.4fr; align-items: start; } }
 </style>

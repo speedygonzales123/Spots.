@@ -42,6 +42,8 @@ Geprüft im Browser: Umschalter per Klick und Pfeiltasten, Radar-Punkte per Klic
 
 **Korrektur vom 03.12.2026 (Branch `design/website-veranstalter`):** Die Aussage „kein seitliches Scrollen“ war falsch. Der Ring hinter dem Handy im Abschnitt „Das kann Spots“ machte die Seite auf dem Handy 22 px zu breit (das war schon vor dem Umbau so). Das ist behoben. Die Handy-Werte oben wurden mit dieser Überbreite gemessen, der Browser zeigte die Seite dabei leicht verkleinert. Neu gemessen bei echten 375 px: **5,7 Bildschirme, 263 Wörter** (inzwischen mit „Bald verfügbar“ statt der Download-Knöpfe).
 
+**Nachtrag vom 04.12.2026 (Branch `design/website-veranstalter`):** Beim Abschluss des Veranstalter-Bereichs wurde die Startseite in 19 Fensterbreiten von 280 bis 1920 px geprüft. Zwei Kleinigkeiten sind behoben: Bei 320 px ragte der vierte Umschalter 5 px über den Rand, und im Kopf saß das Handy auf dem Handy rund 2 px neben der Mitte. Unter 320 px schrumpfen Überschrift und Handy jetzt mit.
+
 Nicht geprüft: Wischen auf einem echten Handy (im Browser-Fenster nicht testbar), Screenreader, ältere Browser.
 
 ## Offene Punkte

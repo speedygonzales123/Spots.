@@ -194,6 +194,8 @@ button.pin:focus-visible { outline: 0.8cqw solid #fff; outline-offset: 1.2cqw; b
 .stc__muted { font-size: 0.8125rem; color: #a5a3ad; }
 .stc__row { display: grid; grid-template-columns: auto 1fr auto; gap: 0.75rem; align-items: center; padding: 0.65rem 0.7rem; border-radius: 16px; background: rgb(255 255 255 / 0.04); border: 1px solid rgb(255 255 255 / 0.08); }
 .stc__row--two { grid-template-columns: 1fr auto; }
+/* Sehr schmale Handys: Eine lange Mail-Adresse bricht um, statt die Karte breiter als das Fenster zu machen. */
+.stc__row > div:not(.stc__side) { min-width: 0; overflow-wrap: break-word; }
 .stc__row--dim { opacity: 0.6; }
 .stc__row b { display: block; font-weight: 700; }
 .stc__row small { display: block; font-size: 0.8125rem; color: #a5a3ad; }
@@ -202,15 +204,11 @@ button.pin:focus-visible { outline: 0.8cqw solid #fff; outline-offset: 1.2cqw; b
 .stc__thumb--beam { background: conic-gradient(from 150deg at 30% -6%, rgb(0 0 0 / 0) 0 6deg, rgb(242 90 211 / 0.75) 10deg 20deg, rgb(0 0 0 / 0) 26deg), conic-gradient(from 178deg at 76% -6%, rgb(0 0 0 / 0) 0 5deg, rgb(92 150 255 / 0.7) 9deg 17deg, rgb(0 0 0 / 0) 23deg), radial-gradient(ellipse 90% 46% at 50% 86%, rgb(201 34 171 / 0.7), rgb(0 0 0 / 0) 70%), #060409; }
 .stc__side { display: grid; gap: 0.35rem; justify-items: end; }
 .stc__pill { font-size: 0.75rem; font-weight: 700; padding: 0.25rem 0.6rem; border-radius: 999px; background: rgb(255 255 255 / 0.09); color: #a5a3ad; white-space: nowrap; }
-.stc__pill--ok { background: rgb(69 224 160 / 0.12); color: #45e0a0; }
 .stc__pill--live { background: rgb(201 34 171 / 0.22); color: #ff4ab8; }
 .stc__pill--amber { background: rgb(255 194 77 / 0.12); color: #ffc24d; }
 .stc__btn { font-size: 0.8125rem; font-weight: 700; padding: 0.35rem 0.75rem; border-radius: 999px; border: 1px solid rgb(255 255 255 / 0.18); white-space: nowrap; }
 .stc__btn--danger { border-color: rgb(255 107 107 / 0.45); color: #ff8d8d; }
 .stc__btn--fill { display: grid; place-items: center; min-height: 2.75rem; border: 1px solid rgb(255 255 255 / 0.16); border-radius: 14px; background: linear-gradient(135deg, #a62d9e, #5d2a92); font-size: 0.9375rem; }
-.stc__field { display: grid; gap: 0.2rem; }
-.stc__field small { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #8d8794; }
-.stc__field div { display: flex; align-items: center; min-height: 2.6rem; padding: 0 0.8rem; border-radius: 12px; background: rgb(255 255 255 / 0.07); font-weight: 600; }
 .stc__sw { position: relative; display: block; width: 2.9rem; height: 1.75rem; border-radius: 999px; background: #ff4ab8; }
 .stc__sw::after { content: ''; position: absolute; top: 0.15rem; right: 0.15rem; width: 1.45rem; height: 1.45rem; border-radius: 50%; background: #fff; }
 .stc__sw--off { background: rgb(255 255 255 / 0.16); }

@@ -15,11 +15,8 @@ interface Props {
   step?: number;
   /** Abschluss-Karte „Partner werden“ (für die Übersicht). */
   band?: boolean;
-  /** Alt, nur noch für die Seiten, die noch nicht neu gebaut sind: Zurück-Link und Karte „Weiter“. */
-  sub?: boolean;
-  next?: { href: string; label: string; text: string };
 }
-const { title, description, jsonLd = [], step, band = false, sub = false, next } = Astro.props;
+const { title, description, jsonLd = [], step, band = false } = Astro.props;
 const total = stations.length;
 const current = step ? stations[step - 1] : undefined;
 const upcoming = step && step < total ? stations[step] : undefined;
@@ -40,12 +37,6 @@ const previous = step && step > 1 ? stations[step - 2] : undefined;
       </div>
     </nav>
   )}
-  {sub && (
-    <nav class="wrap o-back" aria-label="Zurück">
-      <a href="/veranstalter/"><Icon name="back" />Für Veranstalter</a>
-    </nav>
-  )}
-
   <slot />
 
   {upcoming && (
@@ -60,18 +51,6 @@ const previous = step && step > 1 ? stations[step - 2] : undefined;
           <a href={previous ? previous.href : '/veranstalter/'}>Zurück: {previous ? previous.label : 'Übersicht'}</a>
           {step! + 1 < total && <a href={stations[total - 1].href}>Direkt Partner werden</a>}
         </p>
-      </div>
-    </section>
-  )}
-  {next && (
-    <section class="o-sec o-sec--line">
-      <div class="wrap">
-        <a class="o-card o-next" href={next.href}>
-          <small>Weiter</small>
-          <b>{next.label}</b>
-          <span>{next.text}</span>
-          <Icon name="arrow" />
-        </a>
       </div>
     </section>
   )}

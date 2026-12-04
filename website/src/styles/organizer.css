@@ -1,6 +1,7 @@
-/* Veranstalter-Bereich: helle, sachliche Seiten (gehört zu <body class="theme-light">, siehe global.css).
+/* Veranstalter-Bereich: helle Seiten (gehört zu <body class="theme-light">, siehe global.css).
    Schrift: Archivo leicht schmal (82 %), normale Groß- und Kleinschreibung. App-Ansichten bleiben dunkel.
-   Alle Klassen beginnen mit „o-“ und werden von den Seiten unter /veranstalter/ gemeinsam benutzt. */
+   Die Klassen beginnen mit „o-“ (Bausteine) oder „vg“ (Mini-Ansichten) und werden von allen Seiten
+   unter /veranstalter/ gemeinsam benutzt. Was nur eine Seite braucht, steht in der Seite selbst. */
 
 /* Typografie. Skala Desktop / Handy: Hero 104 / 52, Seiten-Überschrift 80 / 46, Abschnitt 56 / 34,
    Zwischenüberschrift 28 / 23, Einleitung 23 / 19, Fließtext 18 / 17, Labels 15 / 14.
@@ -38,35 +39,6 @@ body.theme-light { font-size: clamp(1.0625rem, 0.98rem + 0.35vw, 1.125rem); }
 .o-head { display: grid; gap: 0.8rem; justify-items: start; margin-bottom: clamp(1.75rem, 4vw, 2.75rem); }
 .o-card { border-radius: 20px; background: var(--card); border: 1px solid var(--line); }
 
-/* Zurück-Link der Unterseiten */
-.o-back { padding-top: 0.25rem; }
-.o-back a { display: inline-flex; align-items: center; gap: 0.35em; min-height: 44px; font-size: 0.9375rem; font-weight: 650; color: var(--text-dim); transition: color 0.2s var(--ease); }
-.o-back a:hover { color: var(--text); }
-.o-back svg { width: 1em; height: 1em; }
-
-/* Fakten-Leiste */
-.o-facts { display: grid; }
-.o-facts li { display: grid; grid-template-columns: 6.5rem 1fr; gap: 0.75rem; align-items: baseline; padding: 1rem 1.25rem; }
-.o-facts li + li { border-top: 1px solid var(--line); }
-.o-facts b { font-stretch: 82%; font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; color: var(--accent-text); }
-.o-facts span { color: var(--text-dim); font-size: 0.9375rem; }
-
-/* Funktions-Kacheln: auf dem Handy eine kompakte Liste, ab Tablet einzelne Karten */
-.o-tiles { display: grid; overflow: hidden; }
-.o-tiles li + li { border-top: 1px solid var(--line); }
-.o-tile { display: grid; grid-template-columns: auto 1fr auto; gap: 0.9rem; align-items: center; padding: 1rem 1rem 1rem 1.1rem; transition: background-color 0.2s var(--ease); }
-.o-tile:hover { background: #fff; }
-.o-tile__icon { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 14px; background: rgb(201 34 171 / 0.1); color: var(--accent-text); }
-.o-tile__icon svg { width: 1.3rem; height: 1.3rem; }
-.o-tile__num { display: none; }
-.o-tile__txt { display: grid; gap: 0.15rem; }
-.o-tile h3 { font-size: 1.0625rem; font-weight: 750; letter-spacing: -0.01em; }
-.o-tile p { font-size: 0.9375rem; line-height: 1.45; color: var(--text-dim); }
-.o-tile__more { display: inline-flex; align-items: center; gap: 0.4em; font-size: 0.875rem; font-weight: 700; color: var(--accent-text); }
-.o-tile__more span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
-.o-tile__more svg { width: 1.15rem; height: 1.15rem; transition: transform 0.25s var(--ease); }
-.o-tile:hover .o-tile__more svg { transform: translateX(3px); }
-
 /* Aufklapp-Liste (Schritte): natives <details>, immer nur ein Eintrag offen */
 .o-acc { display: grid; overflow: hidden; }
 .o-acc details + details { border-top: 1px solid var(--line); }
@@ -80,28 +52,8 @@ body.theme-light { font-size: clamp(1.0625rem, 0.98rem + 0.35vw, 1.125rem); }
 .o-acc details[open] summary i::after { rotate: 0deg; }
 .o-acc details > p { padding: 0 1.1rem 1.1rem 4.35rem; color: var(--text-dim); max-width: 38rem; }
 
-/* Hinweis „Geplant“ */
-.o-soon { display: grid; gap: 0.35rem; padding: 0.9rem 1.1rem; border-radius: 14px; border: 1px dashed var(--line-strong); color: var(--text-dim); font-size: 0.9375rem; }
-.o-soon b { justify-self: start; font-size: 0.6875rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.25rem 0.55rem; border-radius: 999px; background: rgb(201 34 171 / 0.12); color: var(--accent-text); }
-
-/* Unterseiten: Kopf, Inhaltsblöcke, „Weiter“ */
-.os-hero { overflow: clip; padding-block: clamp(0.75rem, 3vw, 2rem) clamp(2.5rem, 6vw, 4rem); }
-.os-hero__in { display: grid; gap: 2.5rem; align-items: center; }
-.os-hero__copy { display: grid; gap: 1.2rem; justify-items: start; }
-.os-hero__visual { position: relative; display: grid; justify-items: center; gap: 0.9rem; --pw: clamp(210px, 58vw, 270px); isolation: isolate; }
-.os-hero__visual--phone::before { content: ''; position: absolute; z-index: -1; left: 50%; top: 46%; translate: -50% -50%; width: min(34rem, 135%); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgb(201 34 171 / 0.2), rgb(201 34 171 / 0) 66%); pointer-events: none; }
-.os-blocks { display: grid; gap: 0.75rem; }
-.os-block { display: grid; gap: 0.6rem; align-content: start; padding: 1.35rem 1.25rem; scroll-margin-top: calc(var(--header-h) + 16px); }
-.os-block p { color: var(--text-dim); }
-.os-block .ticks { margin-top: 0.25rem; }
+/* Fragen und Antworten: links die Überschrift, rechts die Fragen */
 .os-faq { display: grid; gap: 1rem; }
-.o-next { display: grid; grid-template-columns: 1fr auto; gap: 0.2rem 1rem; align-items: center; padding: 1.25rem 1.35rem; transition: border-color 0.25s var(--ease), transform 0.25s var(--ease); }
-.o-next:hover { border-color: var(--magenta); transform: translateY(-2px); }
-.o-next small { grid-column: 1; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-faint); }
-.o-next b { grid-column: 1; font-stretch: 82%; font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; }
-.o-next span { grid-column: 1; color: var(--text-dim); font-size: 0.9375rem; }
-.o-next svg { grid-column: 2; grid-row: 1 / span 3; width: 1.5rem; height: 1.5rem; color: var(--accent-text); transition: transform 0.25s var(--ease); }
-.o-next:hover svg { transform: translateX(4px); }
 
 /* Abschluss: „Partner werden“ als dunkle Karte */
 .o-band { padding-block: 0 clamp(3rem, 7vw, 5rem); }
@@ -112,30 +64,13 @@ body.theme-light { font-size: clamp(1.0625rem, 0.98rem + 0.35vw, 1.125rem); }
 .o-band .o-btn { justify-self: start; }
 
 @media (min-width: 700px) {
-  .o-facts { grid-template-columns: repeat(3, 1fr); }
-  .o-facts li { grid-template-columns: 1fr; gap: 0.2rem; padding: 1.4rem 1.5rem; }
-  .o-facts li + li { border-top: 0; border-left: 1px solid var(--line); }
-  .o-facts b { font-size: 2rem; }
-  .o-tiles { grid-template-columns: repeat(2, 1fr); gap: 1rem; background: none; border: 0; border-radius: 0; overflow: visible; }
-  .o-tiles li + li { border-top: 0; }
-  .o-tile { position: relative; grid-template-columns: 1fr; align-content: start; gap: 1rem; height: 100%; padding: 1.5rem; border-radius: 20px; background: var(--card); border: 1px solid var(--line); transition: transform 0.25s var(--ease), border-color 0.25s var(--ease), box-shadow 0.25s var(--ease); }
-  .o-tile:hover { background: var(--card); transform: translateY(-3px); border-color: var(--magenta); box-shadow: 0 24px 40px -28px rgb(10 9 12 / 0.4); }
-  .o-tile__num { display: block; position: absolute; right: 1.5rem; top: 1.4rem; font-stretch: 82%; font-size: 1.125rem; font-weight: 800; color: rgb(10 9 12 / 0.22); }
-  .o-tile h3 { font-size: 1.3125rem; }
-  .o-tile__more span { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
-  .o-tile__more svg { width: 1em; height: 1em; }
-  .os-blocks { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
-  .os-block { padding: 1.75rem; }
   .o-band__in { grid-template-columns: 1fr auto; align-items: end; }
 }
 @media (min-width: 1000px) {
-  .o-tiles { grid-template-columns: repeat(3, 1fr); }
-  .os-hero__in { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 3.5rem; }
-  .os-hero__visual { --pw: clamp(240px, 20vw, 280px); }
   .os-faq { grid-template-columns: 0.8fr 1.2fr; gap: 4rem; }
 }
 
-/* ═════════ Neuer Aufbau (Dezember 2026): der rote Faden ═════════ */
+/* ═════════ Der rote Faden: Stationen-Leiste, Seitenkopf, Bild-Text-Reihen, „Weiter“ ═════════ */
 
 /* Dunkler Abschnitt über die ganze Breite (zusammen mit .on-ink) */
 .o-dark { background: var(--ink); }
@@ -157,8 +92,9 @@ body.theme-light { font-size: clamp(1.0625rem, 0.98rem + 0.35vw, 1.125rem); }
 
 /* Seitenkopf einer Station */
 .o-top { overflow: clip; padding-block: clamp(1.75rem, 5vw, 4rem) clamp(3rem, 7vw, 5.5rem); }
-.o-top__in { display: grid; gap: 2.75rem; align-items: center; }
-.o-top__copy { display: grid; gap: 1.3rem; justify-items: start; }
+/* minmax(0, 1fr): Ein breites Bild (zwei oder drei Handys) darf die Textspalte auf schmalen Handys nicht über den Rand schieben. */
+.o-top__in { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.75rem; align-items: center; }
+.o-top__copy { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.3rem; justify-items: start; }
 .o-top__visual { position: relative; display: grid; justify-items: center; gap: 0.9rem; --pw: clamp(240px, 68vw, 310px); isolation: isolate; }
 .o-glow::before { content: ''; position: absolute; z-index: -1; left: 50%; top: 46%; translate: -50% -50%; width: min(38rem, 140%); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgb(201 34 171 / 0.22), rgb(201 34 171 / 0) 66%); pointer-events: none; }
 

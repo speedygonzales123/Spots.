@@ -6,6 +6,7 @@ import Phone from '../../components/Phone.astro';
 import Icon from '../../components/Icon.astro';
 import Faq from '../../components/Faq.astro';
 import StudioPanel from '../../components/StudioPanel.astro';
+import StudioRevenue from '../../components/StudioRevenue.astro';
 import StudioShots from '../../components/StudioShots.astro';
 import StoryScreen from '../../components/screens/StoryScreen.astro';
 import SnapScreen from '../../components/screens/SnapScreen.astro';
@@ -125,7 +126,7 @@ const jsonLd = [
           </div>
         </div>
         <div class="tl__panel" id="tl-4" role="tabpanel" aria-labelledby="tl-tab-4">
-          <div class="tl__visual"><StudioPanel tab="statistik" /></div>
+          <div class="tl__visual"><StudioRevenue shots /></div>
           <div class="tl__copy">
             <p class="tl__time">Sonntag</p>
             <h3 class="o-h3">Alles wieder weg.</h3>
@@ -194,8 +195,8 @@ const jsonLd = [
 </script>
 
 <style>
-  /* Kopf: Story und Shot nebeneinander */
-  .duo { display: flex; justify-content: center; align-items: flex-start; gap: clamp(0.6rem, 3vw, 1.25rem); --pw: clamp(150px, 42vw, 240px); }
+  /* Kopf: Story und Shot nebeneinander. Die Handys richten sich nach der Breite ihrer Spalte (cqw). */
+  .duo { display: flex; justify-content: center; align-items: flex-start; gap: clamp(0.6rem, 3vw, 1.25rem); width: 100%; container-type: inline-size; --pw: min(240px, 46.8cqw); }
   .duo :global(.phone:last-child) { margin-top: 2.5rem; }
   @media (min-width: 900px) { .s2-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 

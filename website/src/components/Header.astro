@@ -68,6 +68,8 @@ const guest = audience === 'guest';
   @media (max-width: 359px) { .hdr__switch { display: none; } }
   /* Schmale Handys: Logo etwas kleiner, damit Logo, Link und Knopf nebeneinander passen */
   @media (max-width: 379px) { .logo { font-size: 1.75rem; } .hdr__in { gap: 0.55rem; } }
+  /* Schmaler als jedes übliche Handy (unter 320 px, zum Beispiel ein schmales Vorschaufenster) */
+  @media (max-width: 319px) { .logo { font-size: 1.5rem; } .hdr__in { gap: 0.45rem; } .hdr__nav { font-size: 0.875rem; } .hdr__in > .btn { padding-inline: 0.7rem; font-size: 0.8125rem; } }
 
   /* Menü (Veranstalter) */
   .hdr__menu summary { list-style: none; display: inline-flex; align-items: center; gap: 0.3em; min-height: 44px; cursor: pointer; color: var(--text); white-space: nowrap; }

@@ -206,7 +206,7 @@ const rays = Array.from({ length: 32 }, (_, i) => ((i * 11.25) * Math.PI) / 180)
 <style>
   /* Hero */
   .hero { position: relative; overflow: clip; padding-block: clamp(1.5rem, 5vw, 3.5rem) clamp(3.5rem, 8vw, 6rem); }
-  .hero__in { display: grid; gap: clamp(2.25rem, 8vw, 4rem); align-items: center; }
+  .hero__in { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2.25rem, 8vw, 4rem); align-items: center; }
   .hero__copy { display: grid; gap: 1.5rem; justify-items: start; position: relative; z-index: 2; }
   .display span { display: block; white-space: nowrap; }
   .hero .display { margin-block: 0.25rem 0.4rem; }
@@ -219,6 +219,8 @@ const rays = Array.from({ length: 32 }, (_, i) => ((i * 11.25) * Math.PI) / 180)
     .hero__cta :global(.store) { gap: 0.55rem; padding: 0.5rem 0.95rem 0.5rem 0.8rem; font-size: 1.0625rem; white-space: nowrap; }
   }
   .hero__visual { position: relative; display: grid; place-items: center; gap: 1rem; --pw: clamp(250px, 74vw, 320px); }
+  /* Schmaler als jedes übliche Handy (unter 320 px): Überschrift und Handy schrumpfen mit, statt am Rand abgeschnitten zu werden */
+  @media (max-width: 319px) { .hero .display { font-size: 24.5vw; } .hero__visual { --pw: 78vw; } }
   .hero__rings { position: absolute; z-index: -1; left: 50%; top: 46%; width: 250%; max-width: none; translate: -50% -50%; fill: none; stroke: rgb(243 238 230 / 0.075); stroke-width: 0.8; -webkit-mask: radial-gradient(circle, #000 30%, transparent 68%); mask: radial-gradient(circle, #000 30%, transparent 68%); }
   .hero__rings circle { stroke: rgb(226 60 196 / 0.3); }
   @media (min-width: 900px) {
@@ -285,6 +287,8 @@ const rays = Array.from({ length: 32 }, (_, i) => ((i * 11.25) * Math.PI) / 180)
   /* Mit JavaScript: Umschalter sichtbar, die vier Ansichten liegen übereinander, nur die aktive ist zu sehen */
   :global(.js) .demo__tabs { display: flex; gap: 0.25rem; padding: 0.25rem; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--ink-2); justify-self: start; max-width: 100%; }
   .demo__tab { flex: 1 1 auto; min-height: 44px; padding: 0 clamp(0.55rem, 3.4vw, 1.25rem); border: 0; border-radius: 999px; background: none; color: var(--text-dim); font-weight: 650; font-size: clamp(0.8125rem, 3.5vw, 0.9375rem); white-space: nowrap; cursor: pointer; transition: background-color 0.25s var(--ease), color 0.25s var(--ease); }
+  /* Sehr schmale Handys (320 px): Die vier Reiter passen nur mit weniger Rand und kleinerer Schrift in eine Zeile. */
+  @media (max-width: 339px) { .demo__tab { padding-inline: 0.4rem; font-size: 0.75rem; } }
   .demo__tab:hover { color: var(--text); }
   .demo__tab[aria-selected='true'] { background: var(--magenta); color: #fff; }
   :global(.js) .demo__panels { gap: 0; }
