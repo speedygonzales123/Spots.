@@ -12,6 +12,15 @@ const upcoming = [
   { id: 'neu', wd: 'SA', day: '05', mon: 'JUL', title: 'Sommernacht', meta: '23:00 Uhr · Kellerclub', state: 'Live in Spots', tone: 'accent', img: 4, hidden: true },
 ];
 const past = [{ wd: 'SA', day: '07', mon: 'JUN', title: 'Tiefgang', meta: '23:00 Uhr · Kellerclub', state: 'Live in Spots', tone: 'accent', img: 5 }];
+// Beiträge des Veranstalters (erfunden). Ohne Bild = Textbeitrag.
+const posts = [
+  { img: 1, date: '8. Juni', text: 'Danke für Samstag. Ihr wart laut.' },
+  { img: 4, date: '2. Juni', text: 'Neue Anlage im zweiten Floor. Kommt hören.' },
+  { img: 0, date: '28. Mai', text: 'Ab Juni öffnen wir freitags schon um 22 Uhr.' },
+  { img: 3, date: '21. Mai', text: 'Tiefgang ist zurück. Vorverkauf läuft.' },
+  { img: 6, date: '12. Mai', text: 'Rückblick auf die Nachtschicht.' },
+  { img: 5, date: '3. Mai', text: 'So sah der erste Abend im Innenhof aus.' },
+];
 // Felder von „Neues Event“: ein Tipp füllt das Feld mit einem Beispiel.
 const fields = [
   { key: 'title', icon: 'edit', label: 'Titel', empty: 'Titel eingeben', value: 'Sommernacht' },
@@ -108,13 +117,25 @@ const fields = [
           <div class="stu__pname">Kellerclub<button type="button" class="stu__pen stu__pen--in" data-nope aria-label="Name ändern"><Icon name="edit" /></button></div>
           <div class="stu__pmeta"><span>Veranstalter</span> · Karlsruhe</div>
           <div class="evp__tags"><span>Clubs</span><span>Techno</span><span>House</span></div>
-          <div class="stu__ptabs"><span class="on">Profil</span><span>Beiträge</span></div>
+          <div class="stu__ptabs" role="group" aria-label="Profil oder Beiträge"><button type="button" class="on" data-ptab="profile" aria-pressed="true">Profil</button><button type="button" data-ptab="posts" aria-pressed="false">Beiträge</button></div>
+          <div data-ppane="profile">
           <div class="stu__quote"><b>Zwei Floors unter der Stadt.</b><small>Techno und House, jedes Wochenende.</small><button type="button" class="stu__pen stu__pen--sm" style="top:2.6cqw;right:2.6cqw;left:auto;bottom:auto" data-nope aria-label="Text ändern"><Icon name="edit" /></button></div>
           <div class="evp__h">Jetzt live</div>
           <button type="button" class="hero-card" style="margin-top:2.6cqw" data-open aria-label="Tiefgang öffnen">
             <span class="fly fly--1"></span>
             <span class="hero-card__txt"><span class="kick">Live · bis 05:00</span><span class="etitle" style="display:block">Tiefgang</span><span class="emeta" style="display:block">Kellerclub · Karlsruhe</span></span>
           </button>
+          </div>
+          <div data-ppane="posts" hidden>
+            <button type="button" class="stu__manage" data-nope><Icon name="edit" />Beiträge verwalten</button>
+            <div class="stu__pgrid">
+              {posts.map((post, i) => (
+                <button type="button" class="stu__ptile" data-post={i} aria-label={`Beitrag vom ${post.date} öffnen`}>
+                  {post.img ? <span class:list={['fly', `fly--${post.img}`]}></span> : <span class="stu__ptext">{post.text}</span>}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
       <button type="button" class="ev__btn" style="right:4.6cqw" data-nope aria-label="Einstellungen"><Icon name="sliders" /></button>
@@ -140,6 +161,21 @@ const fields = [
       <button type="button" class="ev__btn" style="left:4.6cqw" data-back aria-label="Zurück"><Icon name="back" /></button>
       <button type="button" class="stu__pen" style="right:4.6cqw;top:15cqw;bottom:auto" data-nope aria-label="Flyer ändern"><Icon name="edit" /></button>
       <div class="evp__bar stu__bar"><button type="button" class="stu__ghost" data-nope>Verwalten</button><button type="button" class="evp__buy" data-nope><Icon name="share" />Teilen</button></div>
+    </section>
+
+    <!-- Beiträge groß, untereinander -->
+    <section class="scr stu app__view app__view--push" data-view="posts" aria-label="Beiträge" inert>
+      <div class="app__scroll stu__feed">
+        {posts.map((post, i) => (
+          <article data-post-item={i}>
+            <div class="stu__fhead"><span>KC</span><div><b>Kellerclub</b><small>{post.date}</small></div></div>
+            {post.img
+              ? <><span class:list={['fly', `fly--${post.img}`, 'stu__fimg']}></span><p class="stu__fcap"><b>Kellerclub</b> {post.text}</p></>
+              : <div class="stu__fquote"><i>“</i>{post.text}</div>}
+          </article>
+        ))}
+      </div>
+      <button type="button" class="ev__btn" style="left:4.6cqw" data-back aria-label="Zurück"><Icon name="back" /></button>
     </section>
 
     <!-- Neues Event: Jeder Tipp auf ein Feld füllt es mit einem Beispiel -->
@@ -201,7 +237,7 @@ const fields = [
     const one = <T extends HTMLElement>(selector: string) => app.querySelector<T>(selector)!;
 
     const show = (name: string) => {
-      const sub = name === 'event' || name === 'new';
+      const sub = name === 'event' || name === 'new' || name === 'posts';
       if (!sub) tab = name;
       views.forEach((view) => {
         const on = view.dataset.view === name;
@@ -240,10 +276,18 @@ const fields = [
     };
 
     app.addEventListener('click', (event) => {
-      const target = (event.target as HTMLElement).closest<HTMLElement>('[data-open],[data-go],[data-back],[data-nope],[data-seg],[data-new],[data-fill],[data-publish],[data-finish]');
+      const target = (event.target as HTMLElement).closest<HTMLElement>('[data-open],[data-ptab],[data-post],[data-go],[data-back],[data-nope],[data-seg],[data-new],[data-fill],[data-publish],[data-finish]');
       if (!target || !app.contains(target)) return;
       const data = target.dataset;
       if ('open' in data) show('event');
+      else if (data.ptab) {
+        app.querySelectorAll<HTMLElement>('[data-ptab]').forEach((button) => { const on = button === target; button.classList.toggle('on', on); button.setAttribute('aria-pressed', String(on)); });
+        app.querySelectorAll<HTMLElement>('[data-ppane]').forEach((pane) => { pane.hidden = pane.dataset.ppane !== data.ptab; });
+      } else if (data.post) {
+        show('posts');
+        const item = one(`[data-post-item="${data.post}"]`);
+        one('[data-view="posts"] .app__scroll').scrollTo(0, Math.max(0, item.offsetTop - item.offsetWidth * 0.26));
+      }
       else if (data.go) show(data.go);
       else if ('back' in data) show(tab);
       else if ('nope' in data) hint('Das geht in der App');
@@ -377,6 +421,26 @@ const fields = [
   .stu__quote { position: relative; padding: 4cqw 12cqw 4cqw 4cqw; border-radius: 5cqw; background: linear-gradient(120deg, rgb(201 34 171 / 0.16), rgb(255 255 255 / 0.03)); border: 1px solid rgb(255 92 196 / 0.3); }
   .stu__quote b { display: block; font-size: 4.6cqw; line-height: 1.25; font-weight: 800; }
   .stu__quote small { display: block; margin-top: 1.4cqw; font-size: 3.4cqw; color: #d6d4dc; }
+  .stu__ptabs button { padding: 3cqw 0; text-align: center; }
+  .stu__manage { display: flex; align-items: center; justify-content: center; gap: 2cqw; width: 100%; height: 10.4cqw; margin-bottom: 3cqw; border-radius: 999px; background: rgb(255 255 255 / 0.08); border: 1px solid rgb(255 255 255 / 0.1); font-size: 3.6cqw; font-weight: 700; }
+  .stu__manage svg { width: 4cqw; height: 4cqw; }
+  .stu__pgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6cqw; margin-inline: -5.2cqw; }
+  .stu__ptile { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #1c1b1f; transition: opacity 0.2s var(--ease); }
+  .stu__ptile:hover { opacity: 0.85; }
+  .stu__ptile .fly { position: absolute; inset: 0; }
+  .stu__ptext { position: absolute; inset: 0; display: grid; align-content: center; padding: 2.4cqw; font-size: 2.7cqw; line-height: 1.3; font-weight: 700; text-align: left; background: linear-gradient(135deg, #2a1230, #18111a); }
+  .stu__feed { padding: 28cqw 0 12cqw; }
+  .sapp [data-view='posts']::before { height: 30cqw; -webkit-mask: linear-gradient(#000 82%, rgb(0 0 0 / 0)); mask: linear-gradient(#000 82%, rgb(0 0 0 / 0)); }
+  .stu__feed article { margin-bottom: 7cqw; }
+  .stu__fhead { display: grid; grid-template-columns: auto 1fr; gap: 2.6cqw; align-items: center; padding: 0 5.2cqw 2.6cqw; }
+  .stu__fhead > span { display: grid; place-items: center; width: 8.8cqw; height: 8.8cqw; border-radius: 50%; background: #2c2b30; font-size: 3cqw; font-weight: 800; }
+  .stu__fhead b { display: block; font-size: 3.7cqw; font-weight: 700; }
+  .stu__fhead small { display: block; font-size: 3cqw; color: #a5a3ad; }
+  .stu__fimg { width: 100%; aspect-ratio: 4 / 5; }
+  .stu__fcap { margin: 2.6cqw 5.2cqw 0; font-size: 3.6cqw; line-height: 1.4; color: #d6d4dc; }
+  .stu__fcap b { color: #fff; font-weight: 700; }
+  .stu__fquote { position: relative; margin: 0; padding: 12cqw 6cqw 8cqw; background: linear-gradient(135deg, #2a1230, #18111a); font-size: 5.4cqw; line-height: 1.3; font-weight: 800; letter-spacing: -0.02em; }
+  .stu__fquote i { position: absolute; left: 5cqw; top: 1cqw; font-style: normal; font-size: 14cqw; line-height: 1; color: var(--app-pink); }
   /* Eventseite im Studio und Neues Event */
   .stu__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2cqw; margin-top: 2.6cqw; }
   .stu__grid .fly { aspect-ratio: 0.72; border-radius: 3.4cqw; }
