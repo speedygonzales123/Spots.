@@ -1,8 +1,8 @@
 ---
 // Download-Buttons. Mit Store-Link (src/config/site.ts) sind es echte Links in den jeweiligen Store.
-// Solange ein Link fehlt ([TODO: Store-Link]), steht dort „Bald verfügbar“ – ohne Link, damit niemand ins Leere klickt.
+// Solange ein Link fehlt, steht dort „Bald verfügbar“ – ohne Link, damit niemand ins Leere klickt.
 // Sobald der Link eingetragen ist, wird daraus von selbst wieder der Download-Button.
-// [TODO: Offizielle Badges] Vor dem Livegang durch die offiziellen Badges von Apple und Google ersetzen
+// Sobald die App in den Stores ist: vor dem Eintragen der Links durch die offiziellen Badges von Apple und Google ersetzen
 // (Vorgaben der Stores beachten).
 import Icon from './Icon.astro';
 import { site } from '../config/site';
@@ -25,7 +25,6 @@ const stores = [
       <span><small>Bald verfügbar</small>{s.big}</span>
     </span>
   ))}
-  {import.meta.env.DEV && stores.some((s) => !s.url) && <p class="stores__todo">[TODO: Store-Link]</p>}
 </div>
 
 <style>

@@ -4,7 +4,6 @@
 import OrganizerLayout from '../../layouts/OrganizerLayout.astro';
 import Faq from '../../components/Faq.astro';
 import ContactForm from '../../components/ContactForm.astro';
-import TodoBlock from '../../components/TodoBlock.astro';
 
 const steps = [
   { title: 'Wir melden uns', text: 'Innerhalb von zwei Werktagen nach deiner Anfrage.' },
@@ -86,8 +85,6 @@ const jsonLd = [
           <ul class="o-points" data-reveal>
             {benefits.map((b) => <li class="pw__point"><b>{b.title}</b><span>{b.text}</span></li>)}
           </ul>
-          <TodoBlock title="Ansprechpartner">Foto, Name und Rolle der Person, die sich bei Veranstaltern meldet – macht die Anfrage persönlicher.</TodoBlock>
-          <TodoBlock title="Partner-Logos">Logos der ersten Clubs – erst eintragen, wenn sie zugestimmt haben.</TodoBlock>
         </div>
       </div>
     </div>

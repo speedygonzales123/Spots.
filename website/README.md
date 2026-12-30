@@ -48,7 +48,7 @@ Für die lokale Entwicklung zeigt `website/.env.development.local` (nicht im Git
 
 ## Pflege
 
-- **Zentrale Angaben** (Mails, Store-Links, Social, Impressum): `src/config/site.ts`. Leere Werte erscheinen als `[TODO: …]`.
+- **Zentrale Angaben** (Mails, Store-Links, Social, Impressum): `src/config/site.ts`. Leere Pflichtangaben erscheinen als `[TODO: …]`.
 - **Texte:** direkt in `src/pages/index.astro` und `src/pages/veranstalter/`.
 - **App-Ansichten:** in HTML/CSS nach der echten App nachgebaut (`src/components/screens/`, Karte in `src/components/CityMap.astro`, Styles in `src/styles/mock.css`). Wenn sich die App ändert, hier anpassen.
 - **Bedienbares Handy der Startseite:** `src/components/DemoApp.astro` (Pin antippen, Event öffnen, merken, Tabs, Tage filtern).
@@ -63,35 +63,16 @@ Für die lokale Entwicklung zeigt `website/.env.development.local` (nicht im Git
 
 Keine Cookies, kein Tracking, keine externen Schriften oder Skripte. Einzige Datenverarbeitung: Server-Protokolle beim Hoster und das Kontaktformular.
 
-## Offene TODOs vor dem Livegang
+## Offene Punkte (Stand 30.12.2026)
 
-**Daten (in `src/config/site.ts`):**
-- [x] Kontakt-Mail `kontakt@spots-app.de` (Postfach bei IONOS)
-- [ ] Kontakt-Mail für Veranstalter (leer = Kontakt-Mail)
-- [ ] Store-Links App Store und Google Play; offizielle Store-Badges einsetzen (Vorgaben von Apple/Google)
-- [ ] Instagram- und TikTok-Profil
-- [x] Impressum: Name, Vertretungsberechtigte, Anschrift, Telefon, verantwortliche Person nach § 18 MStV
-- [ ] Impressum: Rechtsform, ggf. Register und USt-IdNr., Hinweis nach § 36 VSBG prüfen
-- [ ] Hosting-Anbieter mit Anschrift (Netlify) in Impressum und Datenschutz; Netlify ist eine US-Firma
+Am 30.12.2026 eingetragen: Rechtsform GbR, kein Registereintrag, keine USt-IdNr., Hoster Netlify, Mail-Anbieter IONOS, Löschfrist 6 Monate, Aufsichtsbehörde Baden-Württemberg, Supabase in Frankfurt bestätigt. Auf den Seiten stehen keine `[TODO: …]`-Platzhalter mehr.
 
-**Datenschutzerklärung (`src/pages/datenschutz.astro`):**
-- [ ] Speicherdauer der Server-Protokolle, Grundlage für USA-Übermittlung beim Hoster
-- [ ] Supabase-Region und Auftragsverarbeitung bestätigen
-- [ ] Löschfrist für Anfragen, Mail-Anbieter, Datenschutzbeauftragte/r, Aufsichtsbehörde, Datum
-
-**Impressum:** Hinweis nach § 36 VSBG prüfen.
-
-**Inhalte mit echten Daten (nur in Entwicklung sichtbar):**
-- [ ] Stimmen von Nutzerinnen und Nutzern (Startseite)
-- [ ] Nächste Städte (Startseite)
-- [ ] Ansprechpartner mit Foto (Veranstalter-Seite)
-- [ ] Partner-Logos (Veranstalter-Seite, nur mit Zustimmung)
-
-**Inhalt:** Konditionen fürs Ticketing (FAQ Veranstalter: Servicegebühr).
-
-**Technik:**
-- [x] Domain `spots-app.de`, `SITE_URL` (Netlify, DNS bei IONOS)
-- [x] SQL 23 in der Produktion, Supabase-Variablen beim Hoster
+- [ ] Store-Links in `src/config/site.ts`, sobald die App in den Stores ist (bis dahin „Bald verfügbar“); dann die offiziellen Store-Badges einsetzen
+- [ ] Instagram- und TikTok-Profil in `src/config/site.ts`, sobald es sie gibt
+- [ ] Rechtstexte von einer Fachperson prüfen lassen, danach den Hinweis „Entwurf“ in Impressum und Datenschutz entfernen. Besonders: USA-Übermittlung (Netlify, Supabase), Hinweis nach § 36 VSBG, Speicherdauer der Server-Protokolle bei Netlify (dort nicht beziffert)
+- [ ] Ansprechpartner und Partner-Logos auf „Partner werden“, sobald es sie gibt (Logos nur mit Zustimmung)
+- [ ] Stimmen von Nutzerinnen und Nutzern, nächste Städte: nur mit echten Angaben
+- [ ] Konditionen fürs Ticketing (FAQ Veranstalter: Servicegebühr)
 - [ ] Benachrichtigung bei neuen Anfragen (z. B. Mail über eine Edge Function) – bisher nur im Dashboard sichtbar
 
 Alle Rechtstexte sind Entwürfe – vor dem Livegang von einer Fachperson prüfen lassen.

@@ -1,7 +1,6 @@
 ---
 import { site, todo } from '../config/site';
 const year = new Date().getFullYear();
-const dev = import.meta.env.DEV;
 ---
 <footer class="ftr">
   <div class="wrap">
@@ -31,8 +30,8 @@ const dev = import.meta.env.DEV;
           <h2>Kontakt</h2>
           <ul>
             <li>{site.contactEmail ? <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a> : <span class="ph">{todo('', 'Kontakt-Mail')}</span>}</li>
-            {site.instagramUrl ? <li><a href={site.instagramUrl} rel="noopener">Instagram</a></li> : dev && <li><span class="ph">[TODO: Instagram-Profil]</span></li>}
-            {site.tiktokUrl ? <li><a href={site.tiktokUrl} rel="noopener">TikTok</a></li> : dev && <li><span class="ph">[TODO: TikTok-Profil]</span></li>}
+            {site.instagramUrl ? <li><a href={site.instagramUrl} rel="noopener">Instagram</a></li> : null}
+            {site.tiktokUrl ? <li><a href={site.tiktokUrl} rel="noopener">TikTok</a></li> : null}
           </ul>
         </div>
       </nav>

@@ -1,27 +1,26 @@
-// Zentrale Angaben der Website. Alles mit TODO muss vor dem Livegang ausgefüllt werden.
-// Leere Werte erscheinen auf der Seite als klar markierte Platzhalter „[TODO: …]“.
+// Zentrale Angaben der Website (Stand der Angaben: 30.12.2026).
 export const site = {
   name: 'Spots',
   tagline: 'Dein Radar für die Nacht',
   description: 'Spots zeigt dir live auf der Karte, wo heute Nacht in deiner Nähe etwas los ist: Partys, Clubs, Konzerte und Events – mit echten Eindrücken von vor Ort.',
   contactEmail: 'kontakt@spots-app.de', // Postfach bei IONOS
-  partnerEmail: '', // [TODO: Kontakt-Mail für Veranstalter]; leer = contactEmail
-  appStoreUrl: '', // [TODO: Store-Link] App Store
-  playStoreUrl: '', // [TODO: Store-Link] Google Play
-  instagramUrl: '', // [TODO: Instagram-Profil]
-  tiktokUrl: '', // [TODO: TikTok-Profil]
+  partnerEmail: '', // eigene Mail für Veranstalter; leer = contactEmail (so entschieden am 30.12.2026)
+  appStoreUrl: '', // Link zum App Store, sobald die App dort ist. Leer = „Bald verfügbar“
+  playStoreUrl: '', // Link zu Google Play, sobald die App dort ist. Leer = „Bald verfügbar“
+  instagramUrl: '', // noch kein Profil; leer = kein Link in der Fußzeile
+  tiktokUrl: '', // noch kein Profil; leer = kein Link in der Fußzeile
   legal: {
-    company: 'Noyan Komac und Jacint Kakucs', // [TODO: Name / Firma]
-    legalForm: '', // [TODO: Rechtsform], z. B. GbR
-    representatives: 'Noyan Komac und Jacint Kakucs', // [TODO: Vertretungsberechtigte Person(en)]
-    street: 'Sophienstraße 51', // [TODO: Straße und Hausnummer]
-    city: '76133 Karlsruhe', // [TODO: PLZ und Ort]
-    phone: '01575 8163068', // [TODO: Telefon] (optional, aber empfohlen)
-    vatId: '', // [TODO: USt-IdNr.] (falls vorhanden)
-    register: '', // [TODO: Registergericht und -nummer] (falls vorhanden)
-    responsible: 'Noyan Komac und Jacint Kakucs, Sophienstraße 51, 76133 Karlsruhe', // [TODO: Inhaltlich verantwortliche Person nach § 18 Abs. 2 MStV]
-    hosting: '', // [TODO: Hosting-Anbieter mit Anschrift], z. B. Vercel, Netlify, Cloudflare
-    supabaseRegion: 'EU (Frankfurt)', // laut Projektdoku eu-central-1, vor Livegang bestätigen
+    company: 'Noyan Komac und Jacint Kakucs',
+    legalForm: 'GbR',
+    representatives: 'Noyan Komac und Jacint Kakucs',
+    street: 'Sophienstraße 51',
+    city: '76133 Karlsruhe',
+    phone: '01575 8163068',
+    vatId: '', // keine USt-IdNr.; leer = Zeile erscheint nicht
+    register: '', // kein Registereintrag; leer = Zeile erscheint nicht
+    responsible: 'Noyan Komac und Jacint Kakucs, Sophienstraße 51, 76133 Karlsruhe',
+    hosting: 'Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, USA', // Anschrift laut netlify.com/privacy (30.12.2026)
+    supabaseRegion: 'EU (Frankfurt)', // eu-central-1, am 30.12.2026 bestätigt
   },
 } as const;
 
