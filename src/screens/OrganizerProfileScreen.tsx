@@ -12,7 +12,8 @@ import { GlassBackdrop } from '../components/GlassBackdrop';
 import { OrganizerAvatar, postImages } from '../components/GalleryPost';
 import { Icon } from '../components/Icon';
 import { OrganizerEventRow, openTicket, ticketLink } from '../components/OrganizerEventRow';
-import { OrganizerPostList } from '../components/OrganizerPosts';
+import { OrganizerPostGrid } from '../components/OrganizerPosts';
+import { PastEventsRow } from '../components/PastEventsRow';
 import { SaveEventButton } from '../components/SaveEventButton';
 import { Backdrop } from '../components/Screen';
 import { Button, IconButton } from '../components/ui/Button';
@@ -28,7 +29,6 @@ import { eventPhase } from '../utils/eventStatus';
 import { dayKey } from '../utils/events';
 
 const AVATAR = 92;
-const PAST_PREVIEW = 3;
 /** Dates shown in „Programm“ before the calendar takes over. */
 const PROGRAM_PREVIEW = 4;
 const calendarDay = new Intl.DateTimeFormat('de-DE', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long' });
@@ -73,12 +73,12 @@ function EditPen() {
  * organizer have coming up? From top to bottom:
  * – Cover from the next flyer fading into the page; the profile picture (story ring = the upcoming
  *   events as stories) and the name sit left-aligned on its lower edge.
- * – „Über uns“: the biography as a highlighted card, its first sentence as the motto, plus the website.
+ * – Switch „Profil“ | „Beiträge“, like on Instagram. Everything below up to „Vergangene Events“ belongs to „Profil“.
+ * – The biography as a highlighted card (no heading), its first sentence as the motto, plus the website.
  * – „Jetzt live“ / „Als Nächstes“: always the next upcoming event, as a large card.
  * – „Programm“: the next dates as date-tile rows, the calendar for everything further ahead.
- * – „Beiträge“: the posts directly on the page like the Instagram feed (pictures edge to edge).
- * – „Vergangene Events“: the last three, more on request.
- * No tabs and no counters – everything is one scroll.
+ * – „Vergangene Events“: all of them in one row to swipe sideways.
+ * „Beiträge“ is a grid of small tiles; a tap opens the posts large, one below the other. No counters.
  */
 export function OrganizerProfileView({ organizer, events, posts: publicPosts, onBack, edit }: ViewProps) {
   const now = useNow();
@@ -88,7 +88,7 @@ export function OrganizerProfileView({ organizer, events, posts: publicPosts, on
   const [story, setStory] = useState<string | null>(null);
   const [storiesWatched, setStoriesWatched] = useState(false);
   const [bioOpen, setBioOpen] = useState(false);
-  const [allPast, setAllPast] = useState(false);
+  const [view, setView] = useState<'profile' | 'posts'>('profile');
   const [calendarOpen, setCalendarOpen] = useState(false);
   const [calendarDate, setCalendarDate] = useState<string | null>(null);
   // Compact bar fades in once the name has scrolled under the top.
@@ -123,7 +123,6 @@ export function OrganizerProfileView({ organizer, events, posts: publicPosts, on
   const cover = ownCover ?? realFlyer?.image ?? (organizer.avatarUrl ? { uri: organizer.avatarUrl } : null) ?? groups.highlight?.image ?? groups.past[0]?.image ?? null;
   const highlightTicket = groups.highlight ? ticketLink(groups.highlight) : null;
   const hasStories = groups.stories.length > 0;
-  const shownPast = allPast ? groups.past : groups.past.slice(0, PAST_PREVIEW);
   const noEvents = !groups.highlight && groups.past.length === 0;
   const closeStory = () => { setStory(null); setStoriesWatched(true); };
   // Motto: the organizer's own (SQL 37), otherwise the first sentence of the biography.
@@ -145,12 +144,10 @@ export function OrganizerProfileView({ organizer, events, posts: publicPosts, on
 
   const about = (bio || website || edit) ? <View style={styles.about} pointerEvents={edit ? 'none' : 'auto'}>
             <LinearGradient pointerEvents="none" colors={['#c922ab2e', '#5d2a921f', '#ffffff05']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
-            {edit
-              ? <View style={styles.editRow}><Text style={[styles.aboutLabel, styles.flex]}>Über uns</Text><EditPen /></View>
-              : <Text style={styles.aboutLabel}>Über uns</Text>}
-            {edit && !bio && !website && <Text style={styles.bio}>Noch kein Text. Erzählt Gästen, wer ihr seid.</Text>}
+            {edit && <View style={styles.aboutPen}><EditPen /></View>}
+            {edit && !bio && !website && <Text style={[styles.bio, styles.penSpace]}>Noch kein Text. Erzählt Gästen, wer ihr seid.</Text>}
             {bio && <>
-              <View style={styles.mottoRow}>
+              <View style={[styles.mottoRow, edit && styles.penSpace]}>
                 <Text style={styles.quote}>“</Text>
                 <Text style={styles.motto}>{bio.motto}</Text>
               </View>
@@ -203,6 +200,16 @@ export function OrganizerProfileView({ organizer, events, posts: publicPosts, on
           {groups.sounds.length > 0 && <View style={styles.sounds}>{groups.sounds.map((tag) => <Text key={tag} style={styles.sound}>{tag}</Text>)}</View>}
         </View>
 
+        <View accessibilityRole="tablist" style={styles.tabs}>
+          {([['profile', 'Profil'], ['posts', 'Beiträge']] as const).map(([key, label]) => (
+            <Pressable key={key} accessibilityRole="tab" accessibilityState={{ selected: view === key }} onPress={() => setView(key)}
+              style={({ pressed }) => [styles.tab, view === key && styles.tabActive, pressed && styles.pressed]}>
+              <Text style={[styles.tabText, view === key && styles.tabTextActive]}>{label}</Text>
+            </Pressable>
+          ))}
+        </View>
+
+        {view === 'profile' && <>
         <View style={styles.body}>
           {/* About: the organizer's own words, first sentence as motto. Im Studio reagiert die ganze Karte. */}
           {edit && about
@@ -241,27 +248,22 @@ export function OrganizerProfileView({ organizer, events, posts: publicPosts, on
           </View>}
         </View>
 
-        {/* Posts directly on the page, like the Instagram feed. */}
-        {(posts.length > 0 || edit) && <View style={styles.block}>
-          {edit
-            ? <Pressable accessibilityRole="button" accessibilityLabel="Beiträge bearbeiten" onPress={() => edit.onEdit('posts')} style={({ pressed }) => [styles.editRow, styles.inset, pressed && styles.pressed]}>
-                <SectionTitle title="Beiträge" style={[styles.blockTitle, styles.flex]} /><EditPen />
-              </Pressable>
-            : <SectionTitle title="Beiträge" style={[styles.blockTitle, styles.inset]} />}
-          {posts.length > 0
-            ? <OrganizerPostList items={posts} organizer={organizer} />
-            : <Text style={[styles.programEmpty, styles.inset]}>Noch keine Beiträge. Zeigt Gästen, was bei euch los ist.</Text>}
-        </View>}
-
-        {groups.past.length > 0 && <View style={[styles.body, styles.block]}>
-          <SectionTitle title="Vergangene Events" style={styles.blockTitle} />
-          <View style={styles.list}>{shownPast.map((event) => eventNode(event, <OrganizerEventRow key={event.id} event={event} now={now} />))}</View>
-          {groups.past.length > PAST_PREVIEW && <Pressable accessibilityRole="button" onPress={() => setAllPast((value) => !value)} style={({ pressed }) => [styles.showAll, pressed && styles.pressed]}>
-            <Text style={styles.showAllText}>{allPast ? 'Weniger anzeigen' : 'Alle vergangenen Events'}</Text>
-            <Icon name="down" size={14} color={colors.muted} />
-          </Pressable>}
+        {groups.past.length > 0 && <View style={styles.block}>
+          <SectionTitle title="Vergangene Events" style={[styles.blockTitle, styles.inset]} />
+          <PastEventsRow events={groups.past} today={today} onOpen={(id) => edit ? edit.onOpenEvent(id) : router.push(eventDetailHref(id))} />
         </View>}
         {edit?.below && <View style={[styles.body, styles.block]}>{edit.below}</View>}
+        </>}
+
+        {view === 'posts' && <View style={styles.posts}>
+          {edit && <Pressable accessibilityRole="button" onPress={() => edit.onEdit('posts')} style={({ pressed }) => [styles.showAll, styles.manage, pressed && styles.pressed]}>
+            <Icon name="edit" size={14} color={colors.text} />
+            <Text style={[styles.showAllText, styles.manageText]}>Beiträge verwalten</Text>
+          </Pressable>}
+          {posts.length > 0
+            ? <OrganizerPostGrid items={posts} organizer={organizer} />
+            : <Text style={[styles.programEmpty, styles.inset]}>{edit ? 'Noch keine Beiträge. Zeigt Gästen, was bei euch los ist.' : 'Noch keine Beiträge.'}</Text>}
+        </View>}
       </Animated.ScrollView>
 
       {/* Fixed top: back and share always reachable; behind them a glass bar with picture and name fades in. */}
@@ -376,8 +378,17 @@ const styles = StyleSheet.create({
   sounds: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: space.xs },
   sound: { color: colors.text, fontSize: 12, fontWeight: '600', backgroundColor: '#ffffff14', borderRadius: 13, overflow: 'hidden', paddingHorizontal: 11, paddingVertical: 5 },
   kindDot: { width: 3, height: 3, borderRadius: 1.5, backgroundColor: colors.faint, marginHorizontal: 3 },
-  about: { marginTop: space.xl, padding: space.lg, gap: space.md, borderRadius: radius.lg, overflow: 'hidden', backgroundColor: '#ffffff08', borderWidth: 1, borderColor: colors.accentLine, ...squircle },
-  aboutLabel: { ...type.overline, fontSize: 11, color: colors.pink },
+  about: { marginTop: space.lg, padding: space.lg, gap: space.md, borderRadius: radius.lg, overflow: 'hidden', backgroundColor: '#ffffff08', borderWidth: 1, borderColor: colors.accentLine, ...squircle },
+  aboutPen: { position: 'absolute', top: space.md, right: space.md },
+  penSpace: { paddingRight: 40 },
+  tabs: { flexDirection: 'row', marginTop: space.xl, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.separator },
+  tab: { flex: 1, minHeight: 46, alignItems: 'center', justifyContent: 'center', borderBottomWidth: 2, borderBottomColor: 'transparent' },
+  tabActive: { borderBottomColor: colors.pink },
+  tabText: { ...type.label, fontSize: 15, color: colors.faint },
+  tabTextActive: { color: colors.text },
+  posts: { paddingTop: 2, gap: space.md },
+  manage: { marginHorizontal: gutter, marginTop: space.md },
+  manageText: { color: colors.text },
   mottoRow: { flexDirection: 'row', gap: space.sm },
   quote: { fontSize: 44, lineHeight: 44, fontWeight: '800', color: colors.pink, marginTop: -4, textShadowColor: '#ff4ab8aa', textShadowRadius: 12 },
   motto: { flex: 1, fontSize: 21, lineHeight: 27, fontWeight: '700', letterSpacing: -0.3, color: colors.text },

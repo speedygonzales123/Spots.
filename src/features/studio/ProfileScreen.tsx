@@ -31,8 +31,8 @@ export function profileChecklist(organizer: Pick<MyOrganizer, 'avatarUrl' | 'cov
 
 /**
  * Tab „Profil“ (docs/STUDIO-UMBAU-PLAN.md): **die Veranstalterseite, wie Gäste sie sehen** (OrganizerProfileView der Besucher-App).
- * Titelbild, Profilbild (Logo), Name und „Über uns“ lassen sich antippen und ändern. Events öffnen die Eventseite im Studio.
- * „Beiträge“ öffnet die eigenen Beiträge (neu, zurückziehen, löschen). Unter „Vergangene Events“ steht der Bereich
+ * Titelbild, Profilbild (Logo), Name und der Text über euch lassen sich antippen und ändern. Events öffnen die Eventseite im Studio.
+ * In der Ansicht „Beiträge“ öffnet „Beiträge verwalten“ die eigenen Beiträge (neu, zurückziehen, löschen). Unter „Vergangene Events“ steht der Bereich
  * „Story in Entdecken“ (Wunsch Noyan), ganz unten nur, was dem Profil noch fehlt.
  * Zahnrad oben rechts → Einstellungen (Team, Ansprechperson, Konto). Nach unten ziehen lädt neu.
  */

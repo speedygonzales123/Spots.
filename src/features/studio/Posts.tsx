@@ -14,7 +14,7 @@ type Stage = 'list' | 'new';
 
 /**
  * Beiträge des Veranstalters (SQL 15, 19, 39): Text mit bis zu zehn Bildern, wie im Feed auf der Veranstalterseite.
- * Öffnet sich über „Beiträge“ im Profil. Ein Sheet mit drei Ansichten: alle Beiträge, ein neuer Beitrag, ein Beitrag
+ * Öffnet sich im Profil über „Beiträge verwalten“. Ein Sheet mit drei Ansichten: alle Beiträge, ein neuer Beitrag, ein Beitrag
  * mit „Zurückziehen“ / „Wieder zeigen“ und „Löschen“ (mit Rückfrage). Zurückgezogene Beiträge sieht nur der Veranstalter.
  */
 export function PostsSheet({ visible, organizer, posts, onClose }: { visible: boolean; organizer: MyOrganizer; posts: ReturnType<typeof usePosts>; onClose: () => void }) {
