@@ -14,7 +14,7 @@ Entscheidungen vom 30.12.2026 (Noyan): App-Ansichten genau nachbauen und antippb
 - [x] Zwei Symbolfotos (Unsplash-Lizenz) statt gezeichneter Flyer, in sechs Ausschnitten.
 - [x] Bedienbares Handy im Hero (`DemoApp.astro`): Pin antippen, Event öffnen, merken, Tabs Radar/Entdecken/Gemerkt, Tage filtern. Bis zum ersten Tipp zeigt es reihum die Vorschauen.
 - [x] Startseite neu: Hero mit kreisendem Radar und Handy, das sich zur Maus neigt; vier Feature-Karten (auf dem Handy zum Wischen); Block „Für Veranstalter“ mit den sechs Schritten; FAQ dunkel; Abschluss „Heute schon was vor?“.
-- [x] Veranstalter-Übersicht: Im Hero steht statt des Radars die Studio-Ansicht (`screens/StudioScreen.astro`, nachgebaut nach dem Tab „Events“ im Studio, Umschalter „Weitere / Vergangen“ bedienbar).
+- [x] Veranstalter-Übersicht: Im Hero steht statt des Radars ein bedienbares Studio-Handy (`StudioApp.astro`, nachgebaut nach `src/features/studio`): Tabs Events, Zahlen, Profil, Eventseite mit Stiften, über das Plus „Neues Event“ ausfüllen und veröffentlichen.
 - [x] `npm run check` (0 Fehler), `npm run build` (11 Seiten), Screenshots in 390 und 1440 px neu erzeugt.
 
 Geprüft im Browser: Bedienung des Handys per Klick, Startseite in 375 und 1024 px ohne seitliches Scrollen (Handy: 7,1 Bildschirme lang), vier Veranstalter-Seiten per Sichtprüfung.

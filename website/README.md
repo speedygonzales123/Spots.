@@ -52,6 +52,7 @@ Für die lokale Entwicklung zeigt `website/.env.development.local` (nicht im Git
 - **Texte:** direkt in `src/pages/index.astro` und `src/pages/veranstalter/`.
 - **App-Ansichten:** in HTML/CSS nach der echten App nachgebaut (`src/components/screens/`, Karte in `src/components/CityMap.astro`, Styles in `src/styles/mock.css`). Wenn sich die App ändert, hier anpassen.
 - **Bedienbares Handy der Startseite:** `src/components/DemoApp.astro` (Pin antippen, Event öffnen, merken, Tabs, Tage filtern).
+- **Bedienbares Studio-Handy der Veranstalter-Übersicht:** `src/components/StudioApp.astro` (Tabs, Eventseite, neues Event über das Plus).
 - **Beispiel-Events** (frei erfunden): `src/config/demo.ts`.
 - **Fotos:** nur `src/assets/photos/club.jpg` und `nightlife.jpg` (Unsplash-Lizenz, Quellen in `assets/events/README.md`). Keine anderen Fotos ohne geklärte Rechte einsetzen.
 - **Design-Tokens:** `src/styles/global.css` (Farben, Abstände, Schrift).

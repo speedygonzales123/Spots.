@@ -2,11 +2,10 @@
 // Übersicht für Veranstalter: der Einstieg in die Reise. Sie zeigt die sechs Stationen in ihrer Reihenfolge,
 // die Details stehen auf den Stationsseiten.
 import OrganizerLayout from '../../layouts/OrganizerLayout.astro';
-import Phone from '../../components/Phone.astro';
 import Icon from '../../components/Icon.astro';
 import Faq from '../../components/Faq.astro';
 import Vignette from '../../components/Vignette.astro';
-import StudioScreen from '../../components/screens/StudioScreen.astro';
+import StudioApp from '../../components/StudioApp.astro';
 import { stations } from '../../config/veranstalter';
 
 const kinds = ['radar', 'story', 'event', 'tickets', 'stats', 'form'] as const;
@@ -49,8 +48,8 @@ const jsonLd = [
         </div>
       </div>
       <div class="o-top__visual o-glow" data-reveal style="--i:2">
-        <Phone interactive label="Beispielansicht von Spots Studio, dem Bereich für Veranstalter in der App: Das Beispiel-Event „Tiefgang“ läuft gerade und ist live in Spots, Gäste haben Shots gepostet. Darunter weitere und vergangene Events zum Umschalten."><StudioScreen interactive /></Phone>
-        <p class="o-cap" aria-hidden="true"><span>Beispielansicht</span><span>Spots Studio</span></p>
+        <StudioApp />
+        <p class="o-cap" aria-hidden="true"><span>Beispielansicht: Spots Studio</span><span class="o-cap__tip">Tippe auf das Plus</span></p>
       </div>
     </div>
   </section>
