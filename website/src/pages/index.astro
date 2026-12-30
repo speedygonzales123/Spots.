@@ -19,7 +19,7 @@ const faq = [
   { q: 'Brauche ich ein Konto?', a: 'Zum Entdecken nicht. Ein Konto brauchst du nur für Live Shots.' },
   { q: 'Was passiert mit meinem Standort?', a: 'Wir nutzen ihn nur, um dir Events in deiner Nähe zu zeigen, und speichern ihn nicht. Du kannst auch einfach deine Stadt auswählen.' },
   { q: 'Was sind Live Shots?', a: 'Fotos von Gästen direkt vom Event. Jeden Shot siehst du genau einmal, nach 24 Stunden ist er für alle weg. Storys kommen dagegen vom Veranstalter und bleiben. Unpassende Shots kannst du melden.' },
-  { q: 'In welchen Städten gibt es Spots?', a: 'Wir starten in Karlsruhe. Konzerte findest du in ganz Deutschland, weitere Städte kommen dazu.' },
+  { q: 'In welchen Städten gibt es Spots?', a: 'Los geht es in Karlsruhe, weitere Städte folgen in Kürze. Konzerte findest du schon jetzt in ganz Deutschland.' },
   { q: 'Woher kommen die Events?', a: 'Direkt von den Veranstaltern und aus geprüften Quellen wie Ticketanbietern.' },
 ];
 
@@ -29,7 +29,7 @@ const jsonLd = [
 ];
 const rays = Array.from({ length: 32 }, (_, i) => ((i * 11.25) * Math.PI) / 180);
 ---
-<Base title="Spots – Dein Radar für die Nacht | Partys, Clubs & Events in Karlsruhe" jsonLd={jsonLd}>
+<Base title="Spots – Dein Radar für die Nacht | Partys, Clubs & Events in deiner Nähe" jsonLd={jsonLd}>
   <!-- Hero: links die Frage, rechts die App zum Ausprobieren -->
   <section class="hero" id="download" data-hero>
     <div class="wrap hero__in">
@@ -39,7 +39,7 @@ const rays = Array.from({ length: 32 }, (_, i) => ((i * 11.25) * Math.PI) / 180)
         <p class="lead" data-reveal style="--i:2">Spots zeigt dir live auf der Karte, was heute Nacht in deiner Nähe läuft. App auf, Abend klar.</p>
         <div class="hero__cta" data-reveal style="--i:3">
           <StoreButtons />
-          <p class="hero__note">Kostenlos · Ohne Konto · Start in Karlsruhe</p>
+          <p class="hero__note">Kostenlos · Ohne Konto · Start in Karlsruhe, weitere Städte folgen</p>
         </div>
       </div>
       <div class="hero__visual" data-reveal style="--i:2">
@@ -184,7 +184,7 @@ const rays = Array.from({ length: 32 }, (_, i) => ((i * 11.25) * Math.PI) / 180)
       <h2 class="display end__title" data-reveal><span>Heute schon</span><span class="accent">was vor?</span></h2>
       <div class="end__cta" data-reveal style="--i:1">
         <StoreButtons />
-        <p class="hero__note">Kostenlos · Ohne Konto · Start in Karlsruhe</p>
+        <p class="hero__note">Kostenlos · Ohne Konto</p>
       </div>
     </div>
   </section>

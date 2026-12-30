@@ -26,7 +26,7 @@ const faq = [
   { q: 'Wie lange dauert es, bis ich loslegen kann?', a: 'Wir melden uns innerhalb von zwei Werktagen. Danach registrierst du deinen Club in der App und wir schalten ihn frei.' },
   { q: 'Brauche ich technisches Wissen?', a: 'Nein. Wenn du einen Instagram-Post absetzen kannst, kannst du auch ein Event in Spots anlegen.' },
   { q: 'Kann ich mehrere Clubs mit einem Konto verwalten?', a: 'Im Moment gehört zu jedem Konto ein Club.' },
-  { q: 'Ich veranstalte nicht in Karlsruhe. Lohnt sich die Anfrage?', a: 'Ja. Wir starten in Karlsruhe und wachsen Stadt für Stadt. Schreib uns, wo du veranstaltest.' },
+  { q: 'Ich veranstalte nicht in Karlsruhe. Lohnt sich die Anfrage?', a: 'Ja. Los geht es in Karlsruhe, weitere Städte folgen in Kürze. Schreib uns, wo du veranstaltest.' },
 ];
 const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
@@ -34,7 +34,7 @@ const jsonLd = [
 ---
 <OrganizerLayout
   title="Partner werden – Spots für Veranstalter"
-  description="Werde Partner von Spots: Vier Angaben reichen, wir melden uns innerhalb von zwei Werktagen. Kostenlos, ohne Abo und ohne Vertrag. Start in Karlsruhe."
+  description="Werde Partner von Spots: Vier Angaben reichen, wir melden uns innerhalb von zwei Werktagen. Kostenlos, ohne Abo und ohne Vertrag. Start in Karlsruhe, weitere Städte folgen."
   jsonLd={jsonLd}
   step={6}
 >
