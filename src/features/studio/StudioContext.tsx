@@ -9,6 +9,9 @@ type StudioState = {
   /** Lädt gerade (erstes Laden oder nach `reload`). */
   loading: boolean;
   reload: () => void;
+  /** Gewähltes Event im Tab „Zahlen“ und auf seinen Unterseiten. null = Vorauswahl, 'all' = alle Events. */
+  numbersEvent: string | null;
+  setNumbersEvent: (id: string) => void;
 };
 const StudioContext = createContext<StudioState | null>(null);
 
@@ -17,6 +20,7 @@ export function StudioProvider({ userId, children }: PropsWithChildren<{ userId:
   const [organizer, setOrganizer] = useState<MyOrganizer | null | undefined>(undefined);
   const [events, setEvents] = useState<OrganizerEvent[]>([]);
   const [error, setError] = useState<string | null>(null);
+  const [numbersEvent, setNumbersEvent] = useState<string | null>(null);
   const [revision, setRevision] = useState(0);
   // Welche Runde fertig geladen ist: solange sie nicht zur aktuellen passt, lädt das Studio.
   const [loaded, setLoaded] = useState(-1);
@@ -35,7 +39,7 @@ export function StudioProvider({ userId, children }: PropsWithChildren<{ userId:
     return () => { active = false; };
   }, [userId, revision]);
 
-  return <StudioContext.Provider value={{ organizer, events, error, loading: loaded !== revision, reload }}>{children}</StudioContext.Provider>;
+  return <StudioContext.Provider value={{ organizer, events, error, loading: loaded !== revision, reload, numbersEvent, setNumbersEvent }}>{children}</StudioContext.Provider>;
 }
 
 export function useStudio() {

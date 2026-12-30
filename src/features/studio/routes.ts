@@ -1,5 +1,6 @@
 import { router } from 'expo-router';
 import type { FormPart } from './eventForm';
+import type { Topic } from './numbers';
 
 // Wege im Studio an einer Stelle. Aufbau: docs/STUDIO-UMBAU-PLAN.md, Abschnitt 4.
 
@@ -7,4 +8,6 @@ import type { FormPart } from './eventForm';
 export const openEvent = (id: string, part?: FormPart) => router.push({ pathname: '/studio/event/[id]', params: part ? { id, part } : { id } });
 /** Neues Event: die leere Eventseite, von unten eingeblendet. `from` = ein früheres Event als Vorlage (duplizieren). */
 export const newEvent = (from?: string) => router.push(from ? { pathname: '/studio/new', params: { from } } : '/studio/new');
+/** Unterseite von „Zahlen“, z. B. Einnahmen. */
+export const openNumbers = (topic: Topic) => router.push({ pathname: '/studio/numbers/[topic]', params: { topic } });
 export const goBack = () => router.canGoBack() ? router.back() : router.replace('/studio');

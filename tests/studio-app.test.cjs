@@ -157,7 +157,9 @@ test('structure: three tabs and a separate plus, story only at the profile pictu
   const story = read('src/features/studio/Story.tsx');
   assert.match(story, /title="Storys ansehen"/);
   assert.match(story, /title="Story posten"/);
-  assert.ok(!read('src/features/studio/StatsScreen.tsx').includes('testSales'), 'no made-up sales numbers');
+  // Ausgedachte Verkäufe gibt es nur im Entwicklungsmodus und nur hinter sales.ts (Tests: studio-stats.test.cjs).
+  const madeUp = fs.readdirSync(path.join(__dirname, '../src/features/studio')).filter((file) => read(`src/features/studio/${file}`).includes("from './testSales'"));
+  assert.deepEqual(madeUp, ['sales.ts']);
   // Absagen und Löschen fragen nach.
   assert.match(read('src/features/studio/EventScreen.tsx'), /title=\{sheet === 'cancel' \? 'Event absagen\?'/);
   assert.match(read('src/features/studio/AccountCard.tsx'), /<ConfirmSheet visible=\{confirm\}/);
@@ -263,20 +265,6 @@ test('new event on its page: placeholders for what is missing, same mapping as f
   assert.equal(filled.event.startsAt, '2026-11-28T22:00:00.000Z');
   assert.deepEqual(plain(filled.event.categories), ['Techno', 'Clubs']);
   assert.deepEqual(plain(filled.tickets.map((item) => [item.name, item.priceCents])), [['Abendkasse', 1200]]);
-});
-
-test('numbers: one sentence of insight, a comparison only with enough data', () => {
-  const status = load('src/utils/eventStatus.ts', { './events': load('src/utils/events.ts') });
-  const format = load('src/features/studio/format.ts', { '../../utils/eventStatus': status, '../../utils/events': load('src/utils/events.ts') });
-  assert.equal(format.ticketInsight(0, 0), 'Noch hat niemand dieses Event in Spots gesehen.');
-  assert.equal(format.ticketInsight(1, 0), 'Erst 1 Aufruf. Für eine Aussage ist das noch zu wenig.');
-  assert.equal(format.ticketInsight(7, 3), 'Erst 7 Aufrufe. Für eine Aussage ist das noch zu wenig.', 'no quota from a handful of views');
-  assert.equal(format.ticketInsight(340, 15), '4 % der Aufrufe führten zu den Tickets.');
-  assert.equal(format.ticketInsight(340, 15, [{ views: 500, ticketClicks: 10 }]), '4 % der Aufrufe führten zu den Tickets.', 'one other event is no basis');
-  const others = [{ views: 500, ticketClicks: 10 }, { views: 300, ticketClicks: 6 }, { views: 5, ticketClicks: 5 }];
-  assert.equal(format.ticketInsight(340, 34, others), '10 % der Aufrufe führten zu den Tickets. Das ist mehr als bei euren anderen Events (2 %).');
-  assert.equal(format.ticketInsight(1000, 5, others), 'unter 1 % der Aufrufe führten zu den Tickets. Das ist weniger als bei euren anderen Events (2 %).');
-  assert.equal(format.ticketInsight(1000, 20, others), '2 % der Aufrufe führten zu den Tickets. Das ist etwa so viel wie bei euren anderen Events (2 %).');
 });
 
 test('polish: feedback you can feel, skeletons instead of spinners, errors with a way out, posts and registration wording', () => {

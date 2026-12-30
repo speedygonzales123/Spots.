@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { onSnapsChanged } from '../../services/content';
 import type { OrganizerStoryItem } from '../../services/organizerStories';
-import { fetchEventShots, fetchEventStats, fetchMyPosts, fetchMyStoryItems, fetchTickets, type EventStats, type StudioPost, type StudioShot, type StudioTicket } from '../organizer/organizerApi';
+import { fetchEventShots, fetchEventStats, fetchEventStatsDaily, fetchMyPosts, fetchMyStoryItems, fetchTickets, type EventStats, type EventStatsDay, type StudioPost, type StudioShot, type StudioTicket } from '../organizer/organizerApi';
+import { HISTORY_DAYS } from './stats';
 import { useStudio } from './StudioContext';
 
 const message = (failure: unknown, fallback: string) => failure instanceof Error ? failure.message : fallback;
@@ -44,14 +45,32 @@ export function useEventImages(eventId: string | null) {
   };
 }
 
+// Zuletzt geladene Zahlen pro Veranstalter: So stehen sie auf den Unterseiten von „Zahlen“ sofort da und werden dann aufgefrischt.
+const lastStats = new Map<string, EventStats[]>();
+const lastDaily = new Map<string, EventStatsDay[]>();
+
 /** Zahlen aller Events des Veranstalters (SQL 26). null = lädt. */
 export function useEventStats(organizerId: string | null | undefined, refreshKey?: unknown) {
-  const [rows, setRows] = useState<EventStats[] | null>(null);
+  const [rows, setRows] = useState<EventStats[] | null>(() => lastStats.get(organizerId ?? '') ?? null);
   const [error, setError] = useState<string | null>(null);
   useEffect(() => {
     if (!organizerId) return;
     let active = true;
-    fetchEventStats(organizerId).then((data) => { if (active) { setRows(data); setError(null); } },
+    fetchEventStats(organizerId).then((data) => { lastStats.set(organizerId, data); if (active) { setRows(data); setError(null); } },
+      (failure: unknown) => { if (active) setError(message(failure, 'Laden hat nicht geklappt.')); });
+    return () => { active = false; };
+  }, [organizerId, refreshKey]);
+  return { rows, error };
+}
+
+/** Tageswerte des letzten Jahres (SQL 38). null = lädt oder ging nicht (dann steht `error`) – nie Nullen statt eines Fehlers. */
+export function useEventStatsDaily(organizerId: string | null | undefined, refreshKey?: unknown) {
+  const [rows, setRows] = useState<EventStatsDay[] | null>(() => lastDaily.get(organizerId ?? '') ?? null);
+  const [error, setError] = useState<string | null>(null);
+  useEffect(() => {
+    if (!organizerId) return;
+    let active = true;
+    fetchEventStatsDaily(organizerId, HISTORY_DAYS).then((data) => { lastDaily.set(organizerId, data); if (active) { setRows(data); setError(null); } },
       (failure: unknown) => { if (active) setError(message(failure, 'Laden hat nicht geklappt.')); });
     return () => { active = false; };
   }, [organizerId, refreshKey]);

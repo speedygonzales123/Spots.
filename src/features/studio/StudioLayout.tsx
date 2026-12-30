@@ -26,6 +26,8 @@ export default function StudioLayout() {
       <Stack.Screen name="event/[id]" />
       {/* Neues Event: von unten eingeblendet (das ＋ sitzt unten) und ohne Wischen zurück – „Schließen“ fragt nach, bevor Eingaben verloren gehen. */}
       <Stack.Screen name="new" options={{ presentation: 'fullScreenModal', gestureEnabled: false }} />
+      {/* Unterseiten von „Zahlen“: Einnahmen, Tickets, Gäste, Aufrufe, Vergleich. */}
+      <Stack.Screen name="numbers/[topic]" />
       <Stack.Screen name="settings" />
     </Stack>
   </StudioProvider>;
