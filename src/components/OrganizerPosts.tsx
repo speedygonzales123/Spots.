@@ -1,16 +1,18 @@
-import { useState } from 'react';
-import { Image, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions, type ImageSourcePropType } from 'react-native';
+import { useRef, useState, type ComponentRef } from 'react';
+import { Image, Modal, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions, type ImageSourcePropType } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { colors, gutter, space, type } from '../constants/theme';
 import type { PublicOrganizer, PublicOrganizerPost } from '../types/accounts';
 import { OrganizerAvatar } from './GalleryPost';
-import { Icon } from './Icon';
+import { IconButton } from './ui/Button';
 
 export type OrganizerPostItem = { post: PublicOrganizerPost; images: ImageSourcePropType[] };
 
 const postDate = new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', day: 'numeric', month: 'long' });
 /** Instagram posts are 4:5. */
 const POST_RATIO = 5 / 4;
-const PREVIEW = 3;
+const COLUMNS = 3;
+const GRID_GAP = 2;
 
 /**
  * One post like in the Instagram feed, directly on the page: author line, the pictures edge to edge
@@ -51,18 +53,59 @@ function FeedPost({ item, organizer, width }: { item: OrganizerPostItem; organiz
   );
 }
 
-/** The organizer's posts directly on the page, newest first; after three, the rest unfolds on request. */
-export function OrganizerPostList({ items, organizer }: { items: OrganizerPostItem[]; organizer: PublicOrganizer }) {
+/**
+ * The organizer's posts as a grid of small tiles, newest first, like an Instagram profile. A tap opens all posts
+ * large, one below the other, starting at the tapped one; „Zurück“ returns to the grid.
+ */
+export function OrganizerPostGrid({ items, organizer }: { items: OrganizerPostItem[]; organizer: PublicOrganizer }) {
   const { width } = useWindowDimensions();
-  const [all, setAll] = useState(false);
-  const shown = all ? items : items.slice(0, PREVIEW);
+  const [openId, setOpenId] = useState<string | null>(null);
+  const tile = (width - GRID_GAP * (COLUMNS - 1)) / COLUMNS;
+  const size = { width: tile, height: tile * POST_RATIO };
   return (
-    <View style={styles.list}>
-      {shown.map((item) => <FeedPost key={item.post.id} item={item} organizer={organizer} width={width} />)}
-      {items.length > PREVIEW && <Pressable accessibilityRole="button" onPress={() => setAll((value) => !value)} style={({ pressed }) => [styles.more, pressed && styles.pressed]}>
-        <Text style={styles.moreText}>{all ? 'Weniger anzeigen' : 'Alle Beiträge anzeigen'}</Text>
-        <Icon name="down" size={14} color={colors.muted} />
-      </Pressable>}
+    <>
+      <View style={styles.grid}>
+        {items.map(({ post, images }) => (
+          <Pressable key={post.id} accessibilityRole="button" accessibilityLabel={`Beitrag öffnen: ${post.body.slice(0, 60)}`} onPress={() => setOpenId(post.id)}
+            style={({ pressed }) => [styles.tile, size, pressed && styles.pressed]}>
+            {images.length > 0
+              ? <Image source={images[0]} resizeMode="cover" style={size} />
+              : <Text numberOfLines={5} style={styles.tileText}>{post.body}</Text>}
+            {images.length > 1 && <View style={styles.tileCount}><Text style={styles.counterText}>1/{images.length}</Text></View>}
+          </Pressable>
+        ))}
+      </View>
+      <Modal visible={openId !== null} animationType="slide" onRequestClose={() => setOpenId(null)}>
+        {openId !== null && <PostFeed items={items} organizer={organizer} startId={openId} onClose={() => setOpenId(null)} />}
+      </Modal>
+    </>
+  );
+}
+
+function PostFeed({ items, organizer, startId, onClose }: { items: OrganizerPostItem[]; organizer: PublicOrganizer; startId: string; onClose: () => void }) {
+  const { width } = useWindowDimensions();
+  const insets = useSafeAreaInsets();
+  const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
+  // Jump to the tapped post once, as soon as its position is known.
+  const jumped = useRef(false);
+  return (
+    <View style={styles.feed}>
+      <View style={[styles.feedBar, { paddingTop: insets.top + space.sm }]}>
+        <IconButton icon="back" accessibilityLabel="Zurück" onPress={onClose} />
+        <Text accessibilityRole="header" style={styles.feedTitle}>Beiträge</Text>
+        <View style={styles.feedSpace} />
+      </View>
+      <ScrollView ref={scroll} contentContainerStyle={[styles.list, { paddingTop: space.md, paddingBottom: insets.bottom + space.xxl }]}>
+        {items.map((item) => (
+          <View key={item.post.id} onLayout={item.post.id === startId ? ({ nativeEvent }) => {
+            if (jumped.current) return;
+            jumped.current = true;
+            scroll.current?.scrollTo({ y: nativeEvent.layout.y - space.md, animated: false });
+          } : undefined}>
+            <FeedPost item={item} organizer={organizer} width={width} />
+          </View>
+        ))}
+      </ScrollView>
     </View>
   );
 }
@@ -85,7 +128,13 @@ const styles = StyleSheet.create({
   caption: { ...type.callout, lineHeight: 21, color: colors.text },
   captionName: { fontWeight: '700' },
   captionMore: { ...type.callout, color: colors.faint, marginTop: 2 },
-  more: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.xs, height: 44, marginHorizontal: gutter, borderRadius: 22, borderWidth: 1, borderColor: '#ffffff1f' },
-  moreText: { ...type.label, fontSize: 14, color: colors.muted },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: GRID_GAP },
+  tile: { overflow: 'hidden', justifyContent: 'center', backgroundColor: colors.surface },
+  tileText: { ...type.label, fontSize: 13, lineHeight: 18, color: colors.text, textAlign: 'center', paddingHorizontal: space.sm },
+  tileCount: { position: 'absolute', top: space.xs, right: space.xs, paddingHorizontal: 7, height: 20, justifyContent: 'center', borderRadius: 10, backgroundColor: '#0a090cb3' },
+  feed: { flex: 1, backgroundColor: colors.background },
+  feedBar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: space.lg, paddingBottom: space.sm, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.separator },
+  feedTitle: { ...type.headline, color: colors.text },
+  feedSpace: { width: 44, height: 44 },
   pressed: { opacity: 0.85 },
 });
