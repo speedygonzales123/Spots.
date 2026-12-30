@@ -1,0 +1,23 @@
+---
+// Beispielansicht aus Spots Studio: das Team eines Clubs mit Besitzer, Mitglied und einem offenen Einladungscode.
+// Nachgezeichnet nach src/features/studio/TeamCard.tsx. Die Adressen sind erfunden (Endung „.example“).
+---
+<div class="stc" role="img" aria-label="Beispielansicht von Spots Studio: das Team des Kellerclubs. Eine Person ist Besitzer, eine zweite ist Mitglied und lässt sich entfernen. Darunter steht ein Einladungscode, der sieben Tage gültig und einmal nutzbar ist, und der Knopf „Einladungscode erstellen“.">
+  <div aria-hidden="true" style="display:contents">
+    <div class="stc__top"><span class="stc__mark">Studio</span><span class="stc__title">Team</span></div>
+    <p class="stc__muted">Mitglieder bearbeiten Events, Storys und Bilder des Clubs.</p>
+    <div class="stc__row stc__row--two">
+      <div><b>lena@kellerclub.example</b></div>
+      <span class="stc__pill stc__pill--live">Besitzer</span>
+    </div>
+    <div class="stc__row stc__row--two">
+      <div><b>tom@kellerclub.example</b></div>
+      <div class="stc__side"><span class="stc__pill">Mitglied</span><span class="stc__btn stc__btn--danger">Entfernen</span></div>
+    </div>
+    <div class="stc__row stc__row--two">
+      <div><b style="font-variant-numeric:tabular-nums;letter-spacing:0.06em">K7F2-9QD4-M3XB</b><small>Gültig bis 21.06., einmal nutzbar</small></div>
+      <span class="stc__btn">Zurückziehen</span>
+    </div>
+    <div class="stc__btn stc__btn--fill">Einladungscode erstellen</div>
+  </div>
+</div>

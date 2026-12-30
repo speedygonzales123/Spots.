@@ -1,0 +1,50 @@
+---
+// Mini-Ansicht: ein kleiner Ausschnitt aus der App, passend zu einer Station (rein dekorativ, Styles in organizer.css).
+// Alle zeigen das Beispiel-Event „Tiefgang“ im „Kellerclub“.
+interface Props { kind: 'radar' | 'story' | 'event' | 'tickets' | 'stats' | 'form' }
+const { kind } = Astro.props;
+---
+<div class:list={['vg', `vg--${kind}`]} aria-hidden="true">
+  {kind === 'radar' && (
+    <>
+      <span class="vg__me"></span>
+      <span class="vg__pin vg__pin--on" style="left:27%;top:30%"><span class="fly fly--1"></span></span>
+      <span class="vg__pin" style="left:74%;top:60%"><span class="fly fly--2"></span></span>
+      <span class="vg__pin vg__pin--later" style="left:80%;top:24%"><span class="fly fly--4"></span></span>
+      <span class="vg__chip"><i></i>Live · Tiefgang · 0,4 km</span>
+    </>
+  )}
+  {kind === 'story' && (
+    <div class="vg__duo">
+      <div class="vg__shot"><i class="fly fly--4"></i><u></u><span>Story</span></div>
+      <div class="vg__shot vg__shot--beam"><em>24 h</em><span>Live Shot</span></div>
+    </div>
+  )}
+  {kind === 'event' && (
+    <div class="vg__stack">
+      <div class="vg__card"><span class="fly fly--1"></span><div><b>Tiefgang</b><small>Sa., 23:00–05:00</small></div><span class="vg__pill vg__pill--live">Live</span></div>
+      <div class="vg__card vg__card--two"><div><b>Live in Spots</b><small>Sofort sichtbar</small></div><span class="vg__sw"></span></div>
+    </div>
+  )}
+  {kind === 'tickets' && (
+    <div class="vg__stack">
+      <div class="vg__card vg__card--two"><div><b>Abendkasse</b><small>12,00 €</small></div><span class="vg__pill">Kaufen</span></div>
+      <div class="vg__card vg__card--two vg__card--dim"><div><b>Early Bird</b><small>Ausverkauft</small></div></div>
+    </div>
+  )}
+  {kind === 'stats' && (
+    <div class="vg__grid">
+      <div><small>Aufrufe</small><b>1.284</b></div>
+      <div><small>Gemerkt</small><b>212</b></div>
+      <div><small>Ticket-Klicks</small><b>96</b></div>
+      <div><small>Shots</small><b>18</b></div>
+    </div>
+  )}
+  {kind === 'form' && (
+    <div class="vg__stack">
+      <small>Club, Location oder Crew</small>
+      <div class="vg__field">Kellerclub</div>
+      <div class="vg__send">Anfrage senden</div>
+    </div>
+  )}
+</div>

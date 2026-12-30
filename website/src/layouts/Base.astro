@@ -14,9 +14,12 @@ interface Props {
   og?: string;
   noindex?: boolean;
   audience?: 'guest' | 'organizer';
+  /** „light“ = heller Bereich für Veranstalter (siehe .theme-light in global.css). Standard: dunkel. */
+  theme?: 'dark' | 'light';
   jsonLd?: Record<string, unknown>[];
 }
-const { title, description = site.description, og = '/og-start.png', noindex = false, audience = 'guest', jsonLd = [] } = Astro.props;
+const { title, description = site.description, og = '/og-start.png', noindex = false, audience = 'guest', theme = 'dark', jsonLd = [] } = Astro.props;
+const light = theme === 'light';
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogUrl = new URL(og, Astro.site).href;
 ---
@@ -29,8 +32,8 @@ const ogUrl = new URL(og, Astro.site).href;
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex, follow" />}
-    <meta name="theme-color" content="#0a090c" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content={light ? '#f6f2ea' : '#0a090c'} />
+    <meta name="color-scheme" content={light ? 'light' : 'dark'} />
     <meta name="format-detection" content="telephone=no" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
@@ -56,7 +59,7 @@ const ogUrl = new URL(og, Astro.site).href;
     {jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
-  <body>
+  <body class={light ? 'theme-light' : undefined}>
     <a class="skip" href="#inhalt">Zum Inhalt springen</a>
     <Header audience={audience} />
     <main id="inhalt">

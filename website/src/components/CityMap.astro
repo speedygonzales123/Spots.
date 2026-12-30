@@ -1,0 +1,61 @@
+---
+// Dunkle Stadtkarte im Stil der App (dort: OpenStreetMap in Dunkel). Hier gezeichnet statt geladen:
+// eine vereinfachte Fächerstadt mit Schloss, Fächerstraßen, Ring, Fluss und Autobahn. Rein dekorativ.
+const cx = 150;
+const cy = 150;
+const ray = (deg: number, from: number, to: number) => {
+  const a = (deg * Math.PI) / 180;
+  return { x1: cx + Math.cos(a) * from, y1: cy + Math.sin(a) * from, x2: cx + Math.cos(a) * to, y2: cy + Math.sin(a) * to };
+};
+// Neun Fächerstraßen nach Süden (Stadt), die übrigen Strahlen nach Norden sind Waldwege.
+const fan = Array.from({ length: 9 }, (_, i) => ray(50 + i * 10, 26, 118));
+const forest = Array.from({ length: 13 }, (_, i) => ray(190 + i * 13.3, 30, 190));
+const blocksH = [176, 192, 208, 226, 262, 280, 318, 338, 362];
+const blocksV = [34, 58, 82, 104, 196, 220, 246, 270];
+---
+<svg class="citymap" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <rect width="300" height="400" fill="#0b0a0d" />
+  <!-- Wald im Norden, Fluss im Westen -->
+  <path d="M-10 -10H310V118C250 96 190 132 150 150 110 132 60 100 -10 124Z" fill="#0e0d11" />
+  <path d="M-12 40C6 90-6 150 14 214s6 120-6 196h-20V40Z" fill="#070609" />
+  <path d="M-4 40C14 90 2 150 22 214s6 120-6 196" fill="none" stroke="#17161b" stroke-width="2" />
+  <!-- Nebenstraßen -->
+  <g stroke="#17161b" stroke-width="1">
+    {blocksH.map((y) => <path d={`M30 ${y}H296`} />)}
+    {blocksV.map((x) => <path d={`M${x} 168V400`} />)}
+    {forest.map((r) => <line x1={r.x1} y1={r.y1} x2={r.x2} y2={r.y2} />)}
+  </g>
+  <!-- Fächerstraßen und Zirkel -->
+  <g stroke="#201f25" stroke-width="1.5" fill="none">
+    {fan.map((r) => <line x1={r.x1} y1={r.y1} x2={r.x2} y2={r.y2} />)}
+    <path d={`M${cx - 26} ${cy}A26 26 0 0 0 ${cx + 26} ${cy}`} />
+    <path d={`M${cx - 62} ${cy + 8}A63 63 0 0 0 ${cx + 62} ${cy + 8}`} />
+  </g>
+  <circle cx={cx} cy={cy} r="7" fill="#131217" stroke="#24232a" stroke-width="1.4" />
+  <!-- Hauptstraßen -->
+  <g stroke="#26252c" fill="none" stroke-linecap="round">
+    <path d="M18 244C70 236 120 250 150 248s92-12 150-4" stroke-width="3.4" />
+    <path d="M24 200C80 196 220 200 300 190" stroke-width="2.4" />
+    <path d="M60 400C66 330 52 280 70 240S110 190 116 150 92 70 96-6" stroke-width="2.8" />
+    <path d="M150 268C154 310 140 350 150 400" stroke-width="2.4" />
+    <path d="M214 196C220 240 204 290 222 340S250 380 252 400" stroke-width="2.2" />
+    <path d="M150 150C196 132 246 128 300 96" stroke-width="2.2" />
+    <path d="M18 300C80 318 190 300 300 328" stroke-width="2.6" />
+  </g>
+  <!-- Autobahn -->
+  <path d="M262 -6C250 70 284 150 268 230S230 340 244 406" fill="none" stroke="#2b2a31" stroke-width="4.6" stroke-linecap="round" />
+  <path d="M262 -6C250 70 284 150 268 230S230 340 244 406" fill="none" stroke="#0b0a0d" stroke-width="0.9" />
+  <!-- Beschriftung -->
+  <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" fill="#6c6975" font-weight="600">
+    <text x="150" y="216" font-size="12.5" text-anchor="middle" fill="#8a8794">Karlsruhe</text>
+    <text x="236" y="182" font-size="8.5" text-anchor="middle">Durlach</text>
+    <text x="150" y="372" font-size="8.5" text-anchor="middle">Ettlingen</text>
+    <text x="44" y="150" font-size="7.5" text-anchor="middle" fill="#56535e">Knielingen</text>
+    <text x="196" y="72" font-size="7.5" text-anchor="middle" fill="#56535e">Hardtwald</text>
+  </g>
+  <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="6.5" font-weight="700" text-anchor="middle" fill="#77747f">
+    <g><rect x="78" y="86" width="24" height="12" rx="3" fill="#141317" stroke="#2a2930" /><text x="90" y="94.6">B 36</text></g>
+    <g><rect x="252" y="118" width="20" height="12" rx="3" fill="#141317" stroke="#2a2930" /><text x="262" y="126.6">A 5</text></g>
+    <g><rect x="94" y="304" width="26" height="12" rx="3" fill="#141317" stroke="#2a2930" /><text x="107" y="312.6">L 605</text></g>
+  </g>
+</svg>

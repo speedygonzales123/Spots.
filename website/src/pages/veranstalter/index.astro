@@ -1,0 +1,128 @@
+---
+// Übersicht für Veranstalter: der Einstieg in die Reise. Sie zeigt die sechs Stationen in ihrer Reihenfolge,
+// die Details stehen auf den Stationsseiten.
+import OrganizerLayout from '../../layouts/OrganizerLayout.astro';
+import Icon from '../../components/Icon.astro';
+import Faq from '../../components/Faq.astro';
+import Vignette from '../../components/Vignette.astro';
+import StudioApp from '../../components/StudioApp.astro';
+import { stations } from '../../config/veranstalter';
+
+const kinds = ['radar', 'story', 'event', 'tickets', 'stats', 'form'] as const;
+
+const audiences = [
+  { title: 'Clubs', text: 'Jede Clubnacht steht als eigenes Event auf der Karte.' },
+  { title: 'Bars', text: 'Geht auch ohne Tickets. Dann führt der Knopf am Event zur Route.' },
+  { title: 'Kollektive', text: 'Heute hier, nächste Woche woanders. Jedes Event hat seine eigene Adresse.' },
+  { title: 'Konzerte', text: 'Kategorie „Konzert“ wählen, Ticket-Link dazu, fertig.' },
+];
+
+const faq = [
+  { q: 'Was kostet mich Spots?', a: 'Nichts. Profil, Events, Storys und Zahlen sind kostenlos. Es gibt kein Abo und keine Vertragslaufzeit.' },
+  { q: 'Verkauft Spots meine Tickets?', a: 'Beides geht. Du verlinkst deinen eigenen Shop oder verkaufst Tickets direkt in Spots.' },
+  { q: 'Wie schnell ist mein Event online?', a: 'Nach der Freischaltung sofort. Du stellst den Schalter „Live in Spots“ an, und dein Event steht auf dem Radar und in Entdecken.' },
+  { q: 'Mein Club steht schon in Spots. Woher kommt das?', a: 'Spots zeigt auch Events aus öffentlichen Quellen, zum Beispiel von Ticketanbietern. Schreib uns, dann klären wir, wie deine eigenen Events dazukommen.' },
+  { q: 'Gibt es Spots nur in Karlsruhe?', a: 'Nein. Los geht es in Karlsruhe, weitere Städte folgen in Kürze. Du veranstaltest woanders? Schreib uns, dann bist du von Anfang an dabei.' },
+];
+
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+<OrganizerLayout
+  title="Spots für Veranstalter – Dein Event auf dem Radar der Nacht"
+  description="Spots zeigt dein Event den Leuten, die heute Abend rausgehen: auf dem Live-Radar, in Entdecken und mit Storys. Kostenlos für Clubs, Bars und Kollektive. Start in Karlsruhe, weitere Städte folgen."
+  jsonLd={jsonLd}
+  band
+>
+  <!-- Hero: Der Text spricht vom Gast, der heute Nacht sucht. Das Bild zeigt, womit Veranstalter arbeiten: Spots Studio. -->
+  <section class="o-top">
+    <div class="wrap o-top__in">
+      <div class="o-top__copy">
+        <p class="o-kicker" data-reveal>Für Clubs, Bars und Kollektive</p>
+        <h1 class="o-h1" data-reveal style="--i:1">Heute Nacht sucht jemand <em>deine Party.</em></h1>
+        <p class="o-lead" data-reveal style="--i:2">Spots ist die Karte für Leute, die jetzt losgehen. Läuft dein Event, bist du drauf. Das kostet dich nichts.</p>
+        <div class="o-cta" data-reveal style="--i:3">
+          <a class="o-btn" href="/veranstalter/partner-werden/">Partner werden <Icon name="arrow" /></a>
+          <a class="o-link" href="#ablauf">Erst mal ansehen</a>
+        </div>
+      </div>
+      <div class="o-top__visual o-glow" data-reveal style="--i:2">
+        <StudioApp />
+        <p class="o-cap" aria-hidden="true"><span>Beispielansicht: Spots Studio</span><span class="o-cap__tip">Tippe auf das Plus</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Die Reise: sechs Stationen in fester Reihenfolge -->
+  <section class="o-sec o-dark on-ink" id="ablauf">
+    <div class="wrap">
+      <div class="o-head">
+        <p class="o-kicker" data-reveal>Der Ablauf</p>
+        <h2 class="o-h2" data-reveal style="--i:1">Eine Nacht mit Spots. Sechs Schritte.</h2>
+        <p class="o-lead" data-reveal style="--i:2">Wir zeigen dir alles an einem Beispiel: der Clubnacht „Tiefgang“ im Kellerclub. Von der Karte am Samstagabend bis zu den Zahlen am Sonntag.</p>
+      </div>
+      <ol class="o-path" data-reveal>
+        {stations.map((s, i) => (
+          <li>
+            <a class="o-path__item" href={s.href}>
+              <Vignette kind={kinds[i]} />
+              <div class="o-path__txt">
+                <div class="o-path__head"><span class="o-path__num">{i + 1}</span><h3 class="o-h3">{s.label}</h3></div>
+                <p>{s.teaser}</p>
+                <span class="o-path__more">Ansehen <Icon name="arrow" /></span>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ol>
+      <p class="o-path__hint">Wische durch die sechs Schritte.</p>
+    </div>
+  </section>
+
+  <!-- Drei Zahlen aus dem Produkt (keine Leistungszahlen) -->
+  <section class="o-sec">
+    <div class="wrap">
+      <div class="o-head">
+        <p class="o-kicker" data-reveal>Kurz in Zahlen</p>
+        <h2 class="o-h2" data-reveal style="--i:1">Drei Zahlen, die du kennen solltest.</h2>
+      </div>
+      <ul class="o-nums">
+        <li data-reveal><b>0 €</b><strong>Kosten</strong><span>Profil, Events und Zahlen kosten nichts. Es gibt kein Abo.</span></li>
+        <li data-reveal style="--i:1"><b>10 km</b><strong>Umkreis</strong><span>So weit reicht der Radar zum Start. Gäste können den Kreis verstellen.</span></li>
+        <li data-reveal style="--i:2"><b>24 h</b><strong>Live Shots</strong><span>So lange bleibt ein Shot von deinem Floor. Danach ist er weg.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Für wen -->
+  <section class="o-sec o-sec--line">
+    <div class="wrap">
+      <div class="o-head">
+        <p class="o-kicker" data-reveal>Für wen</p>
+        <h2 class="o-h2" data-reveal style="--i:1">Für alle, die Nächte machen.</h2>
+      </div>
+      <ul class="o-who">
+        {audiences.map((a, i) => (
+          <li data-reveal style={`--i:${i}`}><h3 class="o-h3">{a.title}</h3><p>{a.text}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="o-sec o-sec--line" id="faq">
+    <div class="wrap os-faq">
+      <div class="o-head">
+        <p class="o-kicker" data-reveal>Fragen von Veranstaltern</p>
+        <h2 class="o-h2" data-reveal style="--i:1">Gut zu wissen.</h2>
+        <p class="o-text" data-reveal style="--i:2">Deine Frage fehlt? <a class="o-inline" href="/veranstalter/partner-werden/">Schreib uns</a>, wir antworten persönlich.</p>
+      </div>
+      <Faq items={faq} group="fragen" />
+    </div>
+  </section>
+</OrganizerLayout>
+
+<style>
+  .o-inline { font-weight: 700; text-decoration: underline; text-decoration-color: var(--magenta); text-underline-offset: 3px; color: var(--text); }
+</style>

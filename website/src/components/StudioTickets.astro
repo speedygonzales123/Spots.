@@ -1,0 +1,23 @@
+---
+// Beispielansicht aus Spots Studio: Ticketarten eines Events mit Preis, Link und dem Schalter „Ausverkauft“.
+// Nachgezeichnet nach src/features/studio/TicketsCard.tsx. Verkauft wird über den Link oder an der Abendkasse, nicht über Spots.
+---
+<div class="stc" role="img" aria-label="Beispielansicht von Spots Studio: Ticketarten des Events „Tiefgang“. Vorverkauf für 10 Euro mit Link zum Ticketshop, Early Bird für 8 Euro ist als ausverkauft markiert, Abendkasse für 12 Euro ohne Link. Darunter Felder für eine neue Ticketart und der Knopf „Ticket hinzufügen“.">
+  <div aria-hidden="true" style="display:contents">
+    <div class="stc__top"><span class="stc__mark">Studio</span><span class="stc__title">Ticketarten</span></div>
+    <p class="stc__muted">Preise für die Eventseite. Der Verkauf läuft über euren Link oder an der Abendkasse.</p>
+    <div class="stc__row stc__row--two">
+      <div><b>Vorverkauf · 10,00 €</b><small>kellerclub.de/tickets</small></div>
+      <div class="stc__side"><span class="stc__muted">Ausverkauft</span><span class="stc__sw stc__sw--off"></span></div>
+    </div>
+    <div class="stc__row stc__row--two">
+      <div><b>Early Bird · 8,00 €</b><small>kellerclub.de/tickets</small></div>
+      <div class="stc__side"><span class="stc__muted">Ausverkauft</span><span class="stc__sw"></span></div>
+    </div>
+    <div class="stc__row stc__row--two">
+      <div><b>Abendkasse · 12,00 €</b><small>Ohne Link</small></div>
+      <div class="stc__side"><span class="stc__muted">Ausverkauft</span><span class="stc__sw stc__sw--off"></span></div>
+    </div>
+    <div class="stc__btn stc__btn--fill">Ticket hinzufügen</div>
+  </div>
+</div>

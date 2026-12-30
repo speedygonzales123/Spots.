@@ -9,7 +9,7 @@ const ph = (value: string, label: string) => value || `[TODO: ${label}]`;
     <div class="wrap prose">
       <p class="eyebrow">Rechtliches</p>
       <h1 class="h2 legal-title">Impressum</h1>
-      <p class="legal-note">Entwurf – vor Veröffentlichung von einer Fachperson prüfen lassen. Platzhalter sind <span class="ph">[TODO: …]</span> markiert.</p>
+      <p class="legal-note">Entwurf – noch nicht von einer Fachperson geprüft.</p>
 
       <h2>Angaben gemäß § 5 DDG</h2>
       <p>
@@ -26,17 +26,21 @@ const ph = (value: string, label: string) => value || `[TODO: ${label}]`;
         Telefon: <span class:list={{ ph: !l.phone }}>{ph(l.phone, 'Telefon')}</span>
       </p>
 
-      <h2>Register und Umsatzsteuer</h2>
-      <p>
-        <span class:list={{ ph: !l.register }}>{ph(l.register, 'Registergericht und -nummer, falls vorhanden – sonst Absatz entfernen')}</span><br />
-        Umsatzsteuer-ID nach § 27a UStG: <span class:list={{ ph: !l.vatId }}>{ph(l.vatId, 'USt-IdNr., falls vorhanden – sonst Zeile entfernen')}</span>
-      </p>
+      {(l.register || l.vatId) && (
+        <>
+          <h2>Register und Umsatzsteuer</h2>
+          <p>
+            {l.register && <>{l.register}<br /></>}
+            {l.vatId && <>Umsatzsteuer-ID nach § 27a UStG: {l.vatId}</>}
+          </p>
+        </>
+      )}
 
       <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
       <p><span class:list={{ ph: !l.responsible }}>{ph(l.responsible, 'Name und Anschrift der verantwortlichen Person')}</span></p>
 
       <h2>Verbraucherstreitbeilegung</h2>
-      <p>Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen. <span class="ph">[TODO: Prüfen, ob dieser Hinweis nach § 36 VSBG nötig ist.]</span></p>
+      <p>Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
 
       <h2>Haftung für Inhalte und Links</h2>
       <p>Wir erstellen die Inhalte dieser Website mit Sorgfalt. Für Angaben zu Veranstaltungen, die von Veranstaltern oder aus externen Quellen stammen, übernehmen wir keine Gewähr. Diese Website enthält Links zu externen Websites, auf deren Inhalte wir keinen Einfluss haben; für diese Inhalte ist der jeweilige Anbieter verantwortlich. Werden uns Rechtsverletzungen bekannt, entfernen wir entsprechende Inhalte oder Links umgehend.</p>

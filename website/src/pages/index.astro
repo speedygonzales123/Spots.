@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Phone from '../components/Phone.astro';
+import DemoApp from '../components/DemoApp.astro';
 import Icon from '../components/Icon.astro';
 import Faq from '../components/Faq.astro';
 import StoreButtons from '../components/StoreButtons.astro';
@@ -9,24 +10,17 @@ import ExploreScreen from '../components/screens/ExploreScreen.astro';
 import EventScreen from '../components/screens/EventScreen.astro';
 import SnapScreen from '../components/screens/SnapScreen.astro';
 import { site } from '../config/site';
+import { stations } from '../config/veranstalter';
 
 const genres = ['Techno', 'House', 'Hip-Hop', 'Konzerte', 'Clubnächte', 'Open Air', 'Drum & Bass', 'Studi-Partys', 'Festivals', 'Afterhour'];
-
-const steps = [
-  { title: 'Aufmachen', text: 'Der Radar zeigt dir sofort, was gerade läuft.' },
-  { title: 'Reinschauen', text: 'Musik, Uhrzeit, Eintritt. Live Shots zeigen, wie voll es ist.' },
-  { title: 'Losgehen', text: 'Ticket sichern, Route starten. Der Rest ist euer Abend.' },
-];
 
 const faq = [
   { q: 'Was kostet Spots?', a: 'Nichts. Spots ist für dich kostenlos, ohne Abo.' },
   { q: 'Brauche ich ein Konto?', a: 'Zum Entdecken nicht. Ein Konto brauchst du nur für Live Shots.' },
   { q: 'Was passiert mit meinem Standort?', a: 'Wir nutzen ihn nur, um dir Events in deiner Nähe zu zeigen, und speichern ihn nicht. Du kannst auch einfach deine Stadt auswählen.' },
-  { q: 'Was sind Live Shots?', a: 'Fotos von Gästen direkt vom Event. Jeden Shot siehst du genau einmal, nach 24 Stunden ist er für alle weg. Unpassende Shots kannst du melden.' },
-  { q: 'Was ist der Unterschied zwischen Shots und Storys?', a: 'Storys kommen vom Veranstalter und bleiben. Shots kommen von Gästen, und jeden siehst du nur einmal.' },
-  { q: 'In welchen Städten gibt es Spots?', a: 'Wir starten in Karlsruhe. Konzerte findest du in ganz Deutschland, weitere Städte kommen dazu.' },
+  { q: 'Was sind Live Shots?', a: 'Fotos von Gästen direkt vom Event. Jeden Shot siehst du genau einmal, nach 24 Stunden ist er für alle weg. Storys kommen dagegen vom Veranstalter und bleiben. Unpassende Shots kannst du melden.' },
+  { q: 'In welchen Städten gibt es Spots?', a: 'Los geht es in Karlsruhe, weitere Städte folgen in Kürze. Konzerte findest du schon jetzt in ganz Deutschland.' },
   { q: 'Woher kommen die Events?', a: 'Direkt von den Veranstaltern und aus geprüften Quellen wie Ticketanbietern.' },
-  { q: 'Gibt es Spots für iPhone und Android?', a: 'Ja, für beide.' },
 ];
 
 const jsonLd = [
@@ -35,9 +29,9 @@ const jsonLd = [
 ];
 const rays = Array.from({ length: 32 }, (_, i) => ((i * 11.25) * Math.PI) / 180);
 ---
-<Base title="Spots – Dein Radar für die Nacht | Partys, Clubs & Events in Karlsruhe" jsonLd={jsonLd}>
-  <!-- Hero -->
-  <section class="hero" id="download">
+<Base title="Spots – Dein Radar für die Nacht | Partys, Clubs & Events in deiner Nähe" jsonLd={jsonLd}>
+  <!-- Hero: links die Frage, rechts die App zum Ausprobieren -->
+  <section class="hero" id="download" data-hero>
     <div class="wrap hero__in">
       <div class="hero__copy">
         <p class="eyebrow eyebrow--live" data-reveal>Live-Radar für die Nacht</p>
@@ -45,18 +39,21 @@ const rays = Array.from({ length: 32 }, (_, i) => ((i * 11.25) * Math.PI) / 180)
         <p class="lead" data-reveal style="--i:2">Spots zeigt dir live auf der Karte, was heute Nacht in deiner Nähe läuft. App auf, Abend klar.</p>
         <div class="hero__cta" data-reveal style="--i:3">
           <StoreButtons />
-          <p class="hero__note">Kostenlos · Ohne Konto startklar · iPhone &amp; Android</p>
+          <p class="hero__note">Kostenlos · Ohne Konto</p>
         </div>
-        <a class="link hero__org" href="/veranstalter/" data-reveal style="--i:4">Du veranstaltest selbst? Hier entlang <Icon name="arrow" /></a>
       </div>
       <div class="hero__visual" data-reveal style="--i:2">
-        <svg class="hero__rings" viewBox="-300 -300 600 600" aria-hidden="true">
-          {rays.map((a) => <line x1={Math.cos(a) * 70} y1={Math.sin(a) * 70} x2={Math.cos(a) * 300} y2={Math.sin(a) * 300} />)}
-          {[70, 130, 190, 250, 299].map((r) => <circle r={r} />)}
-        </svg>
-        <Phone label="Beispielansicht der App: Live-Radar von Karlsruhe mit laufenden Partys als pinke Punkte und einer Liste der Partys von heute.">
-          <RadarScreen />
-        </Phone>
+        <div class="hero__radar" aria-hidden="true">
+          <svg viewBox="-300 -300 600 600">
+            {rays.map((a) => <line x1={Math.cos(a) * 70} y1={Math.sin(a) * 70} x2={Math.cos(a) * 300} y2={Math.sin(a) * 300} />)}
+            {[70, 130, 190, 250, 299].map((r) => <circle r={r} />)}
+          </svg>
+          <i></i>
+        </div>
+        <div class="hero__tilt" data-tilt>
+          <DemoApp />
+        </div>
+        <p class="cap"><span>Beispielansicht</span><span class="cap__tip"><i aria-hidden="true"></i>Tippe auf einen Pin</span></p>
       </div>
     </div>
   </section>
@@ -69,159 +66,190 @@ const rays = Array.from({ length: 32 }, (_, i) => ((i * 11.25) * Math.PI) / 180)
   </div>
 
   <!-- Problem -->
-  <section class="section prob">
+  <section class="section section--tight prob">
     <div class="wrap prob__in">
       <div class="prob__copy">
         <p class="eyebrow" data-reveal>Freitag, 22:47 Uhr</p>
         <h2 class="h2" data-reveal style="--i:1">Der Gruppenchat weiß es auch nicht.</h2>
-        <p class="lead" data-reveal style="--i:2">Stories durchklicken, Club-Seiten checken, Leute anschreiben. Am Ende landet ihr doch wieder da, wo ihr immer landet.</p>
-        <p class="prob__punch" data-reveal style="--i:3">Spots beendet das Rätselraten.</p>
+        <p class="prob__punch" data-reveal style="--i:2">Spots beendet das Rätselraten.</p>
       </div>
       <ul class="chat" aria-label="Beispiel für einen Gruppenchat am Freitagabend">
         <li data-reveal style="--i:1">Was geht heute?</li>
-        <li data-reveal style="--i:2">kp, auf Insta find ich nix</li>
-        <li class="me" data-reveal style="--i:3">Wieder dahin wie immer?</li>
-        <li data-reveal style="--i:4">Da waren wir letzte Woche 🙄</li>
-        <li class="typing" data-reveal style="--i:5" aria-label="Jemand schreibt …"><i></i><i></i><i></i></li>
+        <li data-reveal style="--i:3">kp, auf Insta find ich nix</li>
+        <li class="me" data-reveal style="--i:5">Wieder dahin wie immer?</li>
+        <li data-reveal style="--i:7">Da waren wir letzte Woche 🙄</li>
+        <li class="typing" data-reveal style="--i:9" aria-label="Jemand schreibt …"><i></i><i></i><i></i></li>
       </ul>
     </div>
   </section>
 
-  <!-- So funktioniert's -->
-  <section class="section on-paper how">
+  <!-- Features: vier Karten, jede mit der passenden App-Ansicht -->
+  <section class="section section--line feats" id="features">
     <div class="wrap">
-      <div class="head">
-        <p class="eyebrow" data-reveal>So funktioniert's</p>
-        <h2 class="h2" data-reveal style="--i:1">Drei Schritte<br />zur richtigen Party.</h2>
+      <div class="head head--center">
+        <p class="eyebrow" data-reveal>Das kann Spots</p>
+        <h2 class="h2 h2--sm" data-reveal style="--i:1">Vom Sofa bis zur Tanzfläche.</h2>
       </div>
-      <ol class="how__grid">
-        {steps.map((s, i) => (
-          <li data-reveal style={`--i:${i}`}>
-            <span class="num">0{i + 1}</span>
-            <h3 class="h3">{s.title}</h3>
-            <p>{s.text}</p>
-          </li>
-        ))}
-      </ol>
+      <div class="feats__grid" data-spot>
+        <article class="feat feat--a" data-reveal>
+          <div class="feat__copy">
+            <p class="feat__tag">Radar</p>
+            <h3 class="feat__title">Deine Stadt. Live.</h3>
+            <p>Jede Party ein Pin auf der Karte. Pink heißt: läuft gerade.</p>
+          </div>
+          <div class="feat__phone"><Phone label="Beispielansicht der App: Radar von Karlsruhe mit vier Partys als Pins und geöffneter Vorschau einer laufenden Techno-Party, 400 Meter entfernt."><RadarScreen preview /></Phone></div>
+        </article>
+        <article class="feat feat--b" data-reveal style="--i:1">
+          <div class="feat__copy">
+            <p class="feat__tag">Live Shots</p>
+            <h3 class="feat__title">Einmal gucken. Dann hin.</h3>
+            <p>Fotos direkt von der Tanzfläche. Jeden Shot siehst du genau einmal.</p>
+          </div>
+          <div class="feat__phone"><Phone label="Beispielansicht der App: Live Shot eines Gastes von einer vollen Tanzfläche, vor drei Minuten gepostet, mit dem Hinweis, dass man jeden Shot nur einmal sieht." time="01:12"><SnapScreen /></Phone></div>
+        </article>
+        <article class="feat feat--c" data-reveal style="--i:2">
+          <div class="feat__copy">
+            <p class="feat__tag">Entdecken</p>
+            <h3 class="feat__title">Das Wochenende steht in zwei Minuten.</h3>
+            <p>Such nach Genre, Datum oder Stadt und merk dir, was gut klingt.</p>
+          </div>
+          <div class="feat__phone"><Phone label="Beispielansicht der App: Entdecken mit Suche, Filtern, dem nächsten Event und den Veranstaltern in Karlsruhe." time="17:30"><ExploreScreen /></Phone></div>
+        </article>
+        <article class="feat feat--wide" data-reveal>
+          <div class="feat__copy">
+            <p class="feat__tag">Eventseite</p>
+            <h3 class="feat__title">Ticket sichern. Route starten.</h3>
+            <p>Alles Wichtige auf einer Seite. Darunter die zwei Knöpfe, auf die es ankommt.</p>
+            <ul class="ticks">
+              <li><b>Tickets kaufen</b> mit einem Tipp</li>
+              <li><b>Route starten</b> in Apple Maps oder Google Maps</li>
+              <li>Profil des Veranstalters mit allen Events</li>
+            </ul>
+          </div>
+          <div class="feat__phone feat__phone--acts">
+            <Phone label="Beispielansicht der App: Eventseite einer Techno-Party mit Foto, Veranstalter, Uhrzeit und Musikrichtung. Hervorgehoben sind die Knöpfe „Tickets kaufen“ und „Route starten“."><EventScreen /></Phone>
+            <div class="act act--route" aria-hidden="true">
+              <span class="act__icon"><Icon name="map" /></span>
+              <div><small>Route</small><b>0,4 km · 5 Min. zu Fuß</b></div>
+            </div>
+            <div class="act act--ticket" aria-hidden="true">
+              <span class="act__icon"><Icon name="ticket" /></span>
+              <div><small>Tickets</small><b>Vorverkauf · 10 €</b></div>
+              <span class="act__go">Kaufen</span>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="feats__note">Alle App-Bilder auf dieser Seite sind Beispielansichten mit erfundenen Events.</p>
     </div>
   </section>
 
-  <!-- Kernfeatures -->
-  <section class="section feats" id="features">
+  <!-- Für Veranstalter -->
+  <section class="section section--tight forg">
     <div class="wrap">
-      <div class="head">
-        <p class="eyebrow" data-reveal>Das kann Spots</p>
-        <h2 class="h2" data-reveal style="--i:1">Alles, was du für<br />heute Nacht brauchst.</h2>
+      <div class="forg__box" data-reveal>
+        <div class="forg__copy">
+          <p class="eyebrow">Für Clubs, Bars und Kollektive</p>
+          <h2 class="h2 h2--sm">Du machst die Party?</h2>
+          <p class="lead">Bring dein Event aufs Radar. Wer heute Nacht losgeht, sieht es sofort.</p>
+          <a class="btn btn--paper" href="/veranstalter/">Für Veranstalter<Icon name="arrow" class="arrow" /></a>
+        </div>
+        <ol class="forg__steps">
+          {stations.map((s, i) => (
+            <li><a href={s.href}><b aria-hidden="true">{i + 1}</b><span>{s.label}</span><Icon name="arrow" /></a></li>
+          ))}
+        </ol>
       </div>
-
-      <article class="feat">
-        <div class="feat__copy" data-reveal>
-          <p class="eyebrow">Live-Radar</p>
-          <h3 class="h2 h2--sm">Deine Stadt. Live.</h3>
-          <p class="lead">Jede Party ein Punkt auf der Karte. Pink heißt: läuft gerade.</p>
-          <ul class="ticks">
-            <li>Laufende Partys in Echtzeit</li>
-            <li>Musik, Uhrzeit und Entfernung mit einem Tipp</li>
-            <li>Mit deinem Standort oder in jeder Stadt</li>
-          </ul>
-        </div>
-        <div class="feat__visual" data-reveal style="--i:1">
-          <Phone label="Beispielansicht der App: Radar mit geöffneter Vorschau einer laufenden Techno-Party, 400 Meter entfernt."><RadarScreen preview /></Phone>
-        </div>
-      </article>
-
-      <article class="feat feat--flip">
-        <div class="feat__copy" data-reveal>
-          <p class="eyebrow">Live Shots</p>
-          <h3 class="h2 h2--sm">Einmal gucken. Dann hin.</h3>
-          <p class="lead">Fotos direkt von der Tanzfläche, gepostet von Gästen, während die Party läuft. Jeden Shot siehst du genau einmal.</p>
-          <p class="shotnote"><b>Shots sind keine Storys.</b> Storys kommen vom Veranstalter und bleiben. Ein Shot ist nach einmal Ansehen weg.</p>
-          <ul class="ticks">
-            <li>Nur von Gästen vor Ort</li>
-            <li>Nach 24 Stunden für alle weg</li>
-            <li>Melden mit zwei Tipps</li>
-          </ul>
-        </div>
-        <div class="feat__visual" data-reveal style="--i:1">
-          <Phone label="Beispielansicht der App: Live Shot eines Gastes von einer vollen Tanzfläche, vor drei Minuten gepostet, mit dem Hinweis, dass man jeden Shot nur einmal sieht." time="01:12"><SnapScreen /></Phone>
-        </div>
-      </article>
-
-      <article class="feat">
-        <div class="feat__copy" data-reveal>
-          <p class="eyebrow">Entdecken</p>
-          <h3 class="h2 h2--sm">Das Wochenende steht in zwei Minuten.</h3>
-          <p class="lead">Such nach Genre, Datum oder Stadt und merk dir, was gut klingt. <b>Dazu alle Veranstalter deiner Stadt</b> mit Profil und Storys, auch wenn dort gerade nichts läuft.</p>
-          <ul class="ticks">
-            <li>Filter für Musik, Tag und Entfernung</li>
-            <li>Kalender für die nächsten Wochen</li>
-            <li>Merkliste für später</li>
-          </ul>
-        </div>
-        <div class="feat__visual" data-reveal style="--i:1">
-          <Phone label="Beispielansicht der App: Entdecken mit Suche, Filtern, dem nächsten Event und den Storys der Veranstalter in Karlsruhe." time="17:30"><ExploreScreen /></Phone>
-        </div>
-      </article>
-
-      <article class="feat feat--flip">
-        <div class="feat__copy" data-reveal>
-          <p class="eyebrow">Event-Seite</p>
-          <h3 class="h2 h2--sm">Ticket sichern. Route starten.</h3>
-          <p class="lead">Alles Wichtige auf einer Seite. Darunter die zwei Knöpfe, auf die es ankommt.</p>
-          <ul class="ticks">
-            <li><b>Tickets kaufen</b> mit einem Tipp</li>
-            <li><b>Route starten</b> in Apple Maps oder Google Maps</li>
-            <li>Profil des Veranstalters mit allen Events</li>
-          </ul>
-        </div>
-        <div class="feat__visual feat__visual--acts" data-reveal style="--i:1">
-          <Phone label="Beispielansicht der App: Eventseite einer Techno-Party mit Flyer, Veranstalter, Uhrzeit und Musikrichtung. Hervorgehoben sind die Knöpfe „Tickets kaufen“ und „Route starten“."><EventScreen /></Phone>
-          <div class="act act--route" aria-hidden="true">
-            <span class="act__map"><i></i></span>
-            <div><small>Route</small><b>0,4 km · 5 Min. zu Fuß</b></div>
-            <span class="act__go act__go--icon"><Icon name="route" /></span>
-          </div>
-          <div class="act act--ticket" aria-hidden="true">
-            <span class="act__icon"><Icon name="ticket" /></span>
-            <div><small>Tickets</small><b>Abendkasse · 12 €</b></div>
-            <span class="act__go">Kaufen</span>
-          </div>
-        </div>
-      </article>
     </div>
   </section>
 
   <!-- FAQ -->
-  <section class="section on-paper" id="faq">
+  <section class="section section--line" id="faq">
     <div class="wrap faqs">
       <div class="head">
         <p class="eyebrow" data-reveal>Fragen &amp; Antworten</p>
         <h2 class="h2 h2--sm" data-reveal style="--i:1">Kurz gefragt.</h2>
         <p class="muted" data-reveal style="--i:2">Du veranstaltest selbst? Dann schau in die <a class="inline" href="/veranstalter/#faq">Fragen für Veranstalter</a>.</p>
       </div>
-      <Faq items={faq} />
+      <Faq items={faq} group="fragen" />
+    </div>
+  </section>
+
+  <!-- Abschluss -->
+  <section class="end">
+    <div class="wrap end__in">
+      <svg class="end__rings" viewBox="-300 -300 600 600" aria-hidden="true">
+        {[70, 130, 190, 250, 299].map((r) => <circle r={r} />)}
+      </svg>
+      <h2 class="display end__title" data-reveal><span>Heute schon</span><span class="accent">was vor?</span></h2>
+      <div class="end__cta" data-reveal style="--i:1">
+        <StoreButtons />
+        <p class="hero__note">Kostenlos · Ohne Konto</p>
+      </div>
     </div>
   </section>
 </Base>
 
+<script>
+  // Handy im Hero neigt sich leicht zur Maus (nur mit Maus, nie bei reduzierter Bewegung).
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  const tilt = hero?.querySelector<HTMLElement>('[data-tilt]');
+  if (hero && tilt && !calm && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    hero.addEventListener('pointermove', (event) => {
+      const box = hero.getBoundingClientRect();
+      const x = (event.clientX - box.left) / box.width - 0.5;
+      const y = (event.clientY - box.top) / box.height - 0.5;
+      tilt.style.setProperty('--ry', `${(x * 9).toFixed(2)}deg`);
+      tilt.style.setProperty('--rx', `${(-y * 7).toFixed(2)}deg`);
+    });
+    hero.addEventListener('pointerleave', () => { tilt.style.setProperty('--ry', '0deg'); tilt.style.setProperty('--rx', '0deg'); });
+  }
+  // Feature-Karten: ein Lichtfleck folgt der Maus.
+  document.querySelectorAll<HTMLElement>('[data-spot] .feat').forEach((card) => {
+    card.addEventListener('pointermove', (event) => {
+      const box = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${event.clientX - box.left}px`);
+      card.style.setProperty('--my', `${event.clientY - box.top}px`);
+    });
+  });
+</script>
+
 <style>
   /* Hero */
   .hero { position: relative; overflow: clip; padding-block: clamp(1.5rem, 5vw, 3.5rem) clamp(3.5rem, 8vw, 6rem); }
-  .hero__in { display: grid; gap: clamp(3rem, 8vw, 4rem); align-items: center; }
+  .hero__in { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2.25rem, 8vw, 4rem); align-items: center; }
   .hero__copy { display: grid; gap: 1.5rem; justify-items: start; position: relative; z-index: 2; }
   .display span { display: block; white-space: nowrap; }
   .hero .display { margin-block: 0.25rem 0.4rem; }
   .hero__cta { display: grid; gap: 0.9rem; margin-top: 0.5rem; }
   .hero__note { font-size: 0.875rem; color: var(--text-faint); }
-  .hero__org { font-size: 0.9375rem; }
-  .hero__visual { position: relative; display: grid; place-items: center; --pw: clamp(250px, 74vw, 320px); }
-  .hero__rings { position: absolute; z-index: -1; left: 50%; top: 46%; width: 250%; max-width: none; translate: -50% -50%; fill: none; stroke: rgb(243 238 230 / 0.075); stroke-width: 0.8; -webkit-mask: radial-gradient(circle, #000 30%, transparent 68%); mask: radial-gradient(circle, #000 30%, transparent 68%); }
-  .hero__rings circle { stroke: rgb(226 60 196 / 0.3); }
+  /* Schmale Handys: beide Store-Knöpfe nebeneinander, damit das App-Bild früher zu sehen ist */
+  @media (max-width: 460px) {
+    .hero__copy { gap: 1.2rem; }
+    .hero__cta :global(.stores) { gap: 0.6rem; }
+    .hero__cta :global(.store) { gap: 0.55rem; padding: 0.5rem 0.95rem 0.5rem 0.8rem; font-size: 1.0625rem; white-space: nowrap; }
+  }
+  .hero__visual { position: relative; display: grid; place-items: center; gap: 1.1rem; --pw: clamp(250px, 76vw, 330px); perspective: 1400px; }
+  /* Schmaler als jedes übliche Handy (unter 320 px): Überschrift und Handy schrumpfen mit, statt am Rand abgeschnitten zu werden */
+  @media (max-width: 319px) { .hero .display { font-size: 24.5vw; } .hero__visual { --pw: 78vw; } }
+  .hero__tilt { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.5s var(--ease); will-change: transform; }
+  /* Radar hinter dem Handy: Ringe, Strahlen und ein Zeiger, der langsam kreist */
+  .hero__radar { position: absolute; z-index: -1; left: 50%; top: 46%; width: 250%; aspect-ratio: 1; translate: -50% -50%; -webkit-mask: radial-gradient(circle, #000 30%, rgb(0 0 0 / 0) 68%); mask: radial-gradient(circle, #000 30%, rgb(0 0 0 / 0) 68%); pointer-events: none; }
+  .hero__radar svg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; fill: none; stroke: rgb(243 238 230 / 0.07); stroke-width: 0.8; }
+  .hero__radar circle { stroke: rgb(226 60 196 / 0.3); }
+  .hero__radar i { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, rgb(201 34 171 / 0) 0deg 290deg, rgb(226 60 196 / 0.3) 360deg); animation: hero-sweep 7s linear infinite; }
+  @keyframes hero-sweep { to { rotate: 360deg; } }
+  .cap { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.3rem 0.9rem; font-stretch: 125%; font-size: 0.66rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-faint); }
+  /* Hinweis zum Antippen: nur mit JavaScript, sonst passiert beim Tippen nichts */
+  .cap__tip { display: none; align-items: center; gap: 0.6em; color: var(--accent-text); }
+  :global(.js) .cap__tip { display: inline-flex; }
+  .cap__tip i { width: 0.6em; height: 0.6em; border-radius: 50%; background: currentColor; animation: pulse 2.4s var(--ease) infinite; }
   @media (min-width: 900px) {
     .hero { padding-block: clamp(2rem, 4vw, 4rem) clamp(4rem, 7vw, 7rem); }
-    .hero__in { grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.78fr); min-height: min(calc(100svh - var(--header-h) - 8rem), 760px); }
-    .hero__visual { --pw: clamp(280px, 26vw, 340px); justify-self: end; margin-right: clamp(0rem, 3vw, 3rem); }
-    .hero__rings { width: 290%; }
+    .hero__in { grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.78fr); min-height: min(calc(100svh - var(--header-h) - 8rem), 780px); }
+    .hero__visual { --pw: clamp(290px, 26vw, 350px); justify-self: end; margin-right: clamp(0rem, 3vw, 3rem); }
+    .hero__radar { width: 290%; }
   }
 
   /* Laufband */
@@ -247,46 +275,79 @@ const rays = Array.from({ length: 32 }, (_, i) => ((i * 11.25) * Math.PI) / 180)
   @keyframes typing { 0%, 60%, 100% { opacity: 0.35; translate: 0 0; } 30% { opacity: 1; translate: 0 -3px; } }
   @media (min-width: 900px) { .prob__in { grid-template-columns: 1.15fr 0.85fr; } .chat { justify-self: end; } }
 
-  /* Schritte */
-  .how__grid { display: grid; gap: 2.5rem; counter-reset: none; }
-  .how__grid li { display: grid; gap: 0.6rem; align-content: start; padding-top: 1.5rem; border-top: 2px solid var(--ink); }
-  .how__grid .num { font-size: clamp(4rem, 9vw, 6.5rem); margin-bottom: 0.4rem; }
-  .how__grid p { color: var(--text-dim); max-width: 24em; }
-  @media (min-width: 800px) { .how__grid { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; } }
-
-  /* Features */
-  .feat { display: grid; gap: 2.75rem; align-items: center; padding-block: clamp(2.5rem, 6vw, 4.5rem); border-top: 1px solid var(--line); }
-  .feat:last-child { padding-bottom: 0; }
-  .feat__copy { display: grid; gap: 1.25rem; justify-items: start; }
-  .feat__copy .ticks { margin-top: 0.5rem; }
-  .shotnote { padding: 0.9rem 1.1rem; border-radius: var(--radius-sm); border: 1px solid rgb(226 60 196 / 0.4); background: rgb(201 34 171 / 0.1); color: var(--text-dim); font-size: 1rem; line-height: 1.5; }
-  .shotnote b { color: var(--text); }
-  .feat__copy .lead b, .feat__copy .ticks b { color: var(--text); font-weight: 700; }
-  /* Eventseite: „Tickets kaufen“ und „Route starten“ als schwebende Knöpfe am Handy */
-  .act { position: absolute; z-index: 3; display: flex; align-items: center; gap: 0.75rem; padding: 0.7rem 0.8rem 0.7rem 0.7rem; max-width: min(18.5rem, 86vw); border-radius: 18px; background: rgb(24 22 28 / 0.95); border: 1px solid rgb(255 74 184 / 0.5); box-shadow: 0 18px 40px -12px rgb(0 0 0 / 0.85), 0 0 36px -8px rgb(201 34 171 / 0.6); }
+  /* Features: vier Karten. Das Handy ragt unten aus der Karte heraus und hebt sich beim Überfahren. */
+  .feats__grid { display: grid; gap: clamp(0.9rem, 2vw, 1.25rem); }
+  .feat { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-rows: auto 1fr; border-radius: clamp(24px, 3vw, 34px); border: 1px solid rgb(255 255 255 / 0.1); background: var(--ink-2); --pw: clamp(210px, 58vw, 250px); }
+  .feat::before { content: ''; position: absolute; z-index: -1; inset: 0; background: radial-gradient(22rem circle at var(--mx, 50%) var(--my, -20%), rgb(255 255 255 / 0.1), rgb(255 255 255 / 0) 60%); opacity: 0; transition: opacity 0.4s var(--ease); }
+  .feat:hover::before { opacity: 1; }
+  .feat--a { background: radial-gradient(130% 80% at 50% 108%, #c922ab 0, #6a2494 42%, #1c1024 78%, #141017); }
+  .feat--b { background: radial-gradient(130% 80% at 50% 108%, #47316f 0, #241a38 46%, #131018 80%); }
+  .feat--c { background: radial-gradient(130% 80% at 50% 108%, #7a2bd6 0, #46208a 40%, #1a1128 78%, #131018); }
+  .feat--wide { background: radial-gradient(90% 120% at 86% 60%, rgb(201 34 171 / 0.5) 0, rgb(93 42 146 / 0.22) 45%, rgb(0 0 0 / 0) 72%), linear-gradient(120deg, #18161c, #251520); }
+  .feat__copy { display: grid; gap: 0.7rem; align-content: start; justify-items: start; padding: clamp(1.5rem, 3vw, 2.1rem) clamp(1.4rem, 3vw, 2.1rem) 0; }
+  .feat__copy > p:not(.feat__tag) { color: rgb(255 255 255 / 0.82); font-size: 1.0625rem; line-height: 1.45; max-width: 26em; }
+  .feat__tag { display: inline-flex; align-items: center; min-height: 1.75rem; padding: 0 0.75rem; border-radius: 999px; background: rgb(255 255 255 / 0.12); font-stretch: 125%; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #fff; }
+  .feat__title { font-size: clamp(1.6rem, 3.2vw, 2.1rem); line-height: 1.08; font-weight: 800; letter-spacing: -0.025em; text-wrap: balance; }
+  .feat__phone { display: grid; justify-items: center; align-self: end; margin-top: 1.75rem; margin-bottom: calc(var(--pw) * -0.95); transition: transform 0.6s var(--ease); }
+  .feat:hover .feat__phone { transform: translateY(-14px); }
+  .feat__phone :global(.phone) { box-shadow: 0 0 0 1px #45414c, 0 40px 80px -30px rgb(0 0 0 / 0.9); }
+  .feat--wide .ticks { margin-top: 0.6rem; }
+  .feat--wide .ticks li { color: rgb(255 255 255 / 0.82); }
+  .feat--wide .ticks b { color: #fff; font-weight: 700; }
+  .feat--wide .ticks li::before { border-color: var(--magenta-hi); }
+  .feat__phone--acts { position: relative; }
+  .feats__note { margin-top: 1.5rem; text-align: center; font-size: 0.8125rem; color: var(--text-faint); }
+  /* „Tickets kaufen“ und „Route starten“ als schwebende Knöpfe am Handy */
+  .act { position: absolute; z-index: 3; display: flex; align-items: center; gap: 0.75rem; padding: 0.7rem 0.9rem 0.7rem 0.7rem; max-width: min(18.5rem, 86vw); border-radius: 18px; background: rgb(24 22 28 / 0.95); border: 1px solid rgb(255 74 184 / 0.5); box-shadow: 0 18px 40px -12px rgb(0 0 0 / 0.85), 0 0 36px -8px rgb(201 34 171 / 0.6); animation: float 6s ease-in-out infinite; }
   .act small { display: block; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--magenta-hi); }
   .act b { display: block; font-size: 0.9375rem; line-height: 1.25; white-space: nowrap; }
   .act__icon { display: grid; place-items: center; flex: none; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: rgb(201 34 171 / 0.22); color: var(--magenta-hi); }
   .act__icon :global(svg) { width: 1.2rem; height: 1.2rem; }
-  .act__map { position: relative; flex: none; width: 2.6rem; height: 2.6rem; border-radius: 12px; overflow: hidden; background: repeating-linear-gradient(0deg, rgb(255 255 255 / 0.12) 0 1px, rgb(0 0 0 / 0) 1px 9px), repeating-linear-gradient(90deg, rgb(255 255 255 / 0.12) 0 1px, rgb(0 0 0 / 0) 1px 9px), #1d1a22; }
-  .act__map i { position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--magenta-hi); box-shadow: 0 0 0 4px rgb(242 90 211 / 0.3); }
   .act__go { flex: none; margin-left: 0.25rem; padding: 0.5rem 0.95rem; border-radius: 999px; background: linear-gradient(135deg, #a62d9e, #5d2a92); border: 1px solid rgb(255 255 255 / 0.16); font-size: 0.8125rem; font-weight: 700; color: #fff; }
-  .act__go--icon { display: grid; place-items: center; padding: 0; width: 2.4rem; height: 2.4rem; }
-  .act__go--icon :global(svg) { width: 1.1rem; height: 1.1rem; }
-  .act--route { left: max(0px, calc(50% - var(--pw) / 2 - 5rem)); top: 13%; }
-  .act--ticket { right: max(0px, calc(50% - var(--pw) / 2 - 5rem)); top: 76%; }
-  .feat__visual { position: relative; display: grid; place-items: center; --pw: clamp(240px, 70vw, 300px); isolation: isolate; }
-  .feat__visual::before { content: ''; position: absolute; z-index: -1; width: min(125%, 30rem); aspect-ratio: 1; border-radius: 50%; border: 1px solid rgb(226 60 196 / 0.28); box-shadow: 0 0 0 clamp(2.5rem, 7vw, 4.5rem) rgb(226 60 196 / 0.035), inset 0 0 0 clamp(2.5rem, 7vw, 4.5rem) rgb(226 60 196 / 0.03); }
-  @media (min-width: 900px) {
-    .feat { grid-template-columns: 1fr 1fr; gap: 4rem; }
-    .feat--flip .feat__copy { order: 2; }
-    .feat__copy { max-width: 33rem; }
-    .feat--flip .feat__copy { justify-self: end; }
+  .act--route { left: max(0.75rem, calc(50% - var(--pw) / 2 - 5.5rem)); top: 7%; }
+  .act--ticket { right: max(0.75rem, calc(50% - var(--pw) / 2 - 6.5rem)); top: 30%; animation-delay: -3s; }
+  @keyframes float { 50% { translate: 0 -8px; } }
+  /* Handy: die vier Karten nebeneinander zum Wischen, die nächste Karte schaut am Rand herein */
+  @media (max-width: 759px) {
+    .feats__grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); }
+    .feats__grid::-webkit-scrollbar { display: none; }
+    .feat { flex: none; width: min(20.5rem, 84vw); scroll-snap-align: start; }
+    .feat--wide .ticks { display: none; }
   }
+  @media (min-width: 760px) {
+    .feats__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .feat { --pw: clamp(190px, 21vw, 250px); }
+    .feat__copy { min-height: 13.5rem; }
+    .feat--wide { grid-column: 1 / -1; grid-template-rows: none; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; --pw: clamp(230px, 24vw, 280px); }
+    .feat--wide .feat__copy { min-height: 0; padding-block: clamp(2rem, 4vw, 3.5rem); padding-left: clamp(2rem, 4vw, 3.5rem); }
+    .feat--wide .feat__phone { margin-top: 2.5rem; margin-bottom: calc(var(--pw) * -1.1); }
+  }
+
+  /* Für Veranstalter */
+  .forg__box { display: grid; gap: clamp(2rem, 5vw, 3.5rem); padding: clamp(1.75rem, 5vw, 4rem); border-radius: clamp(24px, 3vw, 34px); background: var(--magenta); color: #fff; --text: #fff; --text-dim: rgb(255 255 255 / 0.9); --accent-text: #fff; --line-strong: rgb(255 255 255 / 0.35); }
+  .forg__copy { display: grid; gap: 1.2rem; justify-items: start; align-content: start; }
+  .forg__copy .btn { margin-top: 0.5rem; }
+  .forg__steps { display: grid; align-content: start; border-top: 1px solid rgb(255 255 255 / 0.3); }
+  .forg__steps a { display: grid; grid-template-columns: 2rem 1fr auto; align-items: center; gap: 0.75rem; min-height: 3.5rem; border-bottom: 1px solid rgb(255 255 255 / 0.3); font-weight: 700; font-size: 1.125rem; letter-spacing: -0.01em; transition: padding 0.3s var(--ease), background-color 0.3s var(--ease); }
+  .forg__steps b { font-stretch: 62%; font-weight: 900; font-size: 1.5rem; line-height: 1; opacity: 0.7; }
+  .forg__steps :global(svg) { width: 1.2rem; height: 1.2rem; opacity: 0; transform: translateX(-6px); transition: opacity 0.3s var(--ease), transform 0.3s var(--ease); }
+  .forg__steps a:hover { padding-inline: 0.75rem; background: rgb(255 255 255 / 0.12); }
+  .forg__steps a:hover :global(svg) { opacity: 1; transform: none; }
+  @media (min-width: 900px) { .forg__box { grid-template-columns: 1.1fr 0.9fr; align-items: center; } }
 
   /* FAQ */
   .faqs { display: grid; gap: 1rem; }
   .faqs .head { margin-bottom: 1.5rem; }
-  .inline { text-decoration: underline; text-underline-offset: 3px; color: var(--ink); font-weight: 600; }
+  .inline { text-decoration: underline; text-underline-offset: 3px; color: var(--text); font-weight: 600; }
   @media (min-width: 900px) { .faqs { grid-template-columns: 0.8fr 1.2fr; gap: 4rem; } .faqs .head { position: sticky; top: calc(var(--header-h) + 2rem); align-self: start; } }
+
+  /* Abschluss */
+  .end { position: relative; overflow: clip; border-top: 1px solid var(--line); padding-block: clamp(5rem, 13vw, 10rem); text-align: center; }
+  .end__in { position: relative; display: grid; justify-items: center; gap: 2.25rem; }
+  .end__rings { position: absolute; z-index: -1; left: 50%; top: 50%; width: min(150%, 70rem); max-width: none; translate: -50% -50%; fill: none; stroke: rgb(226 60 196 / 0.28); stroke-width: 0.8; -webkit-mask: radial-gradient(circle, #000 20%, rgb(0 0 0 / 0) 68%); mask: radial-gradient(circle, #000 20%, rgb(0 0 0 / 0) 68%); }
+  .end__title { font-size: clamp(3.6rem, 17vw, 10rem); }
+  .end__cta { display: grid; gap: 0.9rem; justify-items: center; }
+  .end__cta :global(.stores) { justify-content: center; }
+
+  @media (prefers-reduced-motion: reduce) { .hero__radar i { animation: none; rotate: 40deg; } }
 </style>

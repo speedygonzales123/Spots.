@@ -1,0 +1,25 @@
+---
+// Beispielansicht aus Spots Studio: die Bilder zu einem Event (eigene Event-Story und Shots von Gästen der letzten
+// 24 Stunden) mit „Ausblenden“ und „Wieder zeigen“. Nachgezeichnet nach src/features/studio/EventShotsCard.tsx.
+---
+<div class="stc" role="img" aria-label="Beispielansicht von Spots Studio: Bilder zum Event „Tiefgang“. Ein Shot von einem Gast von 01:12 Uhr ist sichtbar und lässt sich ausblenden. Ein Shot von 00:47 Uhr ist ausgeblendet und lässt sich wieder zeigen. Darunter steht die eigene Event-Story von 18:02 Uhr.">
+  <div aria-hidden="true" style="display:contents">
+    <div class="stc__top"><span class="stc__mark">Studio</span><span class="stc__title">Bilder zu „Tiefgang“</span></div>
+    <p class="stc__muted">Eure Story und die Shots von Gästen der letzten 24 Stunden.</p>
+    <div class="stc__row">
+      <span class="stc__thumb stc__thumb--beam"></span>
+      <div><b>Shot von einem Gast</b><small>01:12 Uhr</small></div>
+      <div class="stc__side"><span class="stc__pill stc__pill--live">Sichtbar</span><span class="stc__btn stc__btn--danger">Ausblenden</span></div>
+    </div>
+    <div class="stc__row stc__row--dim">
+      <span class="stc__thumb stc__thumb--beam"></span>
+      <div><b>Shot von einem Gast</b><small>00:47 Uhr</small></div>
+      <div class="stc__side"><span class="stc__pill stc__pill--amber">Ausgeblendet</span><span class="stc__btn">Wieder zeigen</span></div>
+    </div>
+    <div class="stc__row">
+      <span class="stc__thumb fly fly--4"></span>
+      <div><b>Event-Story</b><small>18:02 Uhr</small></div>
+      <div class="stc__side"><span class="stc__pill stc__pill--live">Sichtbar</span><span class="stc__btn stc__btn--danger">Ausblenden</span></div>
+    </div>
+  </div>
+</div>

@@ -27,6 +27,12 @@ const paths = {
   music: '<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>',
   store: '<path d="M4 9.5 5.5 4h13L20 9.5M4 9.5V19a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9.5M4 9.5h16M9.5 20v-6h5v6"/>',
   edit: '<path d="m14 5 5 5M4 20l1-4.5L16.5 4a1.800 1.800 0 0 1 2.5 0l1 1a1.800 1.800 0 0 1 0 2.5L8.5 19 4 20Z"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  minus: '<path d="M5 12h14"/>',
+  nav: '<path d="M20 4 4 10.5l7 2.5 2.5 7L20 4Z"/>',
+  chevron: '<path d="m9 6 6 6-6 6"/>',
+  calendar: '<rect x="4" y="5.500" width="16" height="14.500" rx="2.500"/><path d="M4 10h16M8.500 3.500v4M15.500 3.500v4"/>',
+  map: '<path d="M9 4 3.500 6.500V20L9 17.500l6 2.500 5.500-2.500V4L15 6.500 9 4Zm0 0v13.500m6-11V20"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5.3l3.3 2"/>',
 };
 interface Props { name: keyof typeof paths; class?: string }

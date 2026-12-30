@@ -1,7 +1,6 @@
 ---
 import { site, todo } from '../config/site';
 const year = new Date().getFullYear();
-const dev = import.meta.env.DEV;
 ---
 <footer class="ftr">
   <div class="wrap">
@@ -22,17 +21,17 @@ const dev = import.meta.env.DEV;
         <div>
           <h2>Veranstalter</h2>
           <ul>
-            <li><a href="/veranstalter/">Vorteile</a></li>
-            <li><a href="/veranstalter/#ablauf">So kommt dein Event rein</a></li>
-            <li><a href="/veranstalter/#kontakt">Partner werden</a></li>
+            <li><a href="/veranstalter/">Übersicht</a></li>
+            <li><a href="/veranstalter/event-anlegen/">So kommt dein Event rein</a></li>
+            <li><a href="/veranstalter/partner-werden/">Partner werden</a></li>
           </ul>
         </div>
         <div>
           <h2>Kontakt</h2>
           <ul>
             <li>{site.contactEmail ? <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a> : <span class="ph">{todo('', 'Kontakt-Mail')}</span>}</li>
-            {site.instagramUrl ? <li><a href={site.instagramUrl} rel="noopener">Instagram</a></li> : dev && <li><span class="ph">[TODO: Instagram-Profil]</span></li>}
-            {site.tiktokUrl ? <li><a href={site.tiktokUrl} rel="noopener">TikTok</a></li> : dev && <li><span class="ph">[TODO: TikTok-Profil]</span></li>}
+            {site.instagramUrl ? <li><a href={site.instagramUrl} rel="noopener">Instagram</a></li> : null}
+            {site.tiktokUrl ? <li><a href={site.tiktokUrl} rel="noopener">TikTok</a></li> : null}
           </ul>
         </div>
       </nav>
@@ -61,6 +60,7 @@ const dev = import.meta.env.DEV;
   .ftr__legal { display: flex; gap: 1.5rem; }
   .ftr__legal a { padding: 0.4rem 0; transition: color 0.2s var(--ease); }
   .ftr__legal a:hover { color: var(--text); }
+  @media (max-width: 319px) { .ftr__cols { grid-template-columns: minmax(0, 1fr); } }
   @media (min-width: 720px) { .ftr__cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (min-width: 980px) { .ftr__top { grid-template-columns: 1fr 1.4fr; align-items: start; } }
 </style>
