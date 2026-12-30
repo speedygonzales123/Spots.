@@ -1,24 +1,27 @@
 ---
-// Entdecken wie in der App: Suche, Filter, „Als Nächstes“ und darunter die Veranstalter der Stadt als hohe Story-Kacheln
-// (rosa Rahmen = hat eine Story). So sieht man auch Veranstalter, die gerade kein Event haben.
+// Entdecken wie in der App: Suche, Filter, Tage, „Als Nächstes“ und darunter die Veranstalter der Stadt als hohe
+// Kacheln (rosa Rahmen = hat eine Story). Nachgebaut nach src/screens/ExploreScreen.tsx.
 import Icon from '../Icon.astro';
 import Tabs from '../Tabs.astro';
+import { demoEvents, demoOrganizers } from '../../config/demo';
+const next = demoEvents.find((e) => e.id === 'nachtschicht')!;
 ---
 <div class="scr ex">
-  <div class="ex__over">SPOTS. / ENTDECKEN</div>
+  <div class="ex__over">SPOTS<i>.</i> / ENTDECKEN</div>
   <div class="ex__title">Entdecken</div>
   <div class="ex__search"><Icon name="search" />Event, Stadt oder Genre</div>
   <div class="chips"><span class="chip chip--on">Techno</span><span class="chip">Samstag</span><span class="chip">30 km</span></div>
   <div class="ex__h">Als Nächstes<span>Karlsruhe</span></div>
   <div class="hero-card">
-    <span class="fly fly--4"></span>
-    <div class="hero-card__txt"><div class="kick kick--later kick--plain">Fr., 23:00 · Halle 3</div><div class="etitle" style="font-size:5.2cqw">Neonlicht</div></div>
+    <span class:list={['fly', `fly--${next.img}`]}></span>
+    <span class="hbtn"><Icon name="heart" /></span>
+    <div class="hero-card__txt"><div class="kick kick--plain">Fr. · 23:00 Uhr</div><div class="etitle">{next.title}</div><div class="emeta">{next.venue} · Karlsruhe</div></div>
   </div>
   <div class="ex__h">Veranstalter in Karlsruhe</div>
   <div class="otiles">
-    <div class="otile otile--story"><span class="fly fly--1"></span><div class="otile__txt"><small>Sa. · 23:00</small><b>Kellerclub</b></div></div>
-    <div class="otile otile--story"><span class="fly fly--6"></span><div class="otile__txt"><small>Veranstalter</small><b>Halle 3</b></div></div>
-    <div class="otile"><span class="fly fly--5"></span><div class="otile__txt"><small>Veranstalter</small><b>Kollektiv Nord</b></div></div>
+    {demoOrganizers.map((o) => (
+      <div class:list={['otile', { 'otile--story': o.story }]}><span class:list={['fly', `fly--${o.img}`]}></span><div class="otile__txt"><small>{o.story ? 'Sa. · 23:00' : 'Veranstalter'}</small><b>{o.name}</b></div></div>
+    ))}
   </div>
   <Tabs active="search" />
 </div>

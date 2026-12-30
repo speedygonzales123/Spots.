@@ -1,0 +1,269 @@
+---
+// Bedienbares Handy für die Startseite: Radar, Entdecken, Gemerkt und die Eventseiten der Beispiel-Events.
+// Alles steht fertig im HTML, das Skript unten schaltet nur um. Ohne JavaScript bleibt das Radar als Bild stehen.
+// Bedienung: Pin antippen (Vorschau), Event öffnen, Herz zum Merken, Tabs wechseln, in Entdecken nach Tag filtern.
+// Was nur die echte App kann (Route, Tickets, Filter, Profil), zeigt einen kurzen Hinweis.
+import Icon from './Icon.astro';
+import Tabs from './Tabs.astro';
+import CityMap from './CityMap.astro';
+import { demoEvents, tonight, hyped, demoOrganizers } from '../config/demo';
+interface Props { class?: string }
+const { class: cls } = Astro.props;
+const days = [['all', 'Alle Termine'], ['heute', 'Heute'], ['fr', 'Freitag'], ['sa', 'Samstag']] as const;
+---
+<div class:list={['phone', 'app', cls]} role="group" aria-label="Beispielansicht der App zum Ausprobieren: Radar von Karlsruhe mit vier Beispiel-Partys. Du kannst Pins antippen, Events öffnen und merken und zwischen Radar, Entdecken und Gemerkt wechseln." data-app>
+  <div class="phone__screen">
+    <div class="scr" style="pointer-events:none" aria-hidden="true"><div class="scr__status"><span>22:47</span><span></span></div></div>
+
+    <!-- Radar -->
+    <section class="scr rd app__view is-active" data-view="radar" aria-label="Radar">
+      <div class="radar-map" data-map>
+        <CityMap />
+        <span class="radar-me"></span>
+        {tonight.map((e, i) => (
+          <button type="button" class:list={['pin', { 'pin--later': !e.live }]} style={`left:${e.pin!.x}%;top:${e.pin!.y}%;--d:${0.5 + i * 0.3}s`} data-pin={e.id} aria-expanded="false" aria-label={`${e.title}, ${e.kick}, Vorschau zeigen`}>
+            <span class:list={['fly', `fly--${e.img}`]}></span>
+          </button>
+        ))}
+      </div>
+      <button type="button" class="pill pill--l" data-nope aria-label="Stadt: Karlsruhe"><Icon name="pin" />Karlsruhe<Icon name="down" /></button>
+      <button type="button" class="pill pill--r" data-nope><Icon name="sliders" />Filter</button>
+      <div class="map-loc" aria-hidden="true"><Icon name="nav" /></div>
+      {tonight.map((e) => (
+        <div class="radar-prev radar-prev--tap" data-prev={e.id}>
+          <button type="button" class="radar-prev__main" data-open={e.id} aria-label={`${e.title} öffnen`}>
+            <span class:list={['fly', `fly--${e.img}`]}></span>
+            <span><span class:list={['kick', { 'kick--later': !e.live }]}>{e.kick}</span><span class="etitle" style="display:block">{e.title}</span><span class="emeta" style="display:block">{e.venue} · {e.distance}</span></span>
+          </button>
+          <button type="button" class="hbtn" data-save={e.id} aria-pressed="false" aria-label={`${e.title} merken`}><Icon name="heart" /></button>
+        </div>
+      ))}
+      <div class="radar-panel">
+        <div class="panel-head"><b>Partys heute</b><button type="button" data-go="explore"><span>Alle ›</span></button></div>
+        <div class="panel-sub">3 laufen gerade · 1 startet später</div>
+        {tonight.slice(0, 3).map((e) => (
+          <div class="erow">
+            <button type="button" class="erow__main" data-open={e.id} aria-label={`${e.title} öffnen`}>
+              <span class:list={['fly', `fly--${e.img}`]}></span>
+              <span><span class:list={['kick', { 'kick--later': !e.live }]}>{e.kick}</span><span class="etitle" style="display:block">{e.title}</span><span class="emeta" style="display:block">{e.venue} · {e.distance}</span></span>
+            </button>
+            <button type="button" class="hbtn" data-save={e.id} aria-pressed="false" aria-label={`${e.title} merken`}><Icon name="heart" /></button>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Entdecken -->
+    <section class="scr ex app__view" data-view="explore" aria-label="Entdecken" inert>
+      <div class="app__scroll">
+        <div class="ex__over">SPOTS<i>.</i> / ENTDECKEN</div>
+        <div class="ex__title">Entdecken</div>
+        <div class="ex__sub">Finde den richtigen Spot für deinen Abend.</div>
+        <button type="button" class="ex__search" data-nope><Icon name="search" />Event, Stadt oder Genre</button>
+        <div class="chips">
+          <button type="button" class="chip" data-nope><Icon name="sliders" />Genre</button>
+          <button type="button" class="chip" data-nope><Icon name="calendar" />Datum</button>
+          <button type="button" class="chip" data-nope><Icon name="pin" />Karlsruhe</button>
+        </div>
+        <div class="days" role="group" aria-label="Nach Tag filtern">
+          {days.map(([key, label], i) => <button type="button" class="day" data-day-filter={key} aria-pressed={i === 0 ? 'true' : 'false'}>{label}</button>)}
+        </div>
+        <div class="ex__h">Als Nächstes</div>
+        <div class="xrow">
+          {demoEvents.map((e) => (
+            <div class="xcard" data-day={e.day}>
+              <button type="button" class="hero-card" data-open={e.id} aria-label={`${e.title} öffnen`}>
+                <span class:list={['fly', `fly--${e.img}`]}></span>
+                <span class="hero-card__txt"><span class:list={['kick', { 'kick--plain': !e.live }]}>{e.live ? e.kick : e.day === 'heute' ? 'Heute · 23:00 Uhr' : e.kick}</span><span class="etitle" style="display:block">{e.title}</span><span class="emeta" style="display:block">{e.venue} · Karlsruhe</span></span>
+              </button>
+              <button type="button" class="hbtn" style="position:absolute;z-index:2;top:2.6cqw;right:2.6cqw;background:rgb(20 18 24 / 0.72)" data-save={e.id} aria-pressed="false" aria-label={`${e.title} merken`}><Icon name="heart" /></button>
+            </div>
+          ))}
+        </div>
+        <div class="ex__h">Gehypt in Karlsruhe</div>
+        <div class="xrow">
+          {hyped.map((e) => (
+            <button type="button" class="htile" data-open={e.id} data-day={e.day} aria-label={`${e.title} öffnen`}>
+              <span class:list={['fly', `fly--${e.img}`]}></span>
+              <b>{e.title}</b><small>{e.day === 'heute' ? 'Heute' : e.day === 'fr' ? 'Freitag' : 'Samstag'} · {e.venue}</small>
+            </button>
+          ))}
+        </div>
+        <div class="ex__h">Alle Veranstalter</div>
+        <div class="otiles" aria-hidden="true">
+          {demoOrganizers.map((o) => (
+            <div class:list={['otile', { 'otile--story': o.story }]}><span class:list={['fly', `fly--${o.img}`]}></span><div class="otile__txt"><small>{o.next}</small><b>{o.name}</b></div></div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Gemerkt -->
+    <section class="scr ex app__view" data-view="saved" aria-label="Gemerkt" inert>
+      <div class="app__scroll">
+        <div class="ex__over">SPOTS<i>.</i> / DEINE AUSWAHL</div>
+        <div class="ex__title">Gemerkt</div>
+        <div class="ex__sub">Gute Nächte beginnen mit einem Plan.</div>
+        <div class="sv__empty" data-saved-empty>
+          <Icon name="heart" />
+          <b>Noch nichts gemerkt</b>
+          <p>Tippe bei einem Event auf das Herz. Hier findest du es wieder, sortiert nach Datum.</p>
+          <button type="button" class="sv__go" data-go="explore">Events entdecken</button>
+        </div>
+        <div data-saved-list hidden>
+          <div class="sv__h">Anstehend</div>
+          {demoEvents.map((e) => (
+            <div class="sv__card" data-saved-row={e.id} hidden>
+              <button type="button" class="erow__main" data-open={e.id} aria-label={`${e.title} öffnen`}>
+                <span class:list={['fly', `fly--${e.img}`]}></span>
+                <span><span class:list={['kick', { 'kick--plain': !e.live }]}>{e.kick}</span><span class="etitle" style="display:block">{e.title}</span><span class="emeta" style="display:block">{e.venue} · {e.genre}</span></span>
+              </button>
+              <button type="button" class="hbtn" data-save={e.id} aria-pressed="false" aria-label={`${e.title} merken`}><Icon name="heart" /></button>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Eventseiten -->
+    {demoEvents.map((e) => (
+      <section class="scr evp app__view app__view--push" data-view={`event:${e.id}`} aria-label={`Eventseite ${e.title}`} inert>
+        <div class="app__scroll">
+          <div class="evp__poster"><span class:list={['fly', `fly--${e.img}`]}></span></div>
+          <div class="evp__body">
+            <span class="evp__ring"><span>{e.initials}</span></span>
+            <div class="evp__note">Symbolbild</div>
+            <div class="evp__title">{e.title}</div>
+            <div class="evp__when">{e.when}</div>
+            <div class="evp__tags"><span>{e.genre}</span><span>Clubs</span></div>
+            <div class="evp__org">
+              <span>{e.initials}</span>
+              <div><small>Veranstalter</small><b>{e.venue}</b></div>
+              <button type="button" class="evp__profile" data-nope>Profil<Icon name="chevron" /></button>
+            </div>
+            <div class="evp__h">Über das Event</div>
+            <p class="evp__text">{e.text}</p>
+            <div class="evp__h">Tickets</div>
+            <div class="evp__card evp__card--pink">
+              <span class="evp__ico"><Icon name="ticket" /></span>
+              <div><b>{e.ticket ? e.ticket.split(' · ')[0] : 'Abendkasse'}</b><small>{e.ticket ? e.ticket.split(' · ')[1] : 'Keine Online-Tickets'}</small></div>
+              {e.ticket && <button type="button" class="evp__profile" data-nope>Kaufen</button>}
+            </div>
+            <div class="evp__h">Ort</div>
+            <div class="evp__card">
+              <span class="evp__ico"><Icon name="pin" /></span>
+              <div><b>{e.venue}</b><small>Karlsruhe · {e.distance}</small></div>
+              <button type="button" class="evp__profile" data-nope><Icon name="map" />Route</button>
+            </div>
+            <div class="evp__h">SHOTS</div>
+            <div class="evp__shots">
+              <span class="evp__ball"></span>
+              <div><b>SHOTS ansehen</b><small>Fotos von Gästen vor Ort.</small><em>Jeden SHOT siehst du nur einmal</em></div>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="ev__btn" style="left:4.6cqw" data-back aria-label="Zurück"><Icon name="back" /></button>
+        <button type="button" class="ev__btn" style="right:4.6cqw" data-nope aria-label="Teilen"><Icon name="share" /></button>
+        <div class="evp__bar">
+          <button type="button" class="evp__buy" data-nope>{e.ticket ? <><Icon name="ticket" />Tickets kaufen</> : <><Icon name="map" />Route anzeigen</>}</button>
+          <button type="button" class="evp__save" data-save={e.id} aria-pressed="false" aria-label={`${e.title} merken`}><Icon name="heart" /></button>
+        </div>
+      </section>
+    ))}
+
+    <Tabs active="radar" interactive />
+    <div class="app__toast" role="status" data-toast></div>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-app]').forEach((app) => {
+    const views = [...app.querySelectorAll<HTMLElement>('[data-view]')];
+    const tabs = [...app.querySelectorAll<HTMLElement>('[data-tab]')];
+    const pins = [...app.querySelectorAll<HTMLElement>('[data-pin]')];
+    const previews = [...app.querySelectorAll<HTMLElement>('[data-prev]')];
+    const toast = app.querySelector<HTMLElement>('[data-toast]');
+    const saved = new Set<string>();
+    let tab = 'radar';
+    let used = false;
+    let toastTimer = 0;
+
+    const show = (name: string) => {
+      const isEvent = name.startsWith('event:');
+      if (!isEvent) tab = name;
+      views.forEach((view) => {
+        const on = view.dataset.view === name;
+        view.classList.toggle('is-active', on);
+        view.inert = !on;
+        if (on && isEvent) view.querySelector('.app__scroll')?.scrollTo(0, 0);
+      });
+      app.classList.toggle('is-event', isEvent);
+      tabs.forEach((button) => {
+        const on = button.dataset.go === tab;
+        button.classList.toggle('on', on);
+        if (on) button.setAttribute('aria-current', 'true'); else button.removeAttribute('aria-current');
+      });
+    };
+
+    const preview = (id: string | null) => {
+      pins.forEach((pin) => pin.setAttribute('aria-expanded', String(pin.dataset.pin === id)));
+      previews.forEach((card) => card.classList.toggle('is-open', card.dataset.prev === id));
+    };
+
+    const save = (id: string, source: HTMLElement) => {
+      if (saved.has(id)) saved.delete(id); else saved.add(id);
+      const on = saved.has(id);
+      const title = source.getAttribute('aria-label')?.replace(/ merken$| nicht mehr merken$/, '') ?? '';
+      app.querySelectorAll<HTMLElement>(`[data-save="${id}"]`).forEach((button) => {
+        button.setAttribute('aria-pressed', String(on));
+        button.setAttribute('aria-label', `${title} ${on ? 'nicht mehr merken' : 'merken'}`);
+      });
+      app.querySelectorAll<HTMLElement>('[data-saved-row]').forEach((row) => { row.hidden = !saved.has(row.dataset.savedRow!); });
+      app.querySelector<HTMLElement>('[data-saved-empty]')!.hidden = saved.size > 0;
+      app.querySelector<HTMLElement>('[data-saved-list]')!.hidden = saved.size === 0;
+      source.classList.remove('is-pop');
+      void source.offsetWidth;
+      source.classList.add('is-pop');
+    };
+
+    const hint = (text: string) => {
+      if (!toast) return;
+      toast.textContent = text;
+      toast.classList.add('is-on');
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => toast.classList.remove('is-on'), 1800);
+    };
+
+    app.addEventListener('click', (event) => {
+      const target = (event.target as HTMLElement).closest<HTMLElement>('[data-pin],[data-open],[data-save],[data-go],[data-back],[data-nope],[data-day-filter],[data-map]');
+      if (!target || !app.contains(target)) return;
+      const data = target.dataset;
+      if (data.pin) preview(target.getAttribute('aria-expanded') === 'true' ? null : data.pin);
+      else if (data.open) show(`event:${data.open}`);
+      else if (data.save) save(data.save, target);
+      else if (data.go) { preview(null); show(data.go); }
+      else if ('back' in data) show(tab);
+      else if ('nope' in data) hint('Das geht in der App');
+      else if (data.dayFilter) {
+        app.querySelectorAll<HTMLElement>('[data-day-filter]').forEach((button) => button.setAttribute('aria-pressed', String(button === target)));
+        app.querySelectorAll<HTMLElement>('[data-day]').forEach((item) => { item.hidden = data.dayFilter !== 'all' && item.dataset.day !== data.dayFilter; });
+        app.querySelectorAll<HTMLElement>('[data-view="explore"] .xrow').forEach((row) => row.scrollTo(0, 0));
+      } else if ('map' in data) preview(null);
+    });
+
+    // Bis zum ersten Tipp zeigt das Radar von selbst reihum die Vorschau der Partys.
+    const stop = () => { used = true; app.classList.add('is-used'); };
+    app.addEventListener('pointerdown', stop, { once: true });
+    app.addEventListener('keydown', stop, { once: true });
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && pins.length) {
+      let index = 0;
+      const tick = () => {
+        if (used) return;
+        preview(pins[index % pins.length].dataset.pin!);
+        index += 1;
+        window.setTimeout(tick, 3200);
+      };
+      window.setTimeout(tick, 1800);
+    }
+  });
+</script>

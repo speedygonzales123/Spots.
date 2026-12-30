@@ -49,8 +49,11 @@ Für die lokale Entwicklung zeigt `website/.env.development.local` (nicht im Git
 ## Pflege
 
 - **Zentrale Angaben** (Mails, Store-Links, Social, Impressum): `src/config/site.ts`. Leere Werte erscheinen als `[TODO: …]`.
-- **Texte:** direkt in `src/pages/index.astro` und `src/pages/veranstalter.astro`.
-- **App-Mockups:** komplett in HTML/CSS (`src/components/screens/`, Styles in `src/styles/mock.css`) – scharf auf jedem Display, keine Bilddateien. Wenn sich die App ändert, hier anpassen.
+- **Texte:** direkt in `src/pages/index.astro` und `src/pages/veranstalter/`.
+- **App-Ansichten:** in HTML/CSS nach der echten App nachgebaut (`src/components/screens/`, Karte in `src/components/CityMap.astro`, Styles in `src/styles/mock.css`). Wenn sich die App ändert, hier anpassen.
+- **Bedienbares Handy der Startseite:** `src/components/DemoApp.astro` (Pin antippen, Event öffnen, merken, Tabs, Tage filtern).
+- **Beispiel-Events** (frei erfunden): `src/config/demo.ts`.
+- **Fotos:** nur `src/assets/photos/club.jpg` und `nightlife.jpg` (Unsplash-Lizenz, Quellen in `assets/events/README.md`). Keine anderen Fotos ohne geklärte Rechte einsetzen.
 - **Design-Tokens:** `src/styles/global.css` (Farben, Abstände, Schrift).
 - **Schrift:** Archivo (Variable Font, SIL Open Font License), selbst gehostet über `@fontsource-variable/archivo` – keine Verbindung zu Google Fonts.
 - **Platzhalter-Bausteine** (`TodoBlock`) sind nur in `npm run dev` sichtbar und erscheinen nicht in der gebauten Seite. Nie mit erfundenen Zahlen, Stimmen oder Logos füllen.
