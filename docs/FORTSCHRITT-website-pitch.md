@@ -24,5 +24,5 @@ Geprüft im Browser: Bedienung des Handys per Klick, Startseite in 375 und 1024 
 - Auf einem echten Handy testen (Wischen der Karten, Scrollen im Beispiel-Handy).
 - Nicht geprüft: Screenreader, Safari, Tablet-Breite.
 - Store-Links fehlen weiter, deshalb „Bald verfügbar“.
-- Noch nicht gepusht und nicht in `main`. Live geht es erst mit dem Merge nach `main`.
+- Gepusht am 30.12.2026. Live geht es erst mit dem Merge nach `main` (Netlify baut dann von selbst).
 - Ideen: mehr eigene Fotos (mit Rechten), Abschnitt mit Städten.
