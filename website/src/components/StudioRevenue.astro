@@ -1,6 +1,6 @@
 ---
-// Beispielansicht aus Spots Studio: der Reiter „Einnahmen“. Oben steht ein Strich statt eines Betrags, weil Spots
-// selbst keine Tickets verkauft. Darunter die Summen und mit „rows“ die Zahlen pro Event.
+// Beispielansicht aus Spots Studio: der Reiter „Einnahmen“. Oben die Einnahmen aus Tickets, die direkt in Spots verkauft wurden.
+// Darunter die Summen und mit „rows“ die Zahlen pro Event.
 // „shots“ zeigt nur den Ausschnitt „Pro Event“ und hebt die Zahl der Shots hervor (für die Seite „Gäste anlocken“).
 // Nachgezeichnet nach src/features/studio/RevenueScreen.tsx. Alle Zahlen sind Beispielwerte.
 interface Props { rows?: boolean; shots?: boolean }
@@ -8,8 +8,8 @@ const { rows = false, shots = false } = Astro.props;
 const label = shots
   ? 'Beispielansicht von Spots Studio, Reiter „Einnahmen“, Liste „Pro Event“: Beim Event „Tiefgang“ stehen 1.284 Aufrufe, 212 Gemerkt, 96 Ticket-Klicks und 18 Shots. Beim Event „Nachtschicht“ stehen 742 Aufrufe, 88 Gemerkt, 21 Ticket-Klicks und 6 Shots.'
   : rows
-    ? 'Beispielansicht von Spots Studio, Reiter „Einnahmen“: Statt eines Betrags steht ein Strich, darunter die Summen für Aufrufe, Gemerkt und Ticket-Klicks. In der Liste „Pro Event“ stehen die Zahlen der Events „Tiefgang“ und „Nachtschicht“.'
-    : 'Beispielansicht von Spots Studio, Reiter „Einnahmen“: Statt eines Betrags steht ein Strich mit dem Hinweis „Verkaufszahlen gibt es noch nicht“. Darunter die Summen für Aufrufe, Gemerkt und Ticket-Klicks.';
+    ? 'Beispielansicht von Spots Studio, Reiter „Einnahmen“: Oben stehen 1.240 Euro Einnahmen aus 124 verkauften Tickets, darunter die Summen für Aufrufe, Gemerkt und Ticket-Klicks. In der Liste „Pro Event“ stehen die Zahlen der Events „Tiefgang“ und „Nachtschicht“.'
+    : 'Beispielansicht von Spots Studio, Reiter „Einnahmen“: Oben stehen 1.240 Euro Einnahmen aus 124 verkauften Tickets. Darunter die Summen für Aufrufe, Gemerkt und Ticket-Klicks.';
 const events = [
   { title: 'Tiefgang', day: 'Sa., 14.06.', fly: 'fly--1', views: '1.284', saves: '212', clicks: '96', snaps: '18' },
   { title: 'Nachtschicht', day: 'Fr., 06.06.', fly: 'fly--6', views: '742', saves: '88', clicks: '21', snaps: '6' },
@@ -21,8 +21,8 @@ const events = [
     {!shots && (
       <div class="rv__hero">
         <small>Einnahmen</small>
-        <b>–</b>
-        <span>Verkaufszahlen gibt es noch nicht</span>
+        <b>1.240 €</b>
+        <span>124 Tickets verkauft</span>
         <div class="rv__mini">
           <div><small>Aufrufe</small><b>2.026</b></div>
           <div><small>Gemerkt</small><b>300</b></div>

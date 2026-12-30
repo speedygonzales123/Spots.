@@ -1,7 +1,7 @@
 ---
-// Station 4 der Reise: Tickets. Spots verkauft selbst keine Tickets. Die Seite zeigt deshalb ehrlich, was es gibt
-// (Ticket-Link, Ticketarten, Ticket-Klicks) und setzt klar ab, was geplant ist (Verkauf in Spots, Verkaufszahlen).
-// Aufbau: Weg zum Ticket in drei Bildern, Einrichten im Studio, eine große Zahl, der Bereich „Geplant“.
+// Station 4 der Reise: Tickets. Zwei Wege: der Link zum eigenen Shop
+// (Ticket-Link, Ticketarten, Ticket-Klicks) und zeigt den Verkauf direkt in Spots (zum Start im Februar 2027, so festgelegt am 30.12.2026).
+// Aufbau: Weg zum Ticket in drei Bildern, Einrichten im Studio, eine große Zahl, der Bereich „Tickets direkt in Spots“.
 import OrganizerLayout from '../../layouts/OrganizerLayout.astro';
 import Phone from '../../components/Phone.astro';
 import Icon from '../../components/Icon.astro';
@@ -13,9 +13,9 @@ import EventTicketsScreen from '../../components/screens/EventTicketsScreen.astr
 const faq = [
   { q: 'Welche Ticketshops funktionieren?', a: 'Jeder, der einen Link hat. Spots öffnet den Link, den du hinterlegst.' },
   { q: 'Kann ich die Abendkasse anzeigen?', a: 'Ja. Leg sie als Ticketart mit Preis an und lass den Link weg.' },
-  { q: 'Nimmt Spots eine Gebühr?', a: 'Nein. Der Verkauf läuft in deinem Shop.' },
-  { q: 'Sehe ich, wie viele Tickets verkauft wurden?', a: 'Nein. Du siehst, wie oft Gäste auf deine Tickets getippt haben. Die Verkäufe kennt nur dein Shop.' },
-  { q: 'Wann kommt der Ticketverkauf in Spots?', a: 'Einen Termin gibt es noch nicht.' },
+  { q: 'Nimmt Spots eine Gebühr?', a: 'Für den Link zu deinem Shop nicht. Für den Verkauf direkt in Spots besprechen wir die Konditionen vorher mit dir.' },
+  { q: 'Sehe ich, wie viele Tickets verkauft wurden?', a: 'Bei Tickets, die du in Spots verkaufst: ja. Bei deinem eigenen Shop siehst du, wie oft Gäste auf deine Tickets getippt haben.' },
+  { q: 'Wann kommt der Ticketverkauf in Spots?', a: 'Zum Start von Spots im Februar 2027.' },
 ];
 const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
@@ -23,7 +23,7 @@ const jsonLd = [
 ---
 <OrganizerLayout
   title="Tickets – Spots für Veranstalter"
-  description="So kommen Gäste von deinem Event in Spots zu deinen Tickets: Ticketarten und Preise an der Eventseite, ein Tipp führt in deinen Shop. Was es schon gibt und was geplant ist."
+  description="So kommen Gäste von deinem Event in Spots zu deinen Tickets: Ticketarten und Preise an der Eventseite, ein Tipp führt in deinen Shop. Oder du verkaufst direkt in Spots."
   jsonLd={jsonLd}
   step={4}
 >
@@ -124,23 +124,23 @@ const jsonLd = [
     </div>
   </section>
 
-  <!-- Geplant: klar abgesetzt -->
+  <!-- Verkauf direkt in Spots -->
   <section class="o-sec">
     <div class="wrap">
       <div class="plan">
         <div class="plan__copy">
-          <p class="o-tag" data-reveal>Geplant</p>
+          <p class="o-tag" data-reveal>Auf Wunsch</p>
           <h2 class="o-h2" data-reveal style="--i:1">Tickets direkt in Spots.</h2>
-          <p class="o-text" data-reveal style="--i:2">Das gibt es noch nicht. Einen Termin nennen wir erst, wenn er feststeht.</p>
+          <p class="o-text" data-reveal style="--i:2">Du willst keinen eigenen Shop? Dann verkaufst du deine Tickets direkt in Spots.</p>
           <ul class="o-points" data-reveal style="--i:3">
-            <li><Icon name="ticket" /><b>Kaufen in der App</b><span>Gäste sollen Tickets kaufen können, ohne Spots zu verlassen.</span></li>
-            <li><Icon name="chart" /><b>Verkäufe und Einnahmen</b><span>Der Platz dafür ist im Studio schon da. Heute steht dort ein Strich, weil Spots deine Verkäufe nicht kennt.</span></li>
-            <li><Icon name="store" /><b>Konditionen</b><span>Stehen noch nicht fest.</span></li>
+            <li><Icon name="ticket" /><b>Kaufen in der App</b><span>Gäste kaufen Tickets, ohne Spots zu verlassen.</span></li>
+            <li><Icon name="chart" /><b>Verkäufe und Einnahmen</b><span>Im Studio siehst du, wie viele Tickets verkauft sind und was eingenommen wurde.</span></li>
+            <li><Icon name="store" /><b>Konditionen</b><span>Besprechen wir mit dir, bevor du den Verkauf einschaltest.</span></li>
           </ul>
         </div>
         <div class="plan__visual" data-reveal>
           <StudioRevenue />
-          <p class="o-cap" aria-hidden="true"><span>Beispielansicht: so sieht der Reiter heute aus</span></p>
+          <p class="o-cap" aria-hidden="true"><span>Beispielansicht</span></p>
         </div>
       </div>
     </div>
@@ -151,8 +151,8 @@ const jsonLd = [
     <div class="wrap o-notes">
       <div class="o-note" data-reveal>
         <p class="o-tag">Kosten</p>
-        <h2 class="o-h3">Spots nimmt keine Gebühr.</h2>
-        <p>Der Verkauf läuft in deinem Shop. Was dein Anbieter kostet, klärst du mit ihm.</p>
+        <h2 class="o-h3">Der Link zu deinem Shop kostet nichts.</h2>
+        <p>Was dein Anbieter kostet, klärst du mit ihm.</p>
       </div>
       <div class="o-note" data-reveal style="--i:1">
         <p class="o-tag">Ohne Tickets</p>
@@ -204,8 +204,8 @@ const jsonLd = [
   .big__copy { display: grid; gap: 1.1rem; justify-items: start; }
   .big__copy :global(.o-points) { width: 100%; }
 
-  /* Geplant: gestrichelter Rahmen */
-  .plan { display: grid; gap: 2rem; align-items: center; padding: clamp(1.5rem, 4.5vw, 3.5rem); border-radius: 28px; border: 2px dashed var(--line-strong); }
+  /* Verkauf direkt in Spots */
+  .plan { display: grid; gap: 2rem; align-items: center; padding: clamp(1.5rem, 4.5vw, 3.5rem); border-radius: 28px; background: var(--card); border: 1px solid var(--line); }
   .plan__copy { display: grid; gap: 1rem; justify-items: start; }
   .plan__copy :global(.o-points) { width: 100%; }
   .plan__visual { display: grid; justify-items: center; gap: 0.9rem; }

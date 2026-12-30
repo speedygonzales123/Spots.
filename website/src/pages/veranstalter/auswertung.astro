@@ -24,8 +24,8 @@ const faq = [
   { q: 'Ab wann wird gezählt?', a: 'Sobald dein Event live ist. Entwürfe sieht niemand, also gibt es dafür keine Zahlen.' },
   { q: 'Zählen auch Gäste ohne Konto?', a: 'Bei Aufrufen und Ticket-Klicks ja. Bei „Gemerkt“ zählen nur Gäste mit Konto.' },
   { q: 'Sehe ich, wer mein Event gemerkt hat?', a: 'Nein. Du siehst nur Zahlen, keine Personen.' },
-  { q: 'Sehe ich einen Verlauf über mehrere Wochen?', a: 'Noch nicht. Im Moment siehst du die Summen pro Event und für alle Events zusammen.' },
-  { q: 'Sehe ich Einnahmen oder verkaufte Tickets?', a: 'Nein. Spots verkauft im Moment keine Tickets, deshalb gibt es dazu keine Zahlen.' },
+  { q: 'Sehe ich einen Verlauf über mehrere Wochen?', a: 'Ja. Du siehst die Summen pro Event und den Verlauf über mehrere Wochen.' },
+  { q: 'Sehe ich Einnahmen oder verkaufte Tickets?', a: 'Ja, für Tickets, die du direkt in Spots verkaufst. Läuft der Verkauf über deinen eigenen Shop, kennt nur der Shop die Zahlen.' },
 ];
 const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },

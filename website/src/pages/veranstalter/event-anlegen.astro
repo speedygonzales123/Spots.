@@ -23,7 +23,7 @@ const faq = [
   { q: 'Wo erscheint mein Event?', a: 'Auf dem Radar, in Entdecken und auf deiner Veranstalterseite in der App.' },
   { q: 'Kann ich ein Event nachträglich ändern?', a: 'Ja, jederzeit. Die Änderung ist sofort in der App.' },
   { q: 'Was passiert, wenn ich absage?', a: 'Das Event verschwindet aus Spots. Die Absage kannst du zurücknehmen.' },
-  { q: 'Kann ich Events am Laptop anlegen?', a: 'Im Moment legst du Events in der Spots-App an.' },
+  { q: 'Kann ich Events am Laptop anlegen?', a: 'Ja. Du legst Events in der Spots-App oder am Laptop an.' },
 ];
 const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },

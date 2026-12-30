@@ -67,7 +67,9 @@ Keine Cookies, kein Tracking, keine externen Schriften oder Skripte. Einzige Dat
 
 Am 30.12.2026 eingetragen: Rechtsform GbR, kein Registereintrag, keine USt-IdNr., Hoster Netlify, Mail-Anbieter IONOS, Löschfrist 6 Monate, Aufsichtsbehörde Baden-Württemberg, Supabase in Frankfurt bestätigt. Auf den Seiten stehen keine `[TODO: …]`-Platzhalter mehr.
 
-- [ ] Store-Links in `src/config/site.ts`, sobald die App in den Stores ist (bis dahin „Bald verfügbar“); dann die offiziellen Store-Badges einsetzen
+- [ ] **Starttermin Februar 2027** (festgelegt am 30.12.2026): Die Seite beschreibt als vorhanden, was zum Start da sein soll – Events am Laptop, Ticketverkauf direkt in Spots mit Einnahmen im Studio, Videos in Storys und Shots, Verlauf der Zahlen über Wochen. Vor dem Start prüfen, ob das alles stimmt, sonst Texte anpassen
+- [ ] Konditionen für den Ticketverkauf in Spots festlegen (auf der Seite steht: „besprechen wir vorher mit dir“)
+- [ ] Store-Links in `src/config/site.ts`, sobald die App in den Stores ist (bis dahin „Ab Februar 2027“); dann die offiziellen Store-Badges einsetzen
 - [ ] Instagram- und TikTok-Profil in `src/config/site.ts`, sobald es sie gibt
 - [ ] Rechtstexte von einer Fachperson prüfen lassen, danach den Hinweis „Entwurf“ in Impressum und Datenschutz entfernen. Besonders: USA-Übermittlung (Netlify, Supabase), Hinweis nach § 36 VSBG, Speicherdauer der Server-Protokolle bei Netlify (dort nicht beziffert)
 - [ ] Ansprechpartner und Partner-Logos auf „Partner werden“, sobald es sie gibt (Logos nur mit Zustimmung)

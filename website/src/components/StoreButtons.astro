@@ -1,6 +1,6 @@
 ---
 // Download-Buttons. Mit Store-Link (src/config/site.ts) sind es echte Links in den jeweiligen Store.
-// Solange ein Link fehlt, steht dort „Bald verfügbar“ – ohne Link, damit niemand ins Leere klickt.
+// Solange ein Link fehlt, steht dort „Ab Februar 2027“ (Starttermin, am 30.12.2026 so festgelegt) – ohne Link, damit niemand ins Leere klickt.
 // Sobald der Link eingetragen ist, wird daraus von selbst wieder der Download-Button.
 // Sobald die App in den Stores ist: vor dem Eintragen der Links durch die offiziellen Badges von Apple und Google ersetzen
 // (Vorgaben der Stores beachten).
@@ -22,7 +22,7 @@ const stores = [
   ) : (
     <span class="store store--soon" data-todo="Store-Link">
       <Icon name="clock" />
-      <span><small>Bald verfügbar</small>{s.big}</span>
+      <span><small>Ab Februar 2027</small>{s.big}</span>
     </span>
   ))}
 </div>
