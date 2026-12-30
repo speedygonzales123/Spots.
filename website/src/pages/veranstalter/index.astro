@@ -6,7 +6,7 @@ import Phone from '../../components/Phone.astro';
 import Icon from '../../components/Icon.astro';
 import Faq from '../../components/Faq.astro';
 import Vignette from '../../components/Vignette.astro';
-import RadarScreen from '../../components/screens/RadarScreen.astro';
+import StudioScreen from '../../components/screens/StudioScreen.astro';
 import { stations } from '../../config/veranstalter';
 
 const kinds = ['radar', 'story', 'event', 'tickets', 'stats', 'form'] as const;
@@ -36,7 +36,7 @@ const jsonLd = [
   jsonLd={jsonLd}
   band
 >
-  <!-- Hero: Der Text spricht vom Gast, der heute Nacht sucht. Das Bild zeigt genau das: den Radar. -->
+  <!-- Hero: Der Text spricht vom Gast, der heute Nacht sucht. Das Bild zeigt, womit Veranstalter arbeiten: Spots Studio. -->
   <section class="o-top">
     <div class="wrap o-top__in">
       <div class="o-top__copy">
@@ -49,8 +49,8 @@ const jsonLd = [
         </div>
       </div>
       <div class="o-top__visual o-glow" data-reveal style="--i:2">
-        <Phone interactive label="Beispielansicht der App: Radar von Karlsruhe am Samstagabend. Das Beispiel-Event „Tiefgang“ läuft und leuchtet als pinker Punkt. Tippe auf einen Punkt, um die Vorschau der Party zu sehen."><RadarScreen interactive preview /></Phone>
-        <p class="o-cap" aria-hidden="true"><span>Beispielansicht</span><span class="o-cap__tip">Tippe auf einen Punkt</span></p>
+        <Phone interactive label="Beispielansicht von Spots Studio, dem Bereich für Veranstalter in der App: Das Beispiel-Event „Tiefgang“ läuft gerade und ist live in Spots, Gäste haben Shots gepostet. Darunter weitere und vergangene Events zum Umschalten."><StudioScreen interactive /></Phone>
+        <p class="o-cap" aria-hidden="true"><span>Beispielansicht</span><span>Spots Studio</span></p>
       </div>
     </div>
   </section>
